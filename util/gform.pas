@@ -87,7 +87,8 @@ uses
   GMenu,
   GTranslator,
   LCLType,
-  LCLIntf;
+  LCLIntf,
+  gtheme;
 
 var
   RootUrl : string ='';
@@ -279,6 +280,10 @@ begin
 
   if csDesigning in ComponentState then
     exit;
+
+  // apply Modern Light theme
+  Color := clThemeBackground;
+  Font.Name := ThemeFontName;
 
   // to trap F1 and ESC correctly, whenever a button is present
   // TODO : find how to avoid this property to be published (and initialize it to true)
