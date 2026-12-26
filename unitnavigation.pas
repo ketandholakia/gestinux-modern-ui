@@ -14,7 +14,7 @@ interface
 
 uses
   Classes, SysUtils, Controls, Graphics, Forms, Menus, ExtCtrls, StdCtrls,
-  ComCtrls, LCLType, LCLIntf, LazUTF8;
+  ComCtrls, LCLType, LCLIntf, LazUTF8, UnitTabManager;
 
 type
   TNavKind = (nkSection, nkAction, nkToggle);
@@ -53,6 +53,7 @@ type
     FStatusBar: TStatusBar;
     FSidebar: TPanel;
     FContent: TPanel;
+    FActionsPanel: TPanel;
     FBrand: TLabel;
     FTitle: TLabel;
     FToggle: TNavButton;
@@ -60,6 +61,7 @@ type
     FActions: TList;
     FSelected: TMenuItem;
     FCollapsed: boolean;
+    FTabManager: TTabManager;
     function Px(aValue: integer): integer;
     procedure ContentResize(Sender: TObject);
     procedure SectionClick(Sender: TObject);
@@ -78,6 +80,7 @@ type
     procedure Translate;
     property Selected: TMenuItem read FSelected;
     property Collapsed: boolean read FCollapsed write SetCollapsed;
+    property TabManager: TTabManager read FTabManager;
   end;
 
 implementation
@@ -227,6 +230,7 @@ constructor TNavigation.Create(aForm: TForm; aParent: TWinControl;
 var
   i: integer;
   Button: TNavButton;
+  ActionsPanel: TPanel;
 begin
   inherited Create(aForm);
   FForm := aForm;
@@ -239,8 +243,8 @@ begin
   FSidebar := NewPanel(aParent, alLeft, clThemeSurface);
   FSidebar.Width := Px(SidebarWidth);
   FContent := NewPanel(aParent, alClient, clThemeBackground);
-  FContent.OnResize := @ContentResize;
 
+  // brand label on sidebar
   FBrand := TLabel.Create(Self);
   FBrand.Parent := FSidebar;
   FBrand.Caption := 'Gestinux';
@@ -249,12 +253,20 @@ begin
   FBrand.Font.Style := [fsBold];
   FBrand.Font.Color := clThemeText;
 
+  // action cards area at top (title + action cards)
+  FActionsPanel := NewPanel(FContent, alTop, clThemeBackground);
+  FActionsPanel.Height := Px(96);
+  FActionsPanel.OnResize := @ContentResize;
+
   FTitle := TLabel.Create(Self);
-  FTitle.Parent := FContent;
+  FTitle.Parent := FActionsPanel;
   FTitle.Font.Assign(FBrand.Font);
   FTitle.Font.Size := 15;
   FTitle.Left := Px(Margin);
   FTitle.Top := Px(16);
+
+  // tab manager for in-window forms (takes remaining space)
+  FTabManager := TTabManager.Create(FContent);
 
   for i := 0 to FMenu.Items.Count - 1 do
     if FMenu.Items[i].Visible then
@@ -320,7 +332,7 @@ procedure TNavigation.LayoutActions;
 var
   i, Columns, W, Available: integer;
 begin
-  Available := FContent.ClientWidth - Px(2 * Margin);
+  Available := FActionsPanel.ClientWidth - Px(2 * Margin);
   Columns := (Available + Px(Gap)) div Px(CardMinWidth + Gap);
   if Columns < 1 then
     Columns := 1;
@@ -328,7 +340,7 @@ begin
   for i := 0 to FActions.Count - 1 do
     TNavButton(FActions[i]).SetBounds(
       Px(Margin) + (i mod Columns) * (W + Px(Gap)),
-      Px(64) + (i div Columns) * Px(CardHeight + Gap),
+      Px(48) + (i div Columns) * Px(CardHeight + Gap),
       W, Px(CardHeight));
 end;
 
@@ -357,7 +369,7 @@ begin
   for i := 0 to aSection.Count - 1 do
     if aSection.Items[i].Visible then
     begin
-      Button := TNavButton.CreateNav(Self, FContent, nkAction, aSection.Items[i]);
+      Button := TNavButton.CreateNav(Self, FActionsPanel, nkAction, aSection.Items[i]);
       Button.OnClick := @ActionClick;
       Button.OnEnter := @ShowHintOf;
       Button.OnMouseEnter := @ShowHintOf;
