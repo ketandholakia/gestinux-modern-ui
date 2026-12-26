@@ -85,9 +85,16 @@ begin
 end;
 
 procedure TTabManager.CloseTab(aSheet: TTabSheet);
+var
+  F: TForm;
 begin
   if (aSheet.ControlCount > 0) and (aSheet.Controls[0] is TForm) then
-    DetachForm(TForm(aSheet.Controls[0]))
+  begin
+    F := TForm(aSheet.Controls[0]);
+    F.Close;
+    if not F.Visible then
+      DetachForm(F);
+  end
   else
     aSheet.Free;
 end;
