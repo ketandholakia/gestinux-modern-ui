@@ -18,27 +18,9 @@ interface
 uses
   Classes, SysUtils, FileUtil, LResources, Forms, Controls, Graphics, Dialogs,
   Buttons, Menus, ExtCtrls, LCLType, StdCtrls, ComCtrls, GMenu, GForm,
-  GLanguages, GPanel;
+  GLanguages, GPanel, UnitNavigation;
 
 type
-
-  { TMenuPanel --  TODO : move to a specific unit}
-
-  TMenuPanel = class(TPanel)
-    // A panel + One sub menu
-    MenuItem: TMenuItem;
-    TreeView: TTreeView;
-  private
-    procedure AddSubItems(const aParentNode: TTreeNode; const aMenuItem: TMenuItem;
-      const aSection: string);
-    procedure TreeView1KeyDown(Sender: TObject; var Key: word; Shift: TShiftState);
-    procedure TreeViewClick(Sender: TObject);
-    procedure TreeViewSelectionChanged(Sender: TObject);
-  public
-    constructor Create(aOwner: TComponent; const aMenuItem: TMenuItem;
-      const aMainMenuList: TList); reintroduce;
-    procedure Translate;
-  end;
 
   { TFormMenu }
   TFormMenu = class(TGForm)
@@ -93,7 +75,6 @@ type
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
-    procedure FormResize(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure MenuItemAccountingExportClick(Sender: TObject);
     procedure MenuItemDeliveryBillsClick(Sender: TObject);
@@ -139,7 +120,7 @@ type
     procedure MenuItemWarehousesClick(Sender: TObject);
     procedure Translate; override;
   private
-    MainMenuList: TList;
+    Navigation: TNavigation;
     procedure DisplayCaption;
   end;
 
@@ -152,6 +133,7 @@ implementation
 
 uses
   GCommon,
+  gtheme,
   GTranslationsBase,
   GDatabase,
   GDbConnectionBase,
@@ -195,112 +177,6 @@ uses
   UnitWarehouses,
   UnitInventory,
   UnitCheckDatabase;
-
-const
-  MaxMenuRows = 3;
-  MaxMenuCols = 2;
-
-var
-  MenuColors: array of TColor;
-  NbColorUsed: integer = 0;
-
-procedure TMenuPanel.AddSubItems(const aParentNode: TTreeNode;
-  const aMenuItem: TMenuItem; const aSection: string);
-
-var
-  i: integer;
-  node: TTreeNode;
-  CaptionText: string;
-
-begin
-  for i := 0 to aMenuItem.Count - 1 do
-  begin
-    CaptionText := TranslateText(aSection, aMenuItem.Items[i].Name + '.Caption');
-    Node := aParentNode.TreeView.Items.AddChildObject(aParentNode,
-      CaptionText, aMenuItem.Items[i]);
-    AddSubItems(Node, aMenuItem.Items[i], aSection);
-  end;
-end;
-
-constructor TMenuPanel.Create(aOwner: TComponent; const aMenuItem: TMenuItem;
-  const aMainMenuList: TList);
-var
-  i, k, l: integer;
-  AColor: TColor;
-  Node: TTreeNode;
-  Section: string;
-begin
-  inherited Create(aOwner);
-  Caption := '';
-  MenuItem := aMenuItem;
-  i := aMainMenuList.Count;
-  k := i mod MaxMenuCols;
-  l := i div MaxMenuCols;
-  aMainMenuList.Add(Self);
-  assert(aOwner is TCustomPanel);
-  Parent := TCustomPanel(aOwner);
-  Width := TCustomPanel(aOwner).ClientWidth div MaxMenuCols;
-  Height := TCustomPanel(aOwner).ClientHeight div MaxMenuRows;
-  Left := k * Width;
-  Top := l * Height;
-
-  // Find a new background color
-  repeat
-    Inc(NbColorUsed);
-    AColor := MenuColors[NbColorUsed mod Length(MenuColors)];
-  until (NbColorUsed >= Length(MenuColors) - 1) or
-    (((k = 0) or (TMenuPanel(aMainMenuList.Items[i - 1]).Color <> AColor)) // à gauche
-      and ((i + 1 >= aMainMenuList.Count) or
-      (TMenuPanel(aMainMenuList.Items[i + 1]).Color <> AColor)) // à droite
-      and ((l = 0) or (TMenuPanel(aMainMenuList.Items[i - MaxMenuCols]).Color <>
-      AColor)) // au dessus
-      and ((i - MaxMenuCols < 0) or
-      (TMenuPanel(aMainMenuList.Items[i - MaxMenuCols]).Color <> AColor)) // en dessous
-    );
-  Color := AColor;
-
-  // Add a TreeView
-  TreeView := TTreeView.Create(aOwner);
-  TreeView.Parent := Self;
-  TreeView.Align := alClient;
-  TreeView.ShowRoot := True;
-  TreeView.ShowLines := False;
-  TreeView.ReadOnly := True;
-  TreeView.ScrollBars := ssAutoBoth;
-
-  TreeView.BackgroundColor := aColor;
-  TreeView.OnClick := @TreeViewClick;
-  TreeView.OnDblClick := @TreeViewClick;
-  TreeView.OnSelectionChanged := @TreeViewSelectionChanged;
-  TreeView.OnKeyDown := @TreeView1KeyDown;
-
-  Section := aOwner.Owner.ClassName;
-  Node := TreeView.Items.AddObject(
-    nil, TranslateText(Section, aMenuItem.Name + '.Caption'), aMenuItem);
-
-  // Add sub-items to TreeView
-  AddSubItems(Node, aMenuItem, Section);
-end;
-
-procedure TMenuPanel.Translate;
-var
-  i: integer;
-  SubMenuItem: TMenuItem;
-  P: TWinControl;
-begin
-  // find parent form
-  P := Parent;
-  while Assigned(P) and not (P is TGForm) do
-    P := P.Parent;
-  if not Assigned(P) then
-    exit;
-  // translate items
-  for i := 0 to TreeView.Items.Count - 1 do
-  begin
-    SubMenuItem := TMenuItem(TreeView.Items[I].Data);
-    TreeView.Items[I].Text := TranslateText(P.ClassName, SubMenuItem.Name + '.Caption');
-  end;
-end;
 
 //-------------------------------------------------------------------
 // Exception handling
@@ -347,68 +223,10 @@ begin
   inherited Translate;
   DisplayCaption;
   // translate menu
-  if Assigned(MainMenuList) then
-    for i := 0 to MainMenuList.Count - 1 do
-      TMenuPanel(MainMenuList[i]).Translate;
-end;
-
-//---------------------------------------------------------------------------
-// Node is clicked
-//---------------------------------------------------------------------------
-procedure TMenuPanel.TreeViewClick(Sender: TObject);
-
-var
-  Node: TTreeNode;
-  Item: TMenuItem;
-
-begin
-  Node := TTreeView(Sender).Selected;
-  if Assigned(Node) then
+  if Assigned(Navigation) then
   begin
-    if Node.Data = nil then
-    begin
-      // parent node
-      Node.Expanded := not Node.Expanded;
-    end
-    else
-    begin
-      // menu node, open
-      Item := TMenuItem(Node.Data);
-      if Item.Count > 0 then
-        Node.Expanded := not Node.Expanded
-      else
-        Item.Click;
-    end;
-  end;
-end;
-//---------------------------------------------------------------------------
-// Return on selected node
-//---------------------------------------------------------------------------
-procedure TMenuPanel.TreeView1KeyDown(Sender: TObject; var Key: word;
-  Shift: TShiftState);
-begin
-  if Key = VK_RETURN then
-    TreeViewClick(Sender);
-end;
-
-//---------------------------------------------------------------------------
-// Change node selected
-//---------------------------------------------------------------------------
-procedure TMenuPanel.TreeViewSelectionChanged(Sender: TObject);
-var
-  Node: TTreeNode;
-  Item: TMenuItem;
-
-begin
-  Node := TTreeView(Sender).Selected;
-  if Node.Data <> nil then
-  begin
-    // menu node
-    Item := TMenuItem(Node.Data);
-    if Node.Level = 0 then
-      // save last active menu
-      IniFileParam.WriteString(Name, 'LastMenu', Item.Name);
-    TFormMenu(Owner.Owner).StatusBar.SimpleText := Item.Hint;
+    MainMenu.Translate;
+    Navigation.Translate;
   end;
 end;
 
@@ -418,96 +236,48 @@ end;
 procedure TFormMenu.FormShow(Sender: TObject);
 var
   i: integer;
-  MenuPanel: TMenuPanel;
+  LastSection: string;
 begin
   Assert(Assigned(Datamodule1));
-  // Display 1st level of menus
+  if Assigned(Navigation) then
+    exit;
+  Navigation := TNavigation.Create(Self, MainPanel, MainMenu, StatusBar);
+  Navigation.Collapsed := InifileParam.ReadBool(ClassName, 'SidebarCollapsed', False);
+  // reopen the last section used
+  LastSection := InifileParam.ReadString(ClassName, 'LastSection', '');
+  Navigation.Select(MainMenu.Items[0]);
   for i := 0 to MainMenu.Items.Count - 1 do
-  begin
-    MenuPanel := TMenuPanel.Create(MainPanel, MainMenu.Items[i], MainMenuList);
-    if InifileParam.ReadBool(ClassName, MenuPanel.MenuItem.Name, False) then
-    begin
-      MenuPanel.TreeView.Items[0].Expanded := True;
-      MenuPanel.SetFocus;
-    end;
-  end;
+    if MainMenu.Items[i].Name = LastSection then
+      Navigation.Select(MainMenu.Items[i]);
 end;
 
 procedure TFormMenu.FormCreate(Sender: TObject);
 
 begin
-  // list of possible colors
-  SetLength(MenuColors, 6);
-  MenuColors[0] := RGBToColor(240, 240, 110);
-  MenuColors[1] := RGBToColor(240, 110, 240);
-  MenuColors[2] := RGBToColor(110, 240, 240);
-  MenuColors[3] := RGBToColor(110, 110, 240);
-  MenuColors[4] := RGBToColor(110, 240, 110);
-  MenuColors[5] := RGBToColor(240, 110, 110);
-  // initialize list of panels
-  MainMenuList := TList.Create;
-  NbColorUsed := 0;
+  Font.Name := ThemeFontName;
+  Color := clThemeBackground;
 end;
 
 procedure TFormMenu.FormClose(Sender: TObject; var CloseAction: TCloseAction);
-var
-  i: integer;
-  MenuPanel: TMenuPanel;
-  Node: TTreeNode;
 begin
-  // save state of menus
-  for i := 0 to MainMenuList.Count - 1 do
+  // save state of the sidebar
+  if Assigned(Navigation) and Assigned(Navigation.Selected) then
   begin
-    MenuPanel := TMenuPanel(MainMenuList[I]);
-    Node := MenuPanel.TreeView.Items[0];
-    if Assigned(Node) and Node.Expanded then
-      IniFileParam.WriteBool(ClassName, MenuPanel.MenuItem.Name, True)
-    else
-      IniFileParam.DeleteKey(ClassName, MenuPanel.MenuItem.Name);
+    IniFileParam.WriteString(ClassName, 'LastSection', Navigation.Selected.Name);
+    IniFileParam.WriteBool(ClassName, 'SidebarCollapsed', Navigation.Collapsed);
   end;
 end;
 
 procedure TFormMenu.FormDestroy(Sender: TObject);
 begin
-  MainMenuList.Free;
-end;
-
-procedure TFormMenu.FormResize(Sender: TObject);
-var
-  i, k, l, w, h: integer;
-  MenuPanel: TMenuPanel;
-begin
-  if Assigned(MainMenuList) then
-  begin
-    w := ClientWidth div MaxMenuCols;
-    h := ClientHeight div MaxMenuRows;
-    for i := 0 to MainMenuList.Count - 1 do
-    begin
-      k := i mod MaxMenuCols;
-      l := i div MaxMenuCols;
-      MenuPanel := TMenuPanel(MainMenuList[i]);
-      MenuPanel.Left := k * w;
-      MenuPanel.Top := l * h;
-      MenuPanel.Height := h;
-      MenuPanel.Width := w;
-    end;
-  end;
+  // Navigation is owned by the form
 end;
 
 procedure TFormMenu.MainMenuClicked(Sender: TObject);
-var
-  i: integer;
-  MenuPanel: TMenuPanel;
-
 begin
   Assert(Sender is TMenuItem);
-  for i := 0 to MainMenuList.Count - 1 do
-    if TMenuPanel(MainMenuList.Items[i]).MenuItem = TMenuItem(Sender) then
-    begin
-      MenuPanel := TMenuPanel(MainMenuList.Items[i]);
-      MenuPanel.OnClick(nil);
-      exit;
-    end;
+  if Assigned(Navigation) then
+    Navigation.Select(TMenuItem(Sender));
 end;
 
 //-------------------------------------------------------------------

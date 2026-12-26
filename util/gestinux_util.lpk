@@ -49,7 +49,7 @@
     <Description Value="Components for Gestinux"/>
     <License Value="GPL"/>
     <Version Major="1" Minor="6"/>
-    <Files Count="43">
+    <Files Count="44">
       <Item1>
         <Filename Value="gedit.pas"/>
         <HasRegisterProc Value="True"/>
@@ -250,6 +250,10 @@
         <HasRegisterProc Value="True"/>
         <UnitName Value="GDbConnection"/>
       </Item43>
+      <Item44>
+        <Filename Value="gtheme.pas"/>
+        <UnitName Value="gtheme"/>
+      </Item44>
     </Files>
     <CompatibilityMode Value="True"/>
     <RequiredPkgs Count="3">

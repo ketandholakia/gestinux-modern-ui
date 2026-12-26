@@ -12,7 +12,7 @@ uses
   gradiogroup, GDateEdit, GDateTimeEdit, GSpinEdit, GMemo, gmenu, gbutton, 
   GPageControl, GColorEdit, GFrame, GGrid, gdbgrid, GPanel, GTranslator, 
   GFileEdit, GEditButton, GForm, GLanguages, GDbidentification, GImage, GName, 
-  GFolderEdit, gmessage, GDatabase, GCommonGUI, GDbConnection, 
+  GFolderEdit, gmessage, GDatabase, GCommonGUI, GDbConnection, gtheme, 
   LazarusPackageIntf;
 
 implementation
