@@ -28,7 +28,8 @@ uses
   GDbConnectionBase,
   GCommon,
   GLabel,
-  GTable;
+  GTable,
+  gtheme;
 
 type
 
@@ -130,7 +131,7 @@ begin
   ControlStyle := ControlStyle - [csSetCaption];
   // Fixed properties
   Caption := '';
-  Color := clBtnFace;
+  Color := clThemeSurface;
   BevelOuter := bvNone;
 end;
 

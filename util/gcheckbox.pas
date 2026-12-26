@@ -29,6 +29,7 @@ uses
   EditBtn,
   GLabel,
   gdbconnection,
+  gtheme,
   Db;
 
 type
@@ -237,6 +238,9 @@ begin
   FCheckBox.Caption := '';
   FCheckBox.ShowHint := True;
   FCheckBox.ParentColor := False;
+  FCheckBox.Color := clThemeSurface;
+  FCheckBox.Font.Name := ThemeFontName;
+  FCheckBox.Font.Color := clThemeText;
   FCheckBox.AllowGrayed := False;
   FCheckBox.OnChange := @Change;
   FCheckBox.AnchorToCompanion(akLeft, 0, LabelCaption);

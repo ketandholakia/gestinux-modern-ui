@@ -31,6 +31,7 @@ uses
   GLabel,
   GDbConnection,
   GTranslationsBase,
+  gtheme,
   Db;
 
 type
@@ -364,8 +365,11 @@ begin
   FEdit.Top := 0 ;
   FEdit.Caption := '';
   FEdit.Font.Style := [fsBold];
+  FEdit.Font.Name := ThemeFontName;
   FEdit.ShowHint := true ;
   FEdit.ParentColor := false ;
+  FEdit.Color := clThemeSurface;
+  FEdit.Font.Color := clThemeText;
   FEdit.OnChange := @Change ;
 
   // set default orientation
