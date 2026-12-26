@@ -29,6 +29,7 @@ uses
   EditBtn,
   GLabel,
   GDbConnection,
+  gtheme,
   Db ;
 
 type
@@ -273,8 +274,11 @@ begin
   FMemo.Width := 200 ;
   FMemo.Top := 0 ;
   FMemo.Font.Style := [fsBold];
+  FMemo.Font.Name := ThemeFontName;
   FMemo.ShowHint := true ;
   FMemo.ParentColor := false ;
+  FMemo.Color := clThemeSurface;
+  FMemo.Font.Color := clThemeText;
   FMemo.OnChange := @Change ;
 
   DefaultLTROrientation;

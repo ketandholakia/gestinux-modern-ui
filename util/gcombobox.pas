@@ -29,6 +29,7 @@ uses
   EditBtn,
   GLabel,
   GDbConnection,
+  gtheme,
   Db;
 
 type
@@ -357,6 +358,9 @@ begin
   FComboBox.Top := 0;
   FComboBox.ShowHint := True;
   FComboBox.Font.Style := [fsBold];
+  FComboBox.Font.Name := ThemeFontName;
+  FComboBox.Color := clThemeSurface;
+  FComboBox.Font.Color := clThemeText;
   FComboBox.OnChange := @Change;
   // for autocompletion
   FComboBox.AutoComplete := True;

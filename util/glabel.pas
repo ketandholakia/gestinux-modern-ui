@@ -28,6 +28,7 @@ uses
   Buttons,
   EditBtn,
   GdbConnection,
+  gtheme,
   Db,
   GTranslations,
   GTranslationsBase;
@@ -250,6 +251,8 @@ begin
   FLabelCaption.Width := 150 ;
   FLabelCaption.ParentColor := true;
   FLabelCaption.Transparent := true;
+  FLabelCaption.Font.Name := ThemeFontName;
+  FLabelCaption.Font.Color := clThemeText;
 
   // default properties
   BevelOuter := BvNone ;
@@ -310,6 +313,8 @@ constructor TCustomGLabel.Create(Aowner: Tcomponent);
     Wordwrap := true ;
     Align := AlTop;
     Alignment := taCenter;
+    Font.Name := ThemeFontName;
+    Font.Color := clThemeText;
   end;
 
 procedure TCustomGLabel.Loaded;
