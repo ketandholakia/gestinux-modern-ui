@@ -1,0 +1,1336 @@
+inherited FormCustomer: TFormCustomer
+  Left = 800
+  Height = 524
+  Top = 204
+  Width = 800
+  HelpType = htKeyword
+  HelpKeyword = 'Customers'
+  Caption = 'Customer'
+  ClientHeight = 524
+  ClientWidth = 800
+  Constraints.MinHeight = 524
+  Constraints.MinWidth = 800
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 50
+    Top = 474
+    Width = 800
+    Align = alBottom
+    TabOrder = 0
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnOk
+      Left = 534
+      Height = 30
+      Top = 8
+      Width = 130
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 0
+    end
+    object BtnOk: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 667
+      Height = 30
+      Top = 8
+      Width = 130
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      OnClick = BtnOkClick
+      TabOrder = 1
+    end
+  end
+  object EntryPanel: TGEntryPanel[1]
+    Left = 0
+    Height = 474
+    Top = 0
+    Width = 800
+    AutoSize = False
+    Table = DataModule1.TableCustomers
+    TabOrder = 1
+    object EditName: TGEdit
+      Left = 6
+      Height = 26
+      Top = 9
+      Width = 788
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Name'
+      CaptionWidth = 150
+      Password = False
+      NoDbLink = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 0
+    end
+    object EditAccount: TGEditButton
+      Left = 6
+      Height = 26
+      Top = 41
+      Width = 788
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Account '
+      CaptionWidth = 150
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = BtnSelectAccountClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 1
+      Visible = True
+    end
+    object EditGroup: TGEditButton
+      Left = 6
+      Height = 26
+      Top = 73
+      Width = 788
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Group'
+      CaptionWidth = 150
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = BtnSelectGroupClick
+      OnChange = EditGroupChange
+      ReadOnly = False
+      TabOrder = 2
+      Visible = True
+    end
+    object PageControl: TGPageControl
+      Left = 0
+      Height = 372
+      Top = 102
+      Width = 800
+      Align = alClient
+      TabIndex = 1
+      TabOrder = 3
+      object TabSheetAddresses: TTabSheet
+        Caption = 'Addresses'
+        ClientHeight = 341
+        ClientWidth = 796
+        object GridAddresses: TGDbGrid
+          Left = 0
+          Height = 341
+          Top = 0
+          Width = 721
+          Align = alClient
+          Color = clWindow
+          Columns = <          
+            item
+              Title.Caption = 'Address1'
+              Width = 150
+              FieldName = 'Address1'
+            end          
+            item
+              Title.Caption = 'Address2'
+              Width = 100
+              FieldName = 'Address2'
+            end          
+            item
+              Title.Caption = 'City'
+              FieldName = 'City'
+            end          
+            item
+              Title.Caption = 'PostCode'
+              FieldName = 'PostCode'
+            end          
+            item
+              Title.Caption = 'CountryName'
+              FieldName = 'CountryName'
+            end          
+            item
+              Title.Caption = 'AreaName'
+              FieldName = 'AreaName'
+            end>
+          DataSource = DatasourceAddresses
+          FixedCols = 0
+          Footer = False
+          TabOrder = 1
+          OnDblClick = BtnEditAddressClick
+          OnPrepareCanvas = GridAddressesPrepareCanvas
+        end
+        object PanelAddress: TGPanel
+          Left = 721
+          Height = 341
+          Top = 0
+          Width = 75
+          Align = alRight
+          TabOrder = 0
+          object BtnNewAddress: TGButton
+            Left = 22
+            Height = 30
+            Top = 12
+            Width = 43
+            Glyph.Data = {
+              36040000424D3604000000000000360000002800000010000000100000000100
+              2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFC00FFFFF700806D5EFF7B604BFF7D624DFF806D
+              5EFFFFFFF700FFFFFC00FDFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFB00FFFFF2007C614CFFECCEB5FFECCEB5FF7C61
+              4CFFFFFFF200FFFFFB00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFC00FFFFFB00FFFFF500FFFFED00856346FFEFCFB2FFCBAB8EFF8563
+              46FFFFFFEB00FFFFF500FFFFFB00FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFF800FFFFF200FFFFED00FFFFE6008E6342FFF6D0AEFFD2AC8AFF8E63
+              42FFFFFFE600FFFFED00FFFFF200FFFFF700FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00806D5EFF7C614DFF836248FF8A6343FF8E6342FFD2AC8AFFD4AB8AFF9063
+              41FF8E6342FF876246FF7E624AFF826D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF007C614CFFE6CCB4FFD3B59CFFD4B497FFD5B395FFD4B294FFCFAC8BFFCFA9
+              89FFCCA688FFC6A487FFDCBEA3FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF007C614CFFEED4BCFFEFD2B7FFF2D2B5FFF1CFB2FFEDCFB2FFEFCFB2FFF5CF
+              B1FFF4CEB0FFEFCDB0FFEBCDB2FF7F634BFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00806D5EFF7A624CFF836248FF8A6343FF8A6343FFEDCFB4FFEDCFB4FF8C63
+              43FF8C6342FF856346FF7F634BFF816F5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFF700FFFFF200FFFFEB00FFFFE6008A6245FFECCEB5FFECCEB5FF8A62
+              45FFFFFFE600FFFFEB00FFFFF100FFFFF700FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFC00FFFFFB00FFFFF500FFFFED00836248FFEACEB6FFEACEB6FF8362
+              48FFFFFFEB00FFFFF500FFFFF900FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFB00FFFFF2007C614CFFE8CDB8FFE8CDB8FF7C61
+              4CFFFFFFF200FFFFFA00FFFFFF00FFFFFE00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFC00FFFFF700806D5EFF7C614CFF7C614CFF806D
+              5EFFFFFFF700FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+            }
+            OnClick = BtnNewAddressClick
+            TabOrder = 1
+          end
+          object BtnDeleteAddress: TGButton
+            Left = 22
+            Height = 30
+            Top = 58
+            Width = 43
+            Glyph.Data = {
+              36040000424D3604000000000000360000002800000010000000100000000100
+              2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00806D5EFF7C614CFF806249FF816249FF816249FF816249FF816249FF8362
+              48FF816348FF816249FF7C614CFF806D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF007C614CFFE6CCB4FFD1B69CFFD2B59AFFD1B398FFD2B295FFCBAB8EFFCBA9
+              8CFFC8A689FFC6A389FFDCBDA4FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF007C614CFFEED4BCFFEDD2B8FFEFD2B7FFEDCFB4FFEFCFB2FFEECEB1FFF1CF
+              B2FFF0CEB1FFEFCCB2FFEBCCB3FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00806D5EFF7C614CFF806249FF816249FF816249FF826449FF816348FF8362
+              48FF836248FF84624AFF7E614CFF806D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+            }
+            OnClick = BtnDeleteAddressClick
+            TabOrder = 0
+          end
+          object BtnEditAddress: TGButton
+            Left = 22
+            Height = 32
+            Top = 108
+            Width = 43
+            Glyph.Data = {
+              36040000424D3604000000000000360000002800000010000000100000000100
+              2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF001340
+              58FF15425EFF25699CFF2C76B4FF3B8BBAADFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF001242
+              59FF5D9CD4FFA6CFF5FFA9CFECFF488BC1FF2C76B4FFFFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF001E6D
+              93FFCBE3F9FF61AAECFF4098E8FF1567C2FF1660AAFF2C76B4FFFFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF001E6D
+              93FFC8E1F2FFD1E7FAFF347DB5FF3199C3FF6DC4DCFF4A9CCFFF3483C7FFFFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002063
+              98202689B9FFB0CBE1FF67A9C8FF60DCF5FF44D6F4FF8EEEFAFF5DB4E6FF3B8F
+              D9FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF002689B9FFBEE6F2FFB3F4FCFF60DCF5FF44D6F4FF8EEEFAFF5DB4
+              E6FF3B8FD9FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF002790BFFFC3EDF8FFB3F4FCFF60DCF5FF44D6F4FF8EEE
+              FAFF5DB4E6FF3B8FD9FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF002FBAE4FFC3EDF8FFB3F4FCFF60DCF5FF44D6
+              F4FF8EEEFAFF5DB4E6FF3B8FD9FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002FBAE4FFC3EDF8FFB3F4FCFF60DC
+              F5FF44D6F4FF8EEEFAFF5DB4E6FF3B8FD9FFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002FBAE4FFC3EDF8FFB3F4
+              FCFF68D9F5FF6FCFF3FF599DD0FF73ABDDFF4F91C9FFFFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002FBAE4FFC3ED
+              F8FFA8E2F8FF6CAEDDFFA5CFF4FFA5CFF4FFBDDBF7FF5393CBF7FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002FBA
+              E4FFA7D4F4FFC5E1F8FFCCE3F9FFCCE3F9FFBDDBF7FF4F90C9FDFFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF0050A8D9FF6AA5D8FFC9E1F7FFCBE3F8FF4295CAFF3182C2AEFFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF002FBAE4094FAADBEA5093CAFD4E90C8FF2F9DD2DF35A4DE19FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+            }
+            OnClick = BtnEditAddressClick
+            TabOrder = 2
+          end
+        end
+      end
+      object TabSheetContacts: TTabSheet
+        Caption = 'Contacts'
+        ClientHeight = 341
+        ClientWidth = 796
+        object GridContacts: TGDbGrid
+          Left = 0
+          Height = 341
+          Top = 0
+          Width = 719
+          Align = alClient
+          Color = clWindow
+          Columns = <          
+            item
+              Title.Caption = 'ContactTitleName'
+              FieldName = 'ContactTitleName'
+            end          
+            item
+              Title.Caption = 'FirstName'
+              FieldName = 'FirstName'
+            end          
+            item
+              Title.Caption = 'MiddleName'
+              FieldName = 'MiddleName'
+            end          
+            item
+              Title.Caption = 'LastName'
+              FieldName = 'LastName'
+            end          
+            item
+              Title.Caption = 'Function'
+              FieldName = 'ContactFunction'
+            end          
+            item
+              Title.Caption = 'Email'
+              FieldName = 'Email'
+            end          
+            item
+              Title.Caption = 'Phone'
+              FieldName = 'Phone'
+            end          
+            item
+              Title.Caption = 'Fax'
+              FieldName = 'Fax'
+            end          
+            item
+              Title.Caption = 'MobilePhone'
+              FieldName = 'MobilePhone'
+            end>
+          DataSource = DatasourceContacts
+          FixedCols = 0
+          Footer = False
+          TabOrder = 0
+          OnDblClick = BtnEditContactClick
+          OnPrepareCanvas = GridContactsPrepareCanvas
+        end
+        object SplitterContacts: TSplitter
+          Left = 719
+          Height = 341
+          Top = 0
+          Width = 2
+          Align = alRight
+          ResizeAnchor = akRight
+        end
+        object PanelAddress1: TGPanel
+          Left = 721
+          Height = 341
+          Top = 0
+          Width = 75
+          Align = alRight
+          TabOrder = 2
+          object BtnNewContact: TGButton
+            Left = 22
+            Height = 30
+            Top = 12
+            Width = 43
+            Glyph.Data = {
+              36040000424D3604000000000000360000002800000010000000100000000100
+              2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFC00FFFFF700806D5EFF7B604BFF7D624DFF806D
+              5EFFFFFFF700FFFFFC00FDFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFB00FFFFF2007C614CFFECCEB5FFECCEB5FF7C61
+              4CFFFFFFF200FFFFFB00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFC00FFFFFB00FFFFF500FFFFED00856346FFEFCFB2FFCBAB8EFF8563
+              46FFFFFFEB00FFFFF500FFFFFB00FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFF800FFFFF200FFFFED00FFFFE6008E6342FFF6D0AEFFD2AC8AFF8E63
+              42FFFFFFE600FFFFED00FFFFF200FFFFF700FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00806D5EFF7C614DFF836248FF8A6343FF8E6342FFD2AC8AFFD4AB8AFF9063
+              41FF8E6342FF876246FF7E624AFF826D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF007C614CFFE6CCB4FFD3B59CFFD4B497FFD5B395FFD4B294FFCFAC8BFFCFA9
+              89FFCCA688FFC6A487FFDCBEA3FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF007C614CFFEED4BCFFEFD2B7FFF2D2B5FFF1CFB2FFEDCFB2FFEFCFB2FFF5CF
+              B1FFF4CEB0FFEFCDB0FFEBCDB2FF7F634BFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00806D5EFF7A624CFF836248FF8A6343FF8A6343FFEDCFB4FFEDCFB4FF8C63
+              43FF8C6342FF856346FF7F634BFF816F5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFF700FFFFF200FFFFEB00FFFFE6008A6245FFECCEB5FFECCEB5FF8A62
+              45FFFFFFE600FFFFEB00FFFFF100FFFFF700FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFC00FFFFFB00FFFFF500FFFFED00836248FFEACEB6FFEACEB6FF8362
+              48FFFFFFEB00FFFFF500FFFFF900FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFB00FFFFF2007C614CFFE8CDB8FFE8CDB8FF7C61
+              4CFFFFFFF200FFFFFA00FFFFFF00FFFFFE00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFC00FFFFF700806D5EFF7C614CFF7C614CFF806D
+              5EFFFFFFF700FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+            }
+            OnClick = BtnNewContactClick
+            TabOrder = 1
+          end
+          object BtnDeleteContact: TGButton
+            Left = 22
+            Height = 30
+            Top = 60
+            Width = 43
+            Glyph.Data = {
+              36040000424D3604000000000000360000002800000010000000100000000100
+              2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00806D5EFF7C614CFF806249FF816249FF816249FF816249FF816249FF8362
+              48FF816348FF816249FF7C614CFF806D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF007C614CFFE6CCB4FFD1B69CFFD2B59AFFD1B398FFD2B295FFCBAB8EFFCBA9
+              8CFFC8A689FFC6A389FFDCBDA4FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF007C614CFFEED4BCFFEDD2B8FFEFD2B7FFEDCFB4FFEFCFB2FFEECEB1FFF1CF
+              B2FFF0CEB1FFEFCCB2FFEBCCB3FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00806D5EFF7C614CFF806249FF816249FF816249FF826449FF816348FF8362
+              48FF836248FF84624AFF7E614CFF806D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+            }
+            OnClick = BtnDeleteContactClick
+            TabOrder = 0
+          end
+          object BtnEditContact: TGButton
+            Left = 24
+            Height = 32
+            Top = 108
+            Width = 43
+            Glyph.Data = {
+              36040000424D3604000000000000360000002800000010000000100000000100
+              2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF001340
+              58FF15425EFF25699CFF2C76B4FF3B8BBAADFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF001242
+              59FF5D9CD4FFA6CFF5FFA9CFECFF488BC1FF2C76B4FFFFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF001E6D
+              93FFCBE3F9FF61AAECFF4098E8FF1567C2FF1660AAFF2C76B4FFFFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF001E6D
+              93FFC8E1F2FFD1E7FAFF347DB5FF3199C3FF6DC4DCFF4A9CCFFF3483C7FFFFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002063
+              98202689B9FFB0CBE1FF67A9C8FF60DCF5FF44D6F4FF8EEEFAFF5DB4E6FF3B8F
+              D9FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF002689B9FFBEE6F2FFB3F4FCFF60DCF5FF44D6F4FF8EEEFAFF5DB4
+              E6FF3B8FD9FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF002790BFFFC3EDF8FFB3F4FCFF60DCF5FF44D6F4FF8EEE
+              FAFF5DB4E6FF3B8FD9FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF002FBAE4FFC3EDF8FFB3F4FCFF60DCF5FF44D6
+              F4FF8EEEFAFF5DB4E6FF3B8FD9FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002FBAE4FFC3EDF8FFB3F4FCFF60DC
+              F5FF44D6F4FF8EEEFAFF5DB4E6FF3B8FD9FFFFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002FBAE4FFC3EDF8FFB3F4
+              FCFF68D9F5FF6FCFF3FF599DD0FF73ABDDFF4F91C9FFFFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002FBAE4FFC3ED
+              F8FFA8E2F8FF6CAEDDFFA5CFF4FFA5CFF4FFBDDBF7FF5393CBF7FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF002FBA
+              E4FFA7D4F4FFC5E1F8FFCCE3F9FFCCE3F9FFBDDBF7FF4F90C9FDFFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF0050A8D9FF6AA5D8FFC9E1F7FFCBE3F8FF4295CAFF3182C2AEFFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF002FBAE4094FAADBEA5093CAFD4E90C8FF2F9DD2DF35A4DE19FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+              FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+            }
+            OnClick = BtnEditContactClick
+            TabOrder = 2
+          end
+        end
+      end
+      object TabSheetSales: TTabSheet
+        Caption = 'Sales'
+        ClientHeight = 341
+        ClientWidth = 796
+        object PanelSales: TGPanel
+          Left = 0
+          Height = 344
+          Top = 0
+          Width = 792
+          TabOrder = 0
+          object EditTariff: TGEditButton
+            Left = 6
+            Height = 26
+            Top = 6
+            Width = 780
+            BorderSpacing.Left = 3
+            BorderSpacing.Top = 3
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'Tariff '
+            CaptionWidth = 210
+            Id = 0
+            MaxLength = 0
+            OnButtonClick = Btnselecttariffclick
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 0
+            Visible = True
+          end
+          object EditSalesCategory: TGEditButton
+            Left = 6
+            Height = 26
+            Top = 38
+            Width = 780
+            BorderSpacing.Left = 3
+            BorderSpacing.Top = 3
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'Sales category'
+            CaptionWidth = 210
+            Id = 0
+            MaxLength = 0
+            OnButtonClick = Btnselectsalescategoryclick
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 1
+            Visible = True
+          end
+          object EditLockedAccount: TGCheckBox
+            Left = 6
+            Height = 26
+            Top = 77
+            Width = 780
+            Align = alTop
+            BorderSpacing.Left = 3
+            BorderSpacing.Top = 10
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'LockedAccount'
+            CaptionWidth = 210
+            OnChange = EditChange
+            TabOrder = 2
+            Checked = False
+            State = cbUnchecked
+            AllowGrayed = False
+            NoDbLink = False
+          end
+          object EditInvoicingSchedule: TGComboBox
+            Left = 6
+            Height = 26
+            Top = 232
+            Width = 780
+            BorderSpacing.Left = 3
+            BorderSpacing.Top = 10
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'InvoicingSchedule'
+            CaptionWidth = 210
+            OnChange = EditChange
+            TabOrder = 3
+            ItemIndex = -1
+            Sorted = False
+          end
+          object EditPaymentMode: TGEditButton
+            Left = 6
+            Height = 26
+            Top = 271
+            Width = 780
+            BorderSpacing.Left = 3
+            BorderSpacing.Top = 10
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'PaymentMode'
+            CaptionWidth = 210
+            Id = 0
+            MaxLength = 0
+            OnButtonClick = BtnSelectPaymentModeClick
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 4
+            Visible = True
+          end
+          object EditQuoteLayout: TGEditButton
+            Left = 6
+            Height = 26
+            Top = 106
+            Width = 780
+            BorderSpacing.Left = 3
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'QuoteLayout'
+            CaptionWidth = 210
+            Id = 0
+            MaxLength = 0
+            OnButtonClick = EditLayoutButtonClick
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 5
+            Visible = True
+          end
+          object EditOrderLayout: TGEditButton
+            Left = 6
+            Height = 26
+            Top = 135
+            Width = 780
+            BorderSpacing.Left = 3
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'OrderLayout'
+            CaptionWidth = 210
+            Id = 0
+            MaxLength = 0
+            OnButtonClick = EditLayoutButtonClick
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 6
+            Visible = True
+          end
+          object EditInvoiceLayout: TGEditButton
+            Left = 6
+            Height = 26
+            Top = 193
+            Width = 780
+            BorderSpacing.Left = 3
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'InvoiceLayout'
+            CaptionWidth = 210
+            Id = 0
+            MaxLength = 0
+            OnButtonClick = EditLayoutButtonClick
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 7
+            Visible = True
+          end
+          object EditDeliveryBillLayout: TGEditButton
+            Left = 6
+            Height = 26
+            Top = 164
+            Width = 780
+            BorderSpacing.Left = 3
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'DeliveryBillLayout'
+            CaptionWidth = 210
+            Id = 0
+            MaxLength = 0
+            OnButtonClick = EditLayoutButtonClick
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 8
+            Visible = True
+          end
+        end
+      end
+      object TabSheetAccounting: TTabSheet
+        Caption = 'Accounting'
+        ClientHeight = 341
+        ClientWidth = 796
+        OnShow = TabSheetAccountingShow
+        object PanelAccounting: TGPanel
+          Left = 0
+          Height = 32
+          Top = 0
+          Width = 792
+          Align = alTop
+          TabOrder = 0
+          object EditAccountingPeriod: TGPeriodEdit
+            AnchorSideLeft.Control = PanelAccounting
+            AnchorSideTop.Control = PanelAccounting
+            AnchorSideRight.Control = BtnAccounting
+            Left = 3
+            Height = 26
+            Top = 3
+            Width = 453
+            Align = alLeft
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'EditAccountingPeriod'
+            CaptionWidth = 150
+            Enabled = True
+            NoDbLink = True
+            OnChange = EditAccountingPeriodChange
+            ReadOnly = False
+            TabOrder = 0
+          end
+          object BtnAccounting: TGButton
+            AnchorSideTop.Control = PanelAccounting
+            AnchorSideRight.Control = PanelAccounting
+            AnchorSideRight.Side = asrBottom
+            Left = 714
+            Height = 30
+            Top = 3
+            Width = 75
+            Anchors = [akTop, akRight]
+            BorderSpacing.Top = 3
+            BorderSpacing.Right = 3
+            Kind = bkRetry
+            OnClick = BtnAccountingClick
+            TabOrder = 1
+          end
+          object EditBalance: TGEdit
+            AnchorSideRight.Control = BtnAccounting
+            Left = 462
+            Height = 26
+            Top = 3
+            Width = 246
+            Align = alLeft
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'EditBalance'
+            CaptionWidth = 100
+            MaxLength = 100
+            Password = False
+            NoDbLink = True
+            ReadOnly = True
+            TabOrder = 2
+          end
+        end
+        object GridAccounting: TGDbGrid
+          Left = 0
+          Height = 312
+          Top = 32
+          Width = 792
+          Align = alClient
+          Color = clWindow
+          Columns = <          
+            item
+              Title.Caption = 'MoveDate'
+              Width = 110
+              FieldName = 'MoveDate'
+            end          
+            item
+              Title.Caption = 'Journal'
+              Width = 110
+              FieldName = 'Journal'
+            end          
+            item
+              Title.Caption = 'MoveText'
+              Width = 110
+              FieldName = 'MoveText'
+            end          
+            item
+              Title.Caption = 'Amount'
+              Width = 110
+              FieldName = 'Amount'
+            end          
+            item
+              Title.Caption = 'ReconciliationString'
+              Width = 110
+              FieldName = 'ReconciliationString'
+            end          
+            item
+              ButtonStyle = cbsCheckboxColumn
+              Title.Caption = 'Matched'
+              Width = 110
+              FieldName = 'Matched'
+            end          
+            item
+              Title.Caption = 'Reference'
+              FieldName = 'Reference'
+            end>
+          DataSource = DatasourceAccounting
+          FixedCols = 0
+          Footer = False
+          TabOrder = 1
+          OnDblClick = GridAccountingDblClick
+        end
+      end
+      object TabSheetEDI: TTabSheet
+        Caption = 'EDI'
+        ClientHeight = 341
+        ClientWidth = 796
+        object EntryPanelEdi: TGEntryPanel
+          Left = 0
+          Height = 344
+          Top = 0
+          Width = 792
+          AutoSize = False
+          Table = DataModule1.TableCustomers
+          TabOrder = 0
+          object EditRecipientEdiCode: TGEdit
+            Left = 6
+            Height = 26
+            Top = 23
+            Width = 780
+            Align = alTop
+            BorderSpacing.Left = 3
+            BorderSpacing.Top = 20
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'EditRecipientEdiCode'
+            CaptionWidth = 300
+            MaxLength = 20
+            Password = False
+            NoDbLink = False
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 0
+          end
+          object EditCustomerEdiCode: TGEdit
+            Left = 6
+            Height = 26
+            Top = 62
+            Width = 780
+            Align = alTop
+            BorderSpacing.Left = 3
+            BorderSpacing.Top = 10
+            BorderSpacing.Right = 3
+            BorderSpacing.Around = 3
+            Caption = 'EditCustomerEdiCode'
+            CaptionWidth = 300
+            MaxLength = 20
+            Password = False
+            NoDbLink = False
+            OnChange = EditChange
+            ReadOnly = False
+            TabOrder = 1
+          end
+        end
+      end
+    end
+  end
+  object DatasourceAddresses: TDataSource[2]
+    AutoEdit = False
+    DataSet = QueryAddresses
+    left = 192
+    top = 424
+  end
+  object DatasourceContacts: TDataSource[3]
+    AutoEdit = False
+    DataSet = QueryContacts
+    left = 448
+    top = 424
+  end
+  object QueryAddresses: TGQuery[4]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT'
+      'CA.Id,'
+      'CA.Address1, '
+      'CA.Address2, '
+      'CA.PostCode, '
+      'CA.City, '
+      'CAC.Id As CountryId, '
+      'CAC.CountryName,'
+      'A.Id as AreaId,'
+      'A.Name as AreaName,'
+      'C.MainAddressId,'
+      'C.MainDeliveryAddressId'
+      'FROM CustomerAddresses CA'
+      'INNER JOIN Customers C on C.Id = CA.CustomerId'
+      'LEFT OUTER JOIN Countries CAC ON CAC.CountryCode=CA.CountryCode '
+      'LEFT OUTER JOIN Areas A ON A.Id=CA.AreaId'
+      'WHERE CA.CustomerId = 2'
+    )
+    Params = <>
+    left = 704
+    top = 424
+    object QueryAddressesId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAddressesAddress1: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'Address1'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryAddressesAddress2: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'Address2'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryAddressesPostCode: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'PostCode'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAddressesCity: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'City'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryAddressesCountryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'CountryId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAddressesCountryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'CountryName'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryAddressesAreaId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AreaId'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAddressesAreaName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'AreaName'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryAddressesMainAddressId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainAddressId'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAddressesMainDeliveryAddressId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainDeliveryAddressId'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+  object QueryContacts: TGQuery[5]
+    Connection = DataModule1.Db
+    ReadOnly = True
+    SQL.Strings = (
+      'SELECT'
+      'C.MainContactId,'
+      'C.MainDeliveryContactId,'
+      'CC.Id,'
+      'CT.Id AS ContactId,'
+      'CC.CustomerId AS CustomerId,'
+      'CTT.Id AS ContactTitleId,'
+      'CTT.Name as ContactTitleName,'
+      'CT.FirstName, '
+      'CT.MiddleName, '
+      'CT.LastName,'
+      'CT.ContactFunction, '
+      'CT.Email,'
+      'CT.Phone,'
+      'CT.Fax,'
+      'CT.MobilePhone'
+      'FROM CustomerContacts CC '
+      'INNER JOIN Customers C ON C.Id = CC.CustomerId'
+      'INNER JOIN Contacts CT ON CT.Id=CC.ContactId'
+      'LEFT OUTER JOIN ContactTitles CTT ON CTT.Id=CT.ContactTitleId'
+      'WHERE CC.CustomerId =  :CustomerId'
+      'ORDER BY CT.LastName,CT.FirstName'
+    )
+    Params = <    
+      item
+        DataType = ftInteger
+        Name = 'CustomerId'
+        ParamType = ptInput
+      end>
+    left = 584
+    top = 424
+    ParamData = <    
+      item
+        DataType = ftInteger
+        Name = 'CustomerId'
+        ParamType = ptInput
+      end>
+    object QueryContactsId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryContactsMainContactId: TLongintField
+      FieldKind = fkData
+      FieldName = 'MainContactId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryContactsMainDeliveryContactId: TLongintField
+      FieldKind = fkData
+      FieldName = 'MainDeliveryContactId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryContactsContactId: TLongintField
+      FieldKind = fkData
+      FieldName = 'ContactId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object QueryContactsCustomerId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CustomerId'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryContactsContactTitleId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ContactTitleId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryContactsContactTitleName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'ContactTitleName'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryContactsFirstName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FirstName'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryContactsMiddleName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'MiddleName'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryContactsLastName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'LastName'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryContactsContactFunction: TStringField
+      FieldKind = fkData
+      FieldName = 'ContactFunction'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+      Size = 140
+    end
+    object QueryContactsEmail: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Email'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryContactsPhone: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Phone'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryContactsFax: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Fax'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryContactsMobilePhone: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'MobilePhone'
+      Index = 14
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+  end
+  object QueryAccounting: TGQuery[6]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      '     SELECT ML.Id, M.MoveDate, J.Code as Journal,'
+      '            M.MoveText,ML.Amount,RE.ReconciliationString,BSML.Id/BSML.Id as Matched,'
+      '           SIM.SalesDocId, CDP.Reference'
+      '     FROM Moves M                                                                  '
+      '     INNER JOIN MoveLines ML ON ML.MoveNumber=M.MoveNumber                         '
+      '     INNER JOIN Journals J ON J.Id = M.JournalId                                   '
+      '     INNER JOIN Accounts AC ON AC.Id=ML.AccountId                                  '
+      '     LEFT JOIN Reconciliations RE ON RE.MoveLineId=ML.MoveLineId                  '
+      '     LEFT JOIN BankStatementsMoveLines BSML ON BSML.MoveLineId=ML.MoveLineId   '
+      '     LEFT JOIN SalesInvoicesMoves SIM ON SIM.MoveId = M.Id '
+      '     LEFT JOIN CustomerDuesPayments CDP ON CDP.MoveLineId=ML.MoveLineId '
+      '     WHERE M.MoveDate >= ''2011-12-01'''
+      '       AND M.MoveDate <= ''2013-13-01'''
+      '       AND ML.AccountId = 52'
+      '     ORDER BY M.MoveDate desc, ML.MoveNumber desc'
+    )
+    Params = <>
+    left = 320
+    top = 424
+    object QueryAccountingId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAccountingMoveDate: TDateField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveDate'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryAccountingJournal: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'Journal'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 40
+    end
+    object QueryAccountingMoveText: TStringField
+      DisplayWidth = 200
+      FieldKind = fkData
+      FieldName = 'MoveText'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 200
+    end
+    object QueryAccountingAmount: TFloatField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Amount'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+      OnGetText = QueryAccountingAmountGetText
+      MaxValue = 0
+      MinValue = 0
+      Precision = 25
+    end
+    object QueryAccountingReconciliationString: TStringField
+      DisplayWidth = 12
+      FieldKind = fkData
+      FieldName = 'ReconciliationString'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 12
+    end
+    object QueryAccountingMatched: TFloatField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Matched'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+      MaxValue = 0
+      MinValue = 0
+      Precision = 16
+    end
+    object QueryAccountingSalesDocId: TLongintField
+      FieldKind = fkData
+      FieldName = 'SalesDocId'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAccountingReference: TStringField
+      DisplayWidth = 80
+      FieldKind = fkData
+      FieldName = 'Reference'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+  end
+  object DatasourceAccounting: TDataSource[7]
+    AutoEdit = False
+    DataSet = QueryAccounting
+    OnDataChange = DatasourceAccountingDataChange
+    left = 72
+    top = 424
+  end
+end

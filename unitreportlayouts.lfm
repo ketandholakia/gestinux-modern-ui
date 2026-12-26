@@ -1,0 +1,119 @@
+inherited FormReportLayouts: TFormReportLayouts
+  Left = 593
+  Height = 215
+  Top = 330
+  Width = 686
+  HelpType = htKeyword
+  HelpKeyword = 'ReportLayouts'
+  Caption = 'Report layouts'
+  ClientHeight = 215
+  ClientWidth = 686
+  Constraints.MinHeight = 200
+  Constraints.MinWidth = 400
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 175
+    Top = 40
+    Width = 686
+    Align = alClient
+    AutoFillColumns = True
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'Name'
+        Width = 335
+        FieldName = 'LayoutName'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'Distribution'
+        Width = 335
+        FieldName = 'Distribution'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    Footer = False
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object NavButtons: TGNavButtons[1]
+    Left = 1
+    Height = 38
+    Top = 1
+    Width = 684
+    BtnSelect = False
+    BtnNone = False
+    TabOrder = 1
+    OnClickAdd = NavButtonsClickAdd
+    OnClickEdit = NavButtonsClickEdit
+    OnClickDelete = NavButtonsClickDelete
+    OnClickExport = NavButtonsClickExport
+    OnClickImport = NavButtonsClickImport
+    Datasource = Datasource
+  end
+  object Datasource: TDataSource[2]
+    DataSet = Query
+    Left = 270
+    Top = 94
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT Id,LayoutName,Distribution '
+      'FROM ReportLayouts'
+      'ORDER BY LayoutName'
+    )
+    Params = <>
+    Left = 184
+    Top = 96
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryLayoutName: TStringField
+      DisplayWidth = 100
+      FieldKind = fkData
+      FieldName = 'LayoutName'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      OnGetText = QueryLayoutNameGetText
+      Size = 100
+    end
+    object QueryDistribution: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Distribution'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+  object DialogImportLayout: TOpenDialog[4]
+    DefaultExt = '.lrf'
+    Filter = 'LazReport layouts|*.lrf|All files|*.*'
+    FilterIndex = 0
+    Options = [ofPathMustExist, ofFileMustExist, ofEnableSizing, ofViewDetail]
+    Left = 66
+    Top = 96
+  end
+  object DialogExportLayout: TSaveDialog[5]
+    DefaultExt = '.lrf'
+    Filter = 'Layouts (LazReport)|*.lrf|All files|*.*'
+    FilterIndex = 0
+    Left = 400
+    Top = 94
+  end
+end

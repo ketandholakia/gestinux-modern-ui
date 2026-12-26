@@ -1,0 +1,1104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <Flags>
+        <CompatibilityMode Value="True"/>
+      </Flags>
+      <SessionStorage Value="InProjectDir"/>
+      <AutoCreateForms Value="False"/>
+      <Title Value="gestinux-test"/>
+      <UseXPManifest Value="True"/>
+    </General>
+    <BuildModes Count="4">
+      <Item1 Name="default" Default="True"/>
+      <Item2 Name="packaging">
+        <CompilerOptions>
+          <Version Value="11"/>
+          <Target>
+            <Filename Value="./gestinux"/>
+          </Target>
+          <SearchPaths>
+            <IncludeFiles Value="$(ProjOutDir)"/>
+            <Libraries Value="$(LazarusDir)/lcl/units/$(TargetCPU)-$(TargetOS)"/>
+            <OtherUnitFiles Value="$(LazarusDir)/lcl/units/$(TargetCPU)-$(TargetOS)"/>
+            <UnitOutputDirectory Value="tmp"/>
+          </SearchPaths>
+          <Parsing>
+            <SyntaxOptions>
+              <IncludeAssertionCode Value="True"/>
+              <AllowLabel Value="False"/>
+            </SyntaxOptions>
+          </Parsing>
+          <CodeGeneration>
+            <SmartLinkUnit Value="True"/>
+            <Optimizations>
+              <OptimizationLevel Value="3"/>
+            </Optimizations>
+          </CodeGeneration>
+          <Linking>
+            <Debugging>
+              <GenerateDebugInfo Value="False"/>
+              <DebugInfoType Value="dsDwarf3"/>
+              <UseLineInfoUnit Value="False"/>
+              <StripSymbols Value="True"/>
+            </Debugging>
+            <LinkSmart Value="True"/>
+            <Options>
+              <Win32>
+                <GraphicApplication Value="True"/>
+              </Win32>
+            </Options>
+          </Linking>
+          <Other>
+            <Verbosity>
+              <ShowNotes Value="False"/>
+              <ShowHints Value="False"/>
+            </Verbosity>
+            <OtherDefines Count="1">
+              <Define0 Value="SQLDEBUG"/>
+            </OtherDefines>
+          </Other>
+        </CompilerOptions>
+      </Item2>
+      <Item3 Name="check">
+        <CompilerOptions>
+          <Version Value="11"/>
+          <Target>
+            <Filename Value="./gestinux"/>
+          </Target>
+          <SearchPaths>
+            <IncludeFiles Value="$(ProjOutDir)"/>
+            <Libraries Value="$(LazarusDir)/lcl/units/$(TargetCPU)-$(TargetOS)"/>
+            <OtherUnitFiles Value="$(LazarusDir)/lcl/units/$(TargetCPU)-$(TargetOS)"/>
+            <UnitOutputDirectory Value="tmp"/>
+          </SearchPaths>
+          <Parsing>
+            <SyntaxOptions>
+              <IncludeAssertionCode Value="True"/>
+              <AllowLabel Value="False"/>
+            </SyntaxOptions>
+          </Parsing>
+          <CodeGeneration>
+            <Checks>
+              <IOChecks Value="True"/>
+              <RangeChecks Value="True"/>
+              <OverflowChecks Value="True"/>
+              <StackChecks Value="True"/>
+            </Checks>
+            <Optimizations>
+              <OptimizationLevel Value="0"/>
+            </Optimizations>
+          </CodeGeneration>
+          <Linking>
+            <Debugging>
+              <DebugInfoType Value="dsStabs"/>
+            </Debugging>
+            <Options>
+              <Win32>
+                <GraphicApplication Value="True"/>
+              </Win32>
+            </Options>
+          </Linking>
+          <Other>
+            <Verbosity>
+              <ShowHintsForUnusedUnitsInMainSrc Value="True"/>
+            </Verbosity>
+          </Other>
+        </CompilerOptions>
+      </Item3>
+      <Item4 Name="packaging_debian">
+        <CompilerOptions>
+          <Version Value="11"/>
+          <Target>
+            <Filename Value="./gestinux"/>
+          </Target>
+          <SearchPaths>
+            <IncludeFiles Value="$(ProjOutDir)"/>
+            <Libraries Value="$(LazarusDir)/lcl/units/$(TargetCPU)-$(TargetOS)"/>
+          </SearchPaths>
+          <Parsing>
+            <SyntaxOptions>
+              <IncludeAssertionCode Value="True"/>
+              <AllowLabel Value="False"/>
+            </SyntaxOptions>
+          </Parsing>
+          <CodeGeneration>
+            <SmartLinkUnit Value="True"/>
+            <Optimizations>
+              <OptimizationLevel Value="3"/>
+            </Optimizations>
+          </CodeGeneration>
+          <Linking>
+            <Debugging>
+              <GenerateDebugInfo Value="False"/>
+              <DebugInfoType Value="dsDwarf3"/>
+            </Debugging>
+          </Linking>
+          <Other>
+            <Verbosity>
+              <ShowHints Value="False"/>
+              <ShowHintsForUnusedUnitsInMainSrc Value="True"/>
+            </Verbosity>
+            <WriteFPCLogo Value="False"/>
+            <CustomOptions Value="-dDEBIAN"/>
+            <OtherDefines Count="1">
+              <Define0 Value="SQLDEBUG"/>
+            </OtherDefines>
+          </Other>
+        </CompilerOptions>
+      </Item4>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+    <RunParams>
+      <local>
+        <CommandLineParams Value="-u ${GESTINUX_UTIL}  -p /home/mrodot/.config/gestinux-test/gestinux-dev.cfg"/>
+        <LaunchingApplication PathPlusParams="/usr/X11R6/bin/xterm -T &apos;Lazarus Run Output&apos; -e $(LazarusDir)/tools/runwait.sh $(TargetCmdLine)"/>
+      </local>
+      <FormatVersion Value="2"/>
+      <Modes Count="1">
+        <Mode0 Name="default">
+          <local>
+            <CommandLineParams Value="-u ${GESTINUX_UTIL}  -p /home/mrodot/.config/gestinux-test/gestinux-dev.cfg"/>
+            <LaunchingApplication PathPlusParams="/usr/X11R6/bin/xterm -T &apos;Lazarus Run Output&apos; -e $(LazarusDir)/tools/runwait.sh $(TargetCmdLine)"/>
+          </local>
+        </Mode0>
+      </Modes>
+    </RunParams>
+    <RequiredPackages Count="8">
+      <Item1>
+        <PackageName Value="lazreportpdfexport"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="zcomponent"/>
+      </Item2>
+      <Item3>
+        <PackageName Value="gestinux_base"/>
+        <MinVersion Major="1" Minor="6" Valid="True"/>
+      </Item3>
+      <Item4>
+        <PackageName Value="gestinux_util"/>
+        <MinVersion Major="1" Minor="6" Valid="True"/>
+      </Item4>
+      <Item5>
+        <PackageName Value="FCL"/>
+        <MinVersion Major="1" Valid="True"/>
+      </Item5>
+      <Item6>
+        <PackageName Value="LCL"/>
+        <MinVersion Major="2" Release="2" Valid="True"/>
+      </Item6>
+      <Item7>
+        <PackageName Value="SDFLaz"/>
+        <MinVersion Minor="1" Release="1" Valid="True"/>
+      </Item7>
+      <Item8>
+        <PackageName Value="lazreport"/>
+        <MinVersion Minor="9" Release="9" Valid="True"/>
+      </Item8>
+    </RequiredPackages>
+    <Units Count="123">
+      <Unit0>
+        <Filename Value="gestinux.lpr"/>
+        <IsPartOfProject Value="True"/>
+      </Unit0>
+      <Unit1>
+        <Filename Value="unitdatamodule.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="DataModule1"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="DataModule"/>
+        <UnitName Value="UnitDataModule"/>
+      </Unit1>
+      <Unit2>
+        <Filename Value="unitcustomercontacts.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomerContacts"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomerContacts"/>
+      </Unit2>
+      <Unit3>
+        <Filename Value="unitimport.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormImport"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitImport"/>
+      </Unit3>
+      <Unit4>
+        <Filename Value="unitbalancesheet.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormBalanceSheet"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitBalanceSheet"/>
+      </Unit4>
+      <Unit5>
+        <Filename Value="unitsalescategories.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Formsalescategories"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitSalesCategories"/>
+      </Unit5>
+      <Unit6>
+        <Filename Value="unitreconciliation.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormReconciliation"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitReconciliation"/>
+      </Unit6>
+      <Unit7>
+        <Filename Value="unitbalance.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormBalance"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitBalance"/>
+      </Unit7>
+      <Unit8>
+        <Filename Value="unitcompany.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCompany"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCompany"/>
+      </Unit8>
+      <Unit9>
+        <Filename Value="unitframereport.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameReport"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <UnitName Value="UnitFrameReport"/>
+      </Unit9>
+      <Unit10>
+        <Filename Value="unitabout.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAbout"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAbout"/>
+      </Unit10>
+      <Unit11>
+        <Filename Value="unitcountries.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCountries"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCountries"/>
+      </Unit11>
+      <Unit12>
+        <Filename Value="unitframeaccountlist.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameAccountList"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <UnitName Value="UnitFrameAccountList"/>
+      </Unit12>
+      <Unit13>
+        <Filename Value="unitframejournallist.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FrameJournalList"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+        <UnitName Value="UnitFrameJournalList"/>
+      </Unit13>
+      <Unit14>
+        <Filename Value="unitgeneralledger.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormGeneralLedger"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitGeneralLedger"/>
+      </Unit14>
+      <Unit15>
+        <Filename Value="unitjournalreport.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormJournalReport"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitJournalReport"/>
+      </Unit15>
+      <Unit16>
+        <Filename Value="unitbankstatements.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormBankStatements"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitBankStatements"/>
+      </Unit16>
+      <Unit17>
+        <Filename Value="unitarea.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormArea"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitArea"/>
+      </Unit17>
+      <Unit18>
+        <Filename Value="unitquotes.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormQuotes"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitQuotes"/>
+      </Unit18>
+      <Unit19>
+        <Filename Value="unitareas.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAreas"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAreas"/>
+      </Unit19>
+      <Unit20>
+        <Filename Value="unitquote.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormQuote"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitQuote"/>
+      </Unit20>
+      <Unit21>
+        <Filename Value="unitunits.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormUnits"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitUnits"/>
+      </Unit21>
+      <Unit22>
+        <Filename Value="unitpaymentmodes.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormPaymentModes"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitPaymentModes"/>
+      </Unit22>
+      <Unit23>
+        <Filename Value="unittaxes.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormTaxes"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitTaxes"/>
+      </Unit23>
+      <Unit24>
+        <Filename Value="unitcustomergroups.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomerGroups"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomerGroups"/>
+      </Unit24>
+      <Unit25>
+        <Filename Value="unitjournal.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormJournal"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitJournal"/>
+      </Unit25>
+      <Unit26>
+        <Filename Value="unitimports.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormImports"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitImports"/>
+      </Unit26>
+      <Unit27>
+        <Filename Value="unitreportdefinitions.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormReportDefinitions"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitReportDefinitions"/>
+      </Unit27>
+      <Unit28>
+        <Filename Value="unitcustomers.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomers"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomers"/>
+      </Unit28>
+      <Unit29>
+        <Filename Value="unitcustomercontact.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomerContact"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomerContact"/>
+      </Unit29>
+      <Unit30>
+        <Filename Value="unitaccounts.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAccounts"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAccounts"/>
+      </Unit30>
+      <Unit31>
+        <Filename Value="unittariffs.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormTariffs"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitTariffs"/>
+      </Unit31>
+      <Unit32>
+        <Filename Value="unitsalesdoclinestaxes.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormSalesDocLinesTaxes"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitSalesDocLinesTaxes"/>
+      </Unit32>
+      <Unit33>
+        <Filename Value="unitmenu.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormMenu"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitMenu"/>
+      </Unit33>
+      <Unit34>
+        <Filename Value="unitcustomer.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomer"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomer"/>
+      </Unit34>
+      <Unit35>
+        <Filename Value="unitcustomeraddress.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomerAddress"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomerAddress"/>
+      </Unit35>
+      <Unit36>
+        <Filename Value="unitcustomergroup.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomerGroup"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomerGroup"/>
+      </Unit36>
+      <Unit37>
+        <Filename Value="unittax.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormTax"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitTax"/>
+      </Unit37>
+      <Unit38>
+        <Filename Value="unitpaymentmode.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormPaymentMode"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitPaymentMode"/>
+      </Unit38>
+      <Unit39>
+        <Filename Value="unitcountry.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCountry"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCountry"/>
+      </Unit39>
+      <Unit40>
+        <Filename Value="unitjournals.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormJournals"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitJournals"/>
+      </Unit40>
+      <Unit41>
+        <Filename Value="unitaccount.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAccount"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAccount"/>
+      </Unit41>
+      <Unit42>
+        <Filename Value="unitcustomeraddresses.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomerAddresses"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomerAddresses"/>
+      </Unit42>
+      <Unit43>
+        <Filename Value="unitcontacttitles.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormContactTitles"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitContactTitles"/>
+      </Unit43>
+      <Unit44>
+        <Filename Value="unitsalescategory.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormSalesCategory"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitSalesCategory"/>
+      </Unit44>
+      <Unit45>
+        <Filename Value="unitqueries.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormQueries"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitQueries"/>
+      </Unit45>
+      <Unit46>
+        <Filename Value="unitunit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormUnit"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitUnit"/>
+      </Unit46>
+      <Unit47>
+        <Filename Value="unittariff.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormTariff"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitTariff"/>
+      </Unit47>
+      <Unit48>
+        <Filename Value="unitcustomerpayments.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormCustomerPayments"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCustomerPayments"/>
+      </Unit48>
+      <Unit49>
+        <Filename Value="unitaccountingreports.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitAccountingReports"/>
+      </Unit49>
+      <Unit50>
+        <Filename Value="unitproductgroup.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormProductGroup"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitProductGroup"/>
+      </Unit50>
+      <Unit51>
+        <Filename Value="unitproductgroups.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormProductGroups"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitProductGroups"/>
+      </Unit51>
+      <Unit52>
+        <Filename Value="unitproducts.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormProducts"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitProducts"/>
+      </Unit52>
+      <Unit53>
+        <Filename Value="unitproduct.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormProduct"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitProduct"/>
+      </Unit53>
+      <Unit54>
+        <Filename Value="unitimportselect.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormImportSelect"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitImportSelect"/>
+      </Unit54>
+      <Unit55>
+        <Filename Value="unitimportcommon.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitImportCommon"/>
+      </Unit55>
+      <Unit56>
+        <Filename Value="unitcontacttitle.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormContactTitle"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitContactTitle"/>
+      </Unit56>
+      <Unit57>
+        <Filename Value="unitaccountingexport.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAccountingExport"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAccountingExport"/>
+      </Unit57>
+      <Unit58>
+        <Filename Value="unitaccountingtemplate.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAccountingTemplate"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAccountingTemplate"/>
+      </Unit58>
+      <Unit59>
+        <Filename Value="unitaccountingentry.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAccountingEntries"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAccountingEntry"/>
+      </Unit59>
+      <Unit60>
+        <Filename Value="unitsalesdoccopy.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormSalesDocCopy"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitSalesDocCopy"/>
+      </Unit60>
+      <Unit61>
+        <Filename Value="unitusers.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormUsers"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitUsers"/>
+      </Unit61>
+      <Unit62>
+        <Filename Value="unitorder.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormOrder"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitOrder"/>
+      </Unit62>
+      <Unit63>
+        <Filename Value="unitorders.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit63>
+      <Unit64>
+        <Filename Value="unitorders.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormOrders"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitOrders"/>
+      </Unit64>
+      <Unit65>
+        <Filename Value="unitsalesdocsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitSalesDocsBase"/>
+      </Unit65>
+      <Unit66>
+        <Filename Value="unitaccountingentryqueries.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="AccountingEntryQueries"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="DataModule"/>
+        <UnitName Value="UnitAccountingEntryQueries"/>
+      </Unit66>
+      <Unit67>
+        <Filename Value="unitgroups.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitGroups"/>
+      </Unit67>
+      <Unit68>
+        <Filename Value="unitcoeffstock.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitCoeffStock"/>
+      </Unit68>
+      <Unit69>
+        <Filename Value="unitproductstock.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormProductStock"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitProductStock"/>
+      </Unit69>
+      <Unit70>
+        <Filename Value="unitproductstocks.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormProductStocks"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitProductStocks"/>
+      </Unit70>
+      <Unit71>
+        <Filename Value="unitsalesdoc.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormSalesDoc"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitSalesDoc"/>
+      </Unit71>
+      <Unit72>
+        <Filename Value="unitdeliverybill.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormDeliveryBill"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitDeliveryBill"/>
+      </Unit72>
+      <Unit73>
+        <Filename Value="unitsalesinvoice.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormSalesInvoice"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitSalesInvoice"/>
+      </Unit73>
+      <Unit74>
+        <Filename Value="unitdeliverybills.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormDeliveryBills"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitDeliveryBills"/>
+      </Unit74>
+      <Unit75>
+        <Filename Value="unitsalesinvoices.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormSalesInvoices"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitSalesInvoices"/>
+      </Unit75>
+      <Unit76>
+        <Filename Value="unitsalesdocs.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormSalesDocs"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitSalesDocs"/>
+      </Unit76>
+      <Unit77>
+        <Filename Value="unitinventory.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormInventory"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitInventory"/>
+      </Unit77>
+      <Unit78>
+        <Filename Value="unitwarehouses.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormWarehouses"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitWarehouses"/>
+      </Unit78>
+      <Unit79>
+        <Filename Value="unitwarehouse.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormWarehouse"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitWarehouse"/>
+      </Unit79>
+      <Unit80>
+        <Filename Value="unitaccountingtemplates.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAccountingTemplates"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAccountingTemplates"/>
+      </Unit80>
+      <Unit81>
+        <Filename Value="languages/en_US.ini"/>
+        <IsPartOfProject Value="True"/>
+      </Unit81>
+      <Unit82>
+        <Filename Value="languages/fr_FR.ini"/>
+        <IsPartOfProject Value="True"/>
+      </Unit82>
+      <Unit83>
+        <Filename Value="unitbalancesheetfields.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormBalanceSheetFields"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitBalanceSheetFields"/>
+      </Unit83>
+      <Unit84>
+        <Filename Value="version.inc"/>
+        <IsPartOfProject Value="True"/>
+      </Unit84>
+      <Unit85>
+        <Filename Value="unitedi.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitEdi"/>
+      </Unit85>
+      <Unit86>
+        <Filename Value="unitunitsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitUnitsBase"/>
+      </Unit86>
+      <Unit87>
+        <Filename Value="unitproductgroupsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitProductGroupsBase"/>
+      </Unit87>
+      <Unit88>
+        <Filename Value="unitproductsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitProductsBase"/>
+      </Unit88>
+      <Unit89>
+        <Filename Value="unitsalescategoriesbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitSalesCategoriesBase"/>
+      </Unit89>
+      <Unit90>
+        <Filename Value="unitfiscalperiodsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitFiscalPeriodsBase"/>
+      </Unit90>
+      <Unit91>
+        <Filename Value="unittaxesbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitTaxesBase"/>
+      </Unit91>
+      <Unit92>
+        <Filename Value="unittariffsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitTariffsBase"/>
+      </Unit92>
+      <Unit93>
+        <Filename Value="unitjournalsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitJournalsBase"/>
+      </Unit93>
+      <Unit94>
+        <Filename Value="unitaccountingentriesbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitAccountingEntriesBase"/>
+      </Unit94>
+      <Unit95>
+        <Filename Value="unitbankstatementsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitBankStatementsBase"/>
+      </Unit95>
+      <Unit96>
+        <Filename Value="unitcontacttitlesbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitContactTitlesBase"/>
+      </Unit96>
+      <Unit97>
+        <Filename Value="unitcustomergroupsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitCustomerGroupsBase"/>
+      </Unit97>
+      <Unit98>
+        <Filename Value="unitpaymentmodesbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitPaymentModesBase"/>
+      </Unit98>
+      <Unit99>
+        <Filename Value="unitareasbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitAreasBase"/>
+      </Unit99>
+      <Unit100>
+        <Filename Value="unitreportlayoutsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitReportLayoutsBase"/>
+      </Unit100>
+      <Unit101>
+        <Filename Value="unitreportlayouts.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormReportLayouts"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitReportLayouts"/>
+      </Unit101>
+      <Unit102>
+        <Filename Value="unitcustomersbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitCustomersBase"/>
+      </Unit102>
+      <Unit103>
+        <Filename Value="unitcountriesbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitCountriesBase"/>
+      </Unit103>
+      <Unit104>
+        <Filename Value="unitwarehousesbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitWarehousesBase"/>
+      </Unit104>
+      <Unit105>
+        <Filename Value="unitaboutbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitAboutBase"/>
+      </Unit105>
+      <Unit106>
+        <Filename Value="unitreportdefinitionsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitReportDefinitionsBase"/>
+      </Unit106>
+      <Unit107>
+        <Filename Value="unitqueriesbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitQueriesBase"/>
+      </Unit107>
+      <Unit108>
+        <Filename Value="unitcheckdatabase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitCheckDatabase"/>
+      </Unit108>
+      <Unit109>
+        <Filename Value="unitcompanybase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitCompanyBase"/>
+      </Unit109>
+      <Unit110>
+        <Filename Value="unitorder.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit110>
+      <Unit111>
+        <Filename Value="unitdeliverybill.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit111>
+      <Unit112>
+        <Filename Value="unitdeliverybills.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit112>
+      <Unit113>
+        <Filename Value="unitsalesinvoice.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit113>
+      <Unit114>
+        <Filename Value="unitsalesinvoices.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit114>
+      <Unit115>
+        <Filename Value="unitquote.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit115>
+      <Unit116>
+        <Filename Value="unitquotes.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit116>
+      <Unit117>
+        <Filename Value="unitsalesdoc.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit117>
+      <Unit118>
+        <Filename Value="unitsalesdocs.lfm"/>
+        <IsPartOfProject Value="True"/>
+      </Unit118>
+      <Unit119>
+        <Filename Value="unitfiscalperiod.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormFiscalPeriod"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitFiscalPeriod"/>
+      </Unit119>
+      <Unit120>
+        <Filename Value="unitclosefiscalperiod.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormEndFiscalPeriod"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitCloseFiscalPeriod"/>
+      </Unit120>
+      <Unit121>
+        <Filename Value="unitfiscalperiods.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormFiscalPeriods"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitFiscalPeriods"/>
+      </Unit121>
+      <Unit122>
+        <Filename Value="unitaccountsbase.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="UnitAccountsBase"/>
+      </Unit122>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target>
+      <Filename Value="./gestinux"/>
+    </Target>
+    <SearchPaths>
+      <IncludeFiles Value="$(ProjOutDir)"/>
+      <Libraries Value="$(LazarusDir)/lcl/units/$(TargetCPU)-$(TargetOS)"/>
+      <UnitOutputDirectory Value="/home/mrodot/tmp/lazarus/gestinux-test"/>
+    </SearchPaths>
+    <Parsing>
+      <SyntaxOptions>
+        <IncludeAssertionCode Value="True"/>
+        <AllowLabel Value="False"/>
+      </SyntaxOptions>
+    </Parsing>
+    <CodeGeneration>
+      <Checks>
+        <IOChecks Value="True"/>
+        <RangeChecks Value="True"/>
+        <OverflowChecks Value="True"/>
+        <StackChecks Value="True"/>
+      </Checks>
+      <Optimizations>
+        <OptimizationLevel Value="0"/>
+      </Optimizations>
+    </CodeGeneration>
+    <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsDwarf2"/>
+      </Debugging>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="True"/>
+        </Win32>
+      </Options>
+    </Linking>
+    <Other>
+      <Verbosity>
+        <ShowHintsForUnusedUnitsInMainSrc Value="True"/>
+      </Verbosity>
+      <CompilerMessages>
+        <IgnoredMessages idx5024="True"/>
+      </CompilerMessages>
+      <CustomOptions Value="-dSQLDEBUG"/>
+      <OtherDefines Count="1">
+        <Define0 Value="SQLDEBUG"/>
+      </OtherDefines>
+    </Other>
+  </CompilerOptions>
+  <Debugging>
+    <Exceptions Count="2">
+      <Item1>
+        <Name Value="EAbort"/>
+      </Item1>
+      <Item2>
+        <Name Value="EZMySQLSilentException"/>
+      </Item2>
+    </Exceptions>
+  </Debugging>
+</CONFIG>

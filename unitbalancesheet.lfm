@@ -1,0 +1,315 @@
+inherited FormBalanceSheet: TFormBalanceSheet
+  Left = 308
+  Height = 400
+  Top = 203
+  Width = 912
+  HelpType = htKeyword
+  HelpKeyword = 'BalanceSheet'
+  ActiveControl = FrameReportCommon.EditDefinition
+  Caption = 'BalanceSheet'
+  ClientHeight = 400
+  ClientWidth = 912
+  Constraints.MinHeight = 400
+  Constraints.MinWidth = 600
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 55
+    Top = 345
+    Width = 912
+    Align = alBottom
+    TabOrder = 0
+    object BtnPreview: TGButton
+      AnchorSideTop.Control = PanelBottom
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = PanelBottom
+      AnchorSideBottom.Side = asrBottom
+      Left = 762
+      Height = 47
+      Top = 3
+      Width = 145
+      Anchors = [akTop, akRight, akBottom]
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 5
+      BorderSpacing.Bottom = 5
+      Caption = '&Preview'
+      Default = True
+      Kind = bkOK
+      Layout = blGlyphRight
+      Margin = 6
+      OnClick = BtnPreviewClick
+      TabOrder = 1
+    end
+    object BtnSave: TGButton
+      AnchorSideTop.Control = PanelBottom
+      AnchorSideRight.Control = BtnPreview
+      AnchorSideBottom.Control = PanelBottom
+      AnchorSideBottom.Side = asrBottom
+      Left = 642
+      Height = 47
+      Top = 3
+      Width = 115
+      Anchors = [akTop, akRight, akBottom]
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 5
+      BorderSpacing.Bottom = 5
+      Caption = 'Save'
+      Enabled = False
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000BA6A368FB969
+        35B5B86935EEB76835FFB56835FFB46734FFB26634FFB06533FFAE6433FFAC63
+        32FFAA6232FFA96132FFA86031FFA76031FEA66031F1A86131C4BA6A35DEEBC6
+        ADFFEAC5ADFFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFB
+        F8FFFEFBF8FFFEFBF8FFFEFBF8FFC89A7CFFC79879FFA76031EDBA6B37FEEDCA
+        B3FFE0A27AFFFEFAF7FF62C088FF62C088FF62C088FF62C088FF62C088FF62C0
+        88FF62C088FF62C088FFFDF9F6FFCA8D65FFC99B7CFFA76031FEBB6C38FFEECC
+        B6FFE1A27AFFFEFAF7FFBFDCC2FFBFDCC2FFBFDCC2FFBFDCC2FFBFDCC2FFBFDC
+        C2FFBFDCC2FFBFDCC2FFFDF9F6FFCD9068FFCC9E81FFA86132FFBB6B38FFEFCE
+        B8FFE1A279FFFEFAF7FF62C088FF62C088FF62C088FF62C088FF62C088FF62C0
+        88FF62C088FF62C088FFFDF9F6FFCF936AFFCEA384FFAA6132FFBA6A36FFEFD0
+        BBFFE2A27AFFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFB
+        F8FFFEFBF8FFFEFBF8FFFEFBF8FFD3966DFFD2A78AFFAB6232FFBB6A36FFF0D2
+        BEFFE2A37AFFE2A37AFFE1A37AFFE2A37BFFE1A37BFFE0A178FFDE9F77FFDD9F
+        76FFDC9D74FFD99B72FFD89971FFD69970FFD5AB8EFFAD6333FFBB6A36FFF2D5
+        C2FFE3A37AFFE3A37AFFE2A37BFFE2A37BFFE2A47BFFE1A279FFE0A178FFDEA0
+        77FFDE9E75FFDC9D74FFDA9B73FFD99B73FFDAB095FFAF6433FFBB6A36FFF2D8
+        C5FFE3A47BFFE3A37AFFE3A47AFFE2A47BFFE2A37BFFE1A37BFFE1A279FFDFA0
+        77FFDE9F76FFDD9E74FFDB9C72FFDC9D74FFDDB59AFFB16534FFBB6B36FFF4D9
+        C7FFE6A67DFFC88C64FFC98D65FFC98E67FFCB926CFFCB926DFFCA9069FFC88C
+        65FFC88C64FFC88C64FFC88C64FFDA9C74FFE1BA9FFFB36634FFBB6B36FEF4DC
+        C9FFE7A77DFFF9ECE1FFF9ECE1FFF9EDE3FFFCF4EEFFFDFAF7FFFDF7F3FFFAED
+        E5FFF7E7DBFFF7E5D9FFF6E5D8FFDEA077FFE4BEA4FFB46734FFBC6B36FAF5DD
+        CCFFE7A87EFFFAF0E8FFFAF0E8FFC98D66FFFAF0E9FFFDF8F3FFFEFAF8FFFCF4
+        EFFFF9E9DFFFF7E7DBFFF7E5D9FFE0A278FFE7C2A9FFB66835FFBC6B36F0F6DF
+        D0FFE8A87EFFFCF6F1FFFCF6F1FFC88C64FFFAF1E9FFFBF4EEFFFDFAF7FFFDF9
+        F6FFFAF0E8FFF8E8DDFFF7E6DBFFE1A37AFFEFD5C3FFB76935FEBC6B36D8F6DF
+        D1FFE9AA80FFFEFAF6FFFDFAF6FFC88C64FFFBF3EEFFFBF1EAFFFCF6F2FFFEFB
+        F8FFFCF6F1FFF9ECE2FFF8E7DBFFEED0BAFFECD0BDFFBB703EF8BC6B369BF6E0
+        D1FFF7E0D1FFFEFBF8FFFEFBF7FFFDF9F6FFFCF5F0FFFAF0EAFFFBF2EDFFFDF9
+        F6FFFDFAF7FFFBF1EBFFF8E9DFFEECD0BDFBC9895EECB5693563BC6B3671BC6B
+        3690BC6B36CCBC6B36EEBC6B36FABB6B36FEBB6B36FFBB6A36FFBB6A36FFBC6C
+        39FFBD6E3BFFBB6D3AFFBB6B38EFBB703ECBB6693554FFFFFF00
+      }
+      Layout = blGlyphRight
+      Margin = 6
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnRefresh: TGButton
+      AnchorSideLeft.Control = PanelBottom
+      AnchorSideTop.Control = PanelBottom
+      Left = 3
+      Height = 47
+      Top = 3
+      Width = 117
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      Caption = '&Refresh'
+      Kind = bkRetry
+      OnClick = ComputeAll
+      TabOrder = 2
+    end
+  end
+  object PanelTop: TGPanel[1]
+    Left = 0
+    Height = 62
+    Top = 63
+    Width = 912
+    Align = alTop
+    AutoSize = True
+    TabOrder = 1
+    object EditPeriod: TGPeriodEdit
+      Left = 3
+      Height = 26
+      Top = 3
+      Width = 906
+      Align = alTop
+      BorderSpacing.Around = 3
+      Caption = 'EditPeriod'
+      CaptionWidth = 180
+      Enabled = True
+      NoDbLink = False
+      ReadOnly = False
+      TabOrder = 0
+    end
+    inline AccountList: TFrameAccountList
+      Top = 32
+      Width = 912
+      Align = alTop
+      ClientWidth = 912
+      OnClick = AccountListClick
+      ParentBackground = False
+      TabOrder = 1
+      inherited EditAccounts: TGEditButton
+        Width = 906
+        DirectInput = True
+        OnChange = nil
+        ReadOnly = False
+      end
+    end
+  end
+  inline FrameReportCommon: TFrameReport[2]
+    Height = 63
+    Width = 912
+    Align = alTop
+    ClientHeight = 63
+    ClientWidth = 912
+    TabOrder = 2
+    DesignLeft = 349
+    DesignTop = 223
+    inherited EditDefinition: TGEditButton
+      Width = 906
+      OnButtonClick = EditDefinitionButtonClick
+      OnChange = EditDefinitionChange
+    end
+    inherited EditLayout: TGEditButton
+      Width = 906
+      OnButtonClick = EditLayoutButtonClick
+      OnChange = EditLayoutChange
+    end
+    inherited Report: TfrReport
+      DataType = dtDataSet
+      Left = 88
+      Top = 224
+    end
+  end
+  object Panel1: TPanel[3]
+    Left = 0
+    Height = 220
+    Top = 125
+    Width = 912
+    Align = alClient
+    ClientHeight = 220
+    ClientWidth = 912
+    TabOrder = 3
+    object Grid: TGGrid
+      Left = 4
+      Height = 212
+      Top = 4
+      Width = 702
+      Align = alClient
+      BorderSpacing.Around = 3
+      Columns = <      
+        item
+          PickList.Strings = (
+            'Constant'
+            'CompanyData'
+            'Period dates'
+            'Account list'
+          )
+          Title.Caption = 'VariableName'
+          Width = 147
+        end      
+        item
+          ButtonStyle = cbsPickList
+          PickList.Strings = (
+            'Constant'
+            'CompanyData'
+            'PeriodData'
+            'Computation'
+          )
+          Title.Caption = 'ComputationType'
+          Width = 147
+        end      
+        item
+          ButtonStyle = cbsEllipsis
+          Title.Caption = 'Parameter'
+          Width = 149
+        end      
+        item
+          ButtonStyle = cbsNone
+          ReadOnly = True
+          Title.Caption = 'ComputedValue'
+        end      
+        item
+          ButtonStyle = cbsCheckboxColumn
+          Title.Caption = 'Duplicate'
+        end>
+      DefaultRowHeight = 27
+      ExtendedSelect = False
+      Options = [goFixedVertLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowMoving, goEditing, goTabs, goAlwaysShowEditor, goDblClickAutoSize, goSmoothScroll, goScrollKeepVisible]
+      PopupMenu = GridMenu
+      TabOrder = 0
+      OnColRowDeleted = GridColRowDeleted
+      OnEditButtonClick = GridEditButtonClick
+      OnPrepareCanvas = GridPrepareCanvas
+      OnSelectEditor = GridSelectEditor
+      OnValidateEntry = GridValidateEntry
+      OnGetCellEditable = GridGetCellEditable
+      OnGetRowDeletable = GridGetRowDeletable
+      OnValidRow = GridValidRow
+    end
+    object PanelUnusedAccount: TGPanel
+      Left = 709
+      Height = 218
+      Top = 1
+      Width = 202
+      Align = alRight
+      TabOrder = 1
+      object GridUnusedAccounts: TGGrid
+        Left = 0
+        Height = 192
+        Hint = 'List of accounts '
+        Top = 26
+        Width = 202
+        Align = alClient
+        Columns = <        
+          item
+            Title.Caption = 'Account'
+          end        
+          item
+            Title.Caption = 'Debit'
+          end        
+          item
+            Title.Caption = 'Credit'
+          end        
+          item
+            Title.Caption = 'Title'
+            Visible = False
+          end>
+        FixedCols = 0
+        GOptions = []
+        Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goTabs, goRowSelect, goSmoothScroll]
+        TabOrder = 0
+        OnMouseMove = GridUnusedAccountsMouseMove
+      end
+      object PanelUnusedAccountsTitle: TGPanel
+        Left = 0
+        Height = 26
+        Top = 0
+        Width = 202
+        Align = alTop
+        TabOrder = 1
+        object LabelUnusedAccountsTitle: TGLabel
+          Left = 0
+          Height = 26
+          Hint = 'ReportMightBeUnbalanced'
+          Top = 0
+          Width = 202
+          Caption = 'Unused accounts'
+          Font.Color = clRed
+          Font.Style = [fsBold]
+          Align = alClient
+        end
+      end
+    end
+  end
+  object ReportQueryGL: TfrDBDataSet[4]
+    Left = 208
+    Top = 224
+  end
+  object GridMenu: TGPopupMenu[5]
+    Left = 352
+    Top = 224
+    object MenuItemDeleteRow: TMenuItem
+      Caption = 'DeleteRow'
+      OnClick = MenuItemDeleteRowClick
+    end
+  end
+end

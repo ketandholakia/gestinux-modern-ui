@@ -1,0 +1,285 @@
+inherited FormSalesDocs: TFormSalesDocs
+  Left = 663
+  Height = 400
+  Top = 246
+  Width = 800
+  HelpType = htKeyword
+  HelpKeyword = 'SalesInvoices'
+  ActiveControl = PanelTop
+  Caption = 'Sales documents'
+  ClientHeight = 400
+  ClientWidth = 800
+  Constraints.MinHeight = 400
+  Constraints.MinWidth = 800
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object PanelTop: TGPanel[0]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 800
+    Align = alTop
+    TabOrder = 0
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 38
+      Top = 1
+      Width = 798
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = DatasourceSalesDocs
+    end
+  end
+  object Grid: TGDbGrid[1]
+    Left = 0
+    Height = 310
+    Top = 40
+    Width = 800
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'InvoiceDate'
+        FieldName = 'InvoiceDate'
+      end    
+      item
+        Title.Caption = 'InvoiceCode'
+        FieldName = 'InvoiceCode'
+      end    
+      item
+        Title.Caption = 'CustomerName'
+        FieldName = 'CustomerName'
+      end    
+      item
+        Title.Caption = 'InvoicePostCode'
+        FieldName = 'InvoicePostCode'
+      end    
+      item
+        Title.Caption = 'InvoiceCity'
+        FieldName = 'InvoiceCity'
+      end    
+      item
+        Title.Caption = 'InvoiceContactName'
+        FieldName = 'InvoiceContactName'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'Validated'
+        Width = 30
+        FieldName = 'Validated'
+      end    
+      item
+        Title.Caption = 'LayoutName'
+        FieldName = 'LayoutName'
+      end    
+      item
+        MinSize = 50
+        Title.Caption = 'TotalWOTaxes'
+        FieldName = 'TotalWOTaxes'
+      end>
+    DataSource = DatasourceSalesDocs
+    FixedCols = 0
+    Footer = False
+    TabOrder = 1
+  end
+  object pnl_bottom: TGPanel[2]
+    Left = 0
+    Height = 50
+    Top = 350
+    Width = 800
+    Align = alBottom
+    TabOrder = 2
+    object BtnCopy: TGButton
+      AnchorSideLeft.Control = NavButtons
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pnl_bottom
+      AnchorSideRight.Control = NavButtons
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = pnl_bottom
+      AnchorSideBottom.Side = asrBottom
+      Left = 694
+      Height = 44
+      Top = 3
+      Width = 104
+      Anchors = [akTop, akRight, akBottom]
+      BorderSpacing.Top = 3
+      BorderSpacing.Bottom = 3
+      Caption = 'Copy'
+      TabOrder = 0
+    end
+    object BtnEdiExport: TGButton
+      AnchorSideLeft.Control = pnl_bottom
+      AnchorSideTop.Control = pnl_bottom
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = pnl_bottom
+      AnchorSideBottom.Side = asrBottom
+      Left = 3
+      Height = 44
+      Top = 3
+      Width = 117
+      Anchors = [akTop, akLeft, akBottom]
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Bottom = 3
+      Caption = 'Export'
+      OnClick = BtnEdiExportClick
+      TabOrder = 1
+      Visible = False
+    end
+    object BtnEDIImport: TGButton
+      AnchorSideLeft.Control = BtnEdiExport
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = pnl_bottom
+      AnchorSideRight.Control = pnl_bottom
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = pnl_bottom
+      AnchorSideBottom.Side = asrBottom
+      Left = 123
+      Height = 44
+      Top = 3
+      Width = 104
+      Anchors = [akTop, akLeft, akBottom]
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Bottom = 3
+      Caption = 'Import'
+      OnClick = BtnEDIImportClick
+      TabOrder = 2
+      Visible = False
+    end
+  end
+  object DatasourceSalesDocs: TDataSource[3]
+    AutoEdit = False
+    DataSet = Query
+    Enabled = False
+    left = 680
+    top = 96
+  end
+  object Query: TGQuery[4]
+    SQL.Strings = (
+      'SELECT                                                            '
+      '  SD.Id,                                                          '
+      '  SD.DocDate,                                                 '
+      '  SD.DocCode,                                                 '
+      '  SD.CustomerName,                                                '
+      '  SD.InvoicePostCode,                                             '
+      '  SD.InvoiceCity,                                                 '
+      '  SD.InvoiceContactName,                                          '
+      '  SD.Validated,                                                   '
+      '  RL.LayoutName,                                                  '
+      '  SUM(SDL.Quantity*SDL.UnitPrice) AS TotalWoTaxes,'
+      '  CASE '
+      '     WHEN SUM(SDL.Quantity*SDL.UnitPrice) > 0 THEN ''SalesInvoice'''
+      '     ELSE ''CreditNote'''
+      '     END AS DocType'
+      'FROM SalesDocs SD'
+      'JOIN SalesDocsLines SDL ON SDL.DocId=SD.Id                 '
+      'LEFT OUTER JOIN ReportLayouts RL ON RL.Id=SD.LayoutId             '
+      'GROUP BY SD.Id, SD.DocDate, SD.DocCode, SD.CustomerName,  '
+      '         SD.InvoicePostCode,SD.InvoiceCity, SD.InvoiceContactName,'
+      '         SD.Validated, RL.LayoutName                              '
+      'ORDER BY SD.DocDate, SD.Id ;                                 '
+    )
+    Params = <>
+    left = 552
+    top = 96
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryDocDate: TDateField
+      FieldKind = fkData
+      FieldName = 'DocDate'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryCustomerName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'CustomerName'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryInvoicePostCode: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'InvoicePostCode'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryInvoiceCity: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'InvoiceCity'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryInvoiceContactName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'InvoiceContactName'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryValidated: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Validated'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryLayoutName: TStringField
+      DisplayWidth = 400
+      FieldKind = fkData
+      FieldName = 'LayoutName'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      OnGetText = QueryLayoutNameGetText
+      Size = 400
+    end
+    object QueryTotalWOTaxes: TLargeintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'TotalWOTaxes'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+      OnGetText = QueryTotalWOTaxesGetText
+    end
+  end
+end

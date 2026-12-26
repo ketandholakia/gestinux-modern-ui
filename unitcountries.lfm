@@ -1,0 +1,142 @@
+inherited FormCountries: TFormCountries
+  Left = 563
+  Height = 270
+  Top = 260
+  Width = 619
+  HelpType = htKeyword
+  HelpKeyword = 'Countries'
+  ActiveControl = Panel1
+  Caption = 'Countries'
+  ClientHeight = 270
+  ClientWidth = 619
+  Constraints.MinHeight = 270
+  Constraints.MinWidth = 530
+  OnShow = FormShow
+  object Panel1: TGPanel[0]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 619
+    Align = alTop
+    TabOrder = 0
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 38
+      Top = 1
+      Width = 617
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Grid: TGDbGrid[1]
+    Left = 0
+    Height = 230
+    Top = 40
+    Width = 619
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'CountryCode'
+        Width = 103
+        FieldName = 'CountryCode'
+      end    
+      item
+        Title.Caption = 'CountryName'
+        Width = 108
+        FieldName = 'CountryName'
+      end    
+      item
+        Title.Caption = 'CountryNameEnglish'
+        FieldName = 'CountryNameEnglish'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 1
+    OnDblClick = GridDblClick
+  end
+  object Datasource: TDataSource[2]
+    AutoEdit = False
+    DataSet = Query
+    left = 256
+    top = 144
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT                                 '
+      'CC.Id,                '
+      'CC.Code as CountryCode,                '
+      'CN.Id AS CountryId,                                 '
+      'CN.CountryName,                        '
+      'CNEN.CountryName AS CountryNameEnglish '
+      'FROM CountryCodes CC           '
+      'LEFT JOIN Countries CN         '
+      '     ON CN.CountryCodeId=CC.Id '
+      '     AND CN.UserLanguage = ''xx_XX'' '
+      'LEFT JOIN Countries CNEN         '
+      '     ON CNEN.CountryCodeId=CC.Id '
+      '     AND CNEN.UserLanguage = ''en_US'' '
+      'ORDER BY CC.Code, CN.UserLanguage    '
+    )
+    Params = <>
+    left = 120
+    top = 144
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCountryCode: TStringField
+      DisplayWidth = 2
+      FieldKind = fkData
+      FieldName = 'CountryCode'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 2
+    end
+    object QueryCountryId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CountryId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryCountryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'CountryName'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryCountryNameEnglish: TStringField
+      FieldKind = fkData
+      FieldName = 'CountryNameEnglish'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 200
+    end
+  end
+end

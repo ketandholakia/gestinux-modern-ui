@@ -1,0 +1,72 @@
+inherited FormName: TFormName
+  Left = 602
+  Height = 100
+  Top = 301
+  Width = 400
+  ActiveControl = EditName
+  AutoSize = True
+  Caption = 'Name'
+  ClientHeight = 100
+  ClientWidth = 400
+  Constraints.MinHeight = 100
+  Constraints.MinWidth = 400
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  object EditName: TGEdit[0]
+    Left = 6
+    Height = 23
+    Top = 13
+    Width = 388
+    Align = alTop
+    BorderSpacing.Left = 3
+    BorderSpacing.Top = 10
+    BorderSpacing.Right = 3
+    BorderSpacing.Around = 3
+    Caption = 'Name'
+    CaptionWidth = 150
+    MaxLength = 50
+    Password = False
+    NoDbLink = False
+    OnChange = EditChange
+    ReadOnly = False
+    TabOrder = 0
+  end
+  object PanelBottom: TGPanel[1]
+    Left = 0
+    Height = 50
+    Top = 50
+    Width = 400
+    Align = alBottom
+    TabOrder = 1
+    object BtnSave: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 247
+      Height = 30
+      Top = 16
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      ModalResult = 1
+      TabOrder = 0
+    end
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnSave
+      Left = 92
+      Height = 30
+      Top = 16
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 5
+      Cancel = True
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+end

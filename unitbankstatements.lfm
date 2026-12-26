@@ -1,0 +1,371 @@
+inherited FormBankStatements: TFormBankStatements
+  Left = 395
+  Height = 593
+  Top = 149
+  Width = 700
+  HelpType = htKeyword
+  HelpKeyword = 'BankStatements'
+  Caption = 'BankStatements'
+  ClientHeight = 593
+  ClientWidth = 700
+  Constraints.MinHeight = 350
+  Constraints.MinWidth = 700
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  ParentBiDiMode = False
+  Position = poOwnerFormCenter
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 50
+    Top = 543
+    Width = 700
+    Align = alBottom
+    TabOrder = 0
+    object BtnMatch: TGButton
+      AnchorSideRight.Control = BtnGenerateAccountingRecord
+      Left = 414
+      Height = 30
+      Top = 12
+      Width = 140
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Match'
+      Kind = bkAll
+      OnClick = BtnMatchClick
+      TabOrder = 0
+    end
+    object BtnDelete: TGButton
+      AnchorSideRight.Control = BtnMatch
+      Left = 272
+      Height = 30
+      Top = 12
+      Width = 139
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = 'Delete'
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00806D5EFF7C614CFF806249FF816249FF816249FF816249FF816249FF8362
+        48FF816348FF816249FF7C614CFF806D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF007C614CFFE6CCB4FFD1B69CFFD2B59AFFD1B398FFD2B295FFCBAB8EFFCBA9
+        8CFFC8A689FFC6A389FFDCBDA4FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF007C614CFFEED4BCFFEDD2B8FFEFD2B7FFEDCFB4FFEFCFB2FFEECEB1FFF1CF
+        B2FFF0CEB1FFEFCCB2FFEBCCB3FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00806D5EFF7C614CFF806249FF816249FF816249FF826449FF816348FF8362
+        48FF836248FF84624AFF7E614CFF806D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+      }
+      OnClick = BtnDeleteClick
+      TabOrder = 1
+    end
+    object BtnGenerateAccountingRecord: TGButton
+      AnchorSideTop.Control = PanelBottom
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 557
+      Height = 30
+      Top = 12
+      Width = 140
+      Anchors = [akRight]
+      BorderSpacing.Top = 6
+      BorderSpacing.Right = 3
+      Caption = '&Create record'
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFC00FFFFF700806D5EFF7B604BFF7D624DFF806D
+        5EFFFFFFF700FFFFFC00FDFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFB00FFFFF2007C614CFFECCEB5FFECCEB5FF7C61
+        4CFFFFFFF200FFFFFB00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFC00FFFFFB00FFFFF500FFFFED00856346FFEFCFB2FFCBAB8EFF8563
+        46FFFFFFEB00FFFFF500FFFFFB00FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFF800FFFFF200FFFFED00FFFFE6008E6342FFF6D0AEFFD2AC8AFF8E63
+        42FFFFFFE600FFFFED00FFFFF200FFFFF700FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00806D5EFF7C614DFF836248FF8A6343FF8E6342FFD2AC8AFFD4AB8AFF9063
+        41FF8E6342FF876246FF7E624AFF826D5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF007C614CFFE6CCB4FFD3B59CFFD4B497FFD5B395FFD4B294FFCFAC8BFFCFA9
+        89FFCCA688FFC6A487FFDCBEA3FF7E614CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF007C614CFFEED4BCFFEFD2B7FFF2D2B5FFF1CFB2FFEDCFB2FFEFCFB2FFF5CF
+        B1FFF4CEB0FFEFCDB0FFEBCDB2FF7F634BFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00806D5EFF7A624CFF836248FF8A6343FF8A6343FFEDCFB4FFEDCFB4FF8C63
+        43FF8C6342FF856346FF7F634BFF816F5EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFF700FFFFF200FFFFEB00FFFFE6008A6245FFECCEB5FFECCEB5FF8A62
+        45FFFFFFE600FFFFEB00FFFFF100FFFFF700FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFC00FFFFFB00FFFFF500FFFFED00836248FFEACEB6FFEACEB6FF8362
+        48FFFFFFEB00FFFFF500FFFFF900FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFB00FFFFF2007C614CFFE8CDB8FFE8CDB8FF7C61
+        4CFFFFFFF200FFFFFA00FFFFFF00FFFFFE00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFC00FFFFF700806D5EFF7C614CFF7C614CFF806D
+        5EFFFFFFF700FFFFFC00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+      }
+      OnClick = BtnGenerateAccountingRecordClick
+      TabOrder = 2
+    end
+    object BtnImport: TGButton
+      AnchorSideLeft.Control = PanelBottom
+      Left = 3
+      Height = 30
+      Top = 12
+      Width = 133
+      BorderSpacing.Left = 3
+      BorderSpacing.Right = 3
+      Caption = 'Import'
+      Enabled = False
+      OnClick = BtnImportClick
+      TabOrder = 3
+    end
+  end
+  object PanelTop: TGPanel[1]
+    Left = 0
+    Height = 185
+    Top = 0
+    Width = 700
+    Align = alTop
+    AutoSize = True
+    TabOrder = 1
+    object EditBank: TGEditButton
+      Left = 6
+      Height = 31
+      Top = 6
+      Width = 691
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Around = 3
+      Caption = 'Bank'
+      CaptionWidth = 180
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = BtnBanksClick
+      ReadOnly = False
+      TabOrder = 0
+      Visible = True
+    end
+    object EditInitialBalance: TGEdit
+      AnchorSideTop.Side = asrBottom
+      Left = 6
+      Height = 26
+      Top = 75
+      Width = 691
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Around = 3
+      Caption = 'InitialBalance'
+      CaptionWidth = 180
+      MaxLength = 20
+      Password = False
+      NoDbLink = False
+      ReadOnly = True
+      TabOrder = 1
+    end
+    object EditStartDate: TGEdit
+      AnchorSideTop.Side = asrBottom
+      Left = 6
+      Height = 26
+      Top = 43
+      Width = 691
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Around = 3
+      Caption = 'StartDate'
+      CaptionWidth = 180
+      MaxLength = 20
+      Password = False
+      NoDbLink = False
+      ReadOnly = True
+      TabOrder = 2
+    end
+    object EditFinalBalance: TGEdit
+      AnchorSideTop.Side = asrBottom
+      Left = 6
+      Height = 26
+      Top = 133
+      Width = 691
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Around = 3
+      Caption = 'FinalBalance'
+      CaptionWidth = 180
+      MaxLength = 20
+      Password = False
+      NoDbLink = False
+      ReadOnly = True
+      TabOrder = 3
+    end
+    object LabelFirstUnmatchedStatement: TGLabel
+      Left = 10
+      Height = 23
+      Top = 104
+      Width = 690
+      BorderSpacing.Left = 10
+      BorderSpacing.Top = 3
+    end
+    object LabelFirstUnmatchedAccounting: TGLabel
+      Left = 10
+      Height = 23
+      Top = 162
+      Width = 690
+      BorderSpacing.Left = 10
+      BorderSpacing.Top = 3
+    end
+  end
+  object Splitter1: TSplitter[2]
+    Left = 426
+    Height = 358
+    Top = 185
+    Width = 5
+  end
+  object PanelLeft: TGPanel[3]
+    Left = 0
+    Height = 358
+    Top = 185
+    Width = 426
+    Align = alLeft
+    TabOrder = 3
+    object GridBankStatements: TGGrid
+      Left = 0
+      Height = 336
+      Top = 22
+      Width = 426
+      Align = alClient
+      Columns = <      
+        item
+          Font.Style = [fsBold]
+          Title.Caption = 'Date'
+        end      
+        item
+          Font.Style = [fsBold]
+          Title.Caption = 'Text'
+        end      
+        item
+          Alignment = taRightJustify
+          Font.Style = [fsBold]
+          Title.Alignment = taRightJustify
+          Title.Caption = 'Debit'
+        end      
+        item
+          Alignment = taRightJustify
+          Font.Style = [fsBold]
+          Title.Alignment = taRightJustify
+          Title.Caption = 'Credit'
+        end>
+      DefaultRowHeight = 18
+      FixedCols = 0
+      GOptions = [ggoInsertRow, ggoAppendRow]
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goDrawFocusSelected, goColSizing, goEditing, goTabs, goAlwaysShowEditor, goDblClickAutoSize, goSmoothScroll, goScrollKeepVisible]
+      TabOrder = 0
+      OnSelection = GridBankStatementsSelection
+      OnValidateEntry = GridBankStatementsValidateEntry
+      OnGetCellEditable = GridBankStatementsGetCellEditable
+      OnValidRow = GridBankStatementsValidRow
+    end
+    object PanelLeftTop: TGPanel
+      Left = 0
+      Height = 22
+      Top = 0
+      Width = 426
+      Align = alTop
+      TabOrder = 1
+      object LabelBankOperations: TGLabel
+        Left = 0
+        Height = 22
+        Top = 0
+        Width = 426
+        Caption = 'LabelBankOperations'
+        Align = alClient
+      end
+    end
+  end
+  object PanelRight: TGPanel[4]
+    Left = 431
+    Height = 358
+    Top = 185
+    Width = 269
+    Align = alClient
+    TabOrder = 4
+    object GridAccounting: TGGrid
+      Left = 0
+      Height = 336
+      Top = 22
+      Width = 269
+      Align = alClient
+      Columns = <      
+        item
+          ReadOnly = True
+          Title.Caption = 'Date'
+        end      
+        item
+          ReadOnly = True
+          Title.Caption = 'Text'
+        end      
+        item
+          ReadOnly = True
+          Title.Caption = 'Counterpart'
+        end      
+        item
+          Title.Caption = ' '
+          Visible = False
+        end>
+      DefaultRowHeight = 18
+      FixedCols = 0
+      GOptions = []
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowSelect, goDblClickAutoSize, goSmoothScroll]
+      TabOrder = 0
+      OnCompareCells = GridAccountingCompareCells
+      OnDblClick = GridAccountingDblClick
+    end
+    object PanelRightTop: TGPanel
+      Left = 0
+      Height = 22
+      Top = 0
+      Width = 269
+      Align = alTop
+      TabOrder = 1
+      object LabelMatchingAccountingLines: TGLabel
+        Left = 0
+        Height = 22
+        Top = 0
+        Width = 269
+        Caption = 'LabelMatchingAccountingLines'
+        Align = alClient
+      end
+    end
+  end
+end

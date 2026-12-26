@@ -1,0 +1,89 @@
+inherited FormDeliveryBills: TFormDeliveryBills
+  Left = 575
+  Height = 300
+  Top = 256
+  Caption = 'FormDeliveryBills'
+  ClientHeight = 300
+  Constraints.MinHeight = 300
+  OnCreate = FormCreate
+  OnShow = FormShow
+  inherited PanelTop: TGPanel
+    inherited NavButtons: TGNavButtons
+      Anchors = [akTop, akRight]
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+    end
+  end
+  inherited Grid: TGDbGrid
+    Height = 210
+    Columns = <    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'DocDate'
+        FieldName = 'DocDate'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'Code'
+        FieldName = 'Code'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'CustomerName'
+        FieldName = 'CustomerName'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'InvoicePostCode'
+        FieldName = 'InvoicePostCode'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'InvoiceCity'
+        FieldName = 'InvoiceCity'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'InvoiceContactName'
+        FieldName = 'InvoiceContactName'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        PickList.Strings = (        )
+        Title.Caption = 'Validated'
+        Width = 30
+        FieldName = 'Validated'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'LayoutName'
+        FieldName = 'LayoutName'
+      end    
+      item
+        MinSize = 50
+        PickList.Strings = (        )
+        Title.Caption = 'TotalWOTaxes'
+        FieldName = 'TotalWOTaxes'
+      end>
+    OnDblClick = GridDblClick
+  end
+  inherited pnl_bottom: TGPanel
+    Top = 250
+    inherited BtnCopy: TGButton
+      OnClick = BtnCopyClick
+    end
+    inherited BtnEdiExport: TGButton
+      OnClick = BtnEdiExportClick
+      Visible = True
+    end
+  end
+  inherited DatasourceSalesDocs: TDataSource
+    AutoEdit = True
+    Enabled = True
+    OnDataChange = DatasourceSalesDocsDataChange
+  end
+  inherited Query: TGQuery
+    left = 553
+  end
+end

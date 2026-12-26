@@ -1,0 +1,167 @@
+inherited FormSalesCategories: TFormSalesCategories
+  Left = 1129
+  Height = 200
+  Top = 127
+  Width = 686
+  HelpType = htKeyword
+  HelpKeyword = 'SalesCategories'
+  ActiveControl = Panel1
+  Caption = 'Sales Categories'
+  ClientHeight = 200
+  ClientWidth = 686
+  Constraints.MinHeight = 200
+  Constraints.MinWidth = 400
+  OnShow = FormShow
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 160
+    Top = 40
+    Width = 686
+    Align = alClient
+    AutoFillColumns = True
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'Name'
+        Width = 133
+        FieldName = 'Name'
+      end    
+      item
+        Title.Caption = 'Account'
+        Width = 133
+        FieldName = 'Account'
+      end    
+      item
+        Title.Caption = 'AccountName'
+        Width = 133
+        FieldName = 'AccountName'
+      end    
+      item
+        Title.Caption = 'QuoteLayoutName'
+        Width = 133
+        FieldName = 'QuoteLayoutName'
+      end    
+      item
+        Title.Caption = 'LayoutName'
+        Width = 133
+        FieldName = 'InvoiceLayoutName'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object Panel1: TGPanel[1]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 686
+    Align = alTop
+    TabOrder = 1
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 38
+      Top = 1
+      Width = 684
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Datasource: TDataSource[2]
+    DataSet = Query
+    left = 496
+    top = 88
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT '
+      '  SC.Id, '
+      '  SC.Name, '
+      '  AC.Account, '
+      '  AC.Name AS AccountName, '
+      '  QRL.LayoutName as QuoteLayoutName,'
+      '  IRL.LayoutName as InvoiceLayoutName'
+      'FROM SalesCategories SC'
+      'LEFT OUTER JOIN Accounts AC ON AC.Id=SC.DefaultSalesAccountId'
+      'LEFT OUTER JOIN ReportLayouts QRL ON QRL.Id = SC.QuoteLayoutId'
+      'LEFT OUTER JOIN ReportLayouts IRL ON IRL.Id = SC.InvoiceLayoutId'
+      'ORDER BY SC.Name'
+    )
+    Params = <>
+    left = 344
+    top = 90
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryAccount: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Account'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object QueryAccountName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'AccountName'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryQuoteLayoutName: TStringField
+      DisplayWidth = 400
+      FieldKind = fkData
+      FieldName = 'QuoteLayoutName'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      OnGetText = QueryLayoutNameGetText
+      Size = 400
+    end
+    object QueryInvoiceLayoutName: TStringField
+      DisplayWidth = 400
+      FieldKind = fkData
+      FieldName = 'InvoiceLayoutName'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      OnGetText = QueryLayoutNameGetText
+      Size = 400
+    end
+  end
+end

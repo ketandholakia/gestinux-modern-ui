@@ -1,0 +1,23 @@
+Package: gestinux
+Version: <replaced by build-pkg.sh>
+Section: misc
+Priority: optional
+Architecture: <replaced by build-pkg.sh>
+Depends: <replaced by build-pkg.sh>
+Maintainer: <replaced by build-pkg.sh>
+Installed-Size: <replaced by build-pkg.sh>
+Homepage: http://gestinux.net
+Description: Accounting and billing software
+ Gestinux connects to a MySql, MariaDB or PostgreSQL server, can create it's 
+ database the first time, and import data in various formats. 
+ .
+ You can make accounting entries, reconcile and check bank statements, 
+ print or make PDF documents for general ledger, journals, balance sheets. 
+ You can also define products and customers and then create and print quotes, orders, invoices,
+ and enter and check customer payments. 
+ .
+ More information in the wiki.
+
+
+
+

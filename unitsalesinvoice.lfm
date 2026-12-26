@@ -1,0 +1,134 @@
+inherited FormSalesInvoice: TFormSalesInvoice
+  Left = 458
+  Top = 232
+  Width = 956
+  Caption = 'FormSalesInvoice'
+  ClientWidth = 956
+  OnCreate = FormCreate
+  inherited PageControl: TGPageControl
+    Width = 956
+    TabIndex = 2
+    inherited TabSheetInvoice: TTabSheet
+      ClientWidth = 952
+      inherited Panel1: TGPanel
+        Width = 952
+        inherited PanelInvoice: TGPanel
+          Width = 952
+          inherited EditInvoiceAddress2: TGEdit
+            Width = 940
+          end
+          inherited EditInvoiceCity: TGEdit
+            Width = 940
+          end
+          inherited EditInvoicePostCode: TGEdit
+            Width = 940
+          end
+          inherited EditInvoiceCountry: TGEditButton
+            Width = 940
+          end
+          inherited EditTariff: TGEditButton
+            Width = 940
+          end
+          inherited EditSalesCategory: TGEditButton
+            Width = 940
+          end
+          inherited EditInvoiceContact: TGEditButton
+            Width = 943
+          end
+          inherited EditInvoiceAddress1: TGEditButton
+            Width = 943
+          end
+        end
+      end
+    end
+    inherited TabSheetDelivery: TTabSheet
+      ClientWidth = 952
+    end
+    inherited TabSheetLines: TTabSheet
+      inherited PanelLines: TGPanel
+        inherited PanelLinesButtons: TGPanel
+        end
+        inherited Grid: TGGrid
+        end
+      end
+    end
+    inherited TabSheetTaxes: TTabSheet
+      ClientWidth = 952
+    end
+    inherited TabSheetPayment: TTabSheet
+      ClientWidth = 952
+    end
+    inherited TabSheetDocument: TTabSheet
+      ClientWidth = 952
+      inherited EntryPanelDocument: TGEntryPanel
+        Height = 293
+        Width = 1051
+        inherited FrameReportSalesDoc: TFrameReport
+          Height = 293
+          Width = 1051
+          Align = alClient
+          ClientHeight = 293
+          ClientWidth = 1051
+          inherited EditDefinition: TGEditButton
+            AnchorSideLeft.Control = FrameReportSalesDoc
+            AnchorSideTop.Control = FrameReportSalesDoc
+            AnchorSideRight.Control = FrameReportSalesDoc
+            Width = 1045
+            Visible = False
+          end
+          inherited EditLayout: TGEditButton
+            AnchorSideLeft.Control = FrameReportSalesDoc
+            AnchorSideRight.Control = FrameReportSalesDoc
+            Width = 1045
+            OnButtonClick = nil
+          end
+          inherited Report: TfrReport
+            left = 405
+            top = 8
+          end
+          inherited frTNPDFExport1: TfrTNPDFExport
+            left = 222
+            top = 108
+          end
+        end
+      end
+    end
+  end
+  inherited PanelTop: TGPanel
+    Width = 956
+    inherited EditDate: TGDateEdit
+      Width = 947
+      Caption = 'EditDate'
+    end
+    inherited EditCustomer: TGEditButton
+      Width = 950
+      Caption = 'EditCustomer'
+    end
+    inherited EditCode: TGEdit
+      Width = 947
+      Caption = 'EditCode'
+    end
+  end
+  inherited PanelBottom: TGPanel
+    Width = 956
+    inherited BtnCancel: TGButton
+      Left = 527
+      OnClick = BtnCancelClick
+    end
+    inherited BtnSave: TGButton
+      Left = 670
+      OnClick = BtnSaveClick
+    end
+    inherited BtnValidate: TGButton
+      Left = 813
+      OnClick = BtnValidateClick
+    end
+  end
+  inherited QueryDoc: TGQuery
+    Active = False
+  end
+  inherited frReport1: TfrReport
+    left = 216
+    top = 296
+  end
+end

@@ -1,0 +1,265 @@
+inherited FormProducts: TFormProducts
+  Left = 528
+  Height = 368
+  Top = 286
+  Width = 750
+  HelpType = htKeyword
+  HelpKeyword = 'Products'
+  ActiveControl = PanelTop
+  Caption = 'Products'
+  ClientHeight = 368
+  ClientWidth = 750
+  Constraints.MinHeight = 300
+  Constraints.MinWidth = 750
+  OnShow = FormShow
+  object PanelTop: TGPanel[0]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 750
+    Align = alTop
+    TabOrder = 0
+    object pnl_nav: TGPanel
+      Left = 0
+      Height = 40
+      Top = 0
+      Width = 750
+      Align = alClient
+      TabOrder = 0
+      object NavButtons: TGNavButtons
+        AnchorSideLeft.Control = PanelTop
+        AnchorSideTop.Control = PanelTop
+        AnchorSideRight.Side = asrBottom
+        AnchorSideBottom.Control = PanelTop
+        AnchorSideBottom.Side = asrCenter
+        Left = 1
+        Height = 37
+        Top = 1
+        Width = 748
+        BtnSelect = False
+        BtnNone = False
+        Anchors = [akTop, akLeft, akBottom]
+        TabOrder = 0
+        OnClickAdd = BtnNewClick
+        OnClickEdit = BtnEditClick
+        OnClickDelete = BtnDeleteClick
+        Datasource = Datasource
+      end
+    end
+    object btnUpdateStock: TGButton
+      AnchorSideTop.Control = PanelTop
+      AnchorSideRight.Control = PanelTop
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Control = PanelTop
+      AnchorSideBottom.Side = asrBottom
+      Left = 622
+      Height = 38
+      Top = 1
+      Width = 126
+      Anchors = [akTop, akRight, akBottom]
+      BorderSpacing.Top = 1
+      BorderSpacing.Right = 2
+      BorderSpacing.Bottom = 1
+      Caption = 'UpdateStock'
+      OnClick = btnUpdateStockClick
+      TabOrder = 1
+    end
+  end
+  object Grid: TGDbGrid[1]
+    Left = 0
+    Height = 328
+    Top = 40
+    Width = 750
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'CustomerName'
+        FieldName = 'Name'
+      end    
+      item
+        Title.Caption = 'Code'
+        FieldName = 'Code'
+      end    
+      item
+        Title.Caption = 'GroupName'
+        FieldName = 'GroupName'
+      end    
+      item
+        Title.Caption = 'SalesUnitSingular'
+        FieldName = 'SalesUnitSingular'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'StockManaged'
+        FieldName = 'StockManaged'
+      end    
+      item
+        ButtonStyle = cbsNone
+        Title.Caption = 'UpdateDate'
+        FieldName = 'UpdateDate'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 1
+    OnDblClick = GridDblClick
+  end
+  object Datasource: TDataSource[2]
+    DataSet = Query
+    left = 568
+    top = 104
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT '
+      'P.Id, '
+      'P.Code,'
+      'P.Name,'
+      'PG.Id AS GroupId,'
+      'PG.Name AS GroupName,'
+      'PU.Id AS SalesUnitId,'
+      'PU.Singular AS SalesUnitSingular,'
+      'PU.Plural AS SalesUnitPlural,'
+      'P.PublicDescription,'
+      'P.InternalNotes,'
+      'P.Stockmanaged,'
+      'P.UpdateDate'
+      'FROM Products P'
+      'LEFT OUTER JOIN ProductGroups PG ON PG.Id=P.GroupId'
+      'LEFT OUTER JOIN Units PU ON PU.Id=P.SalesUnitId'
+      'ORDER BY P.Name'
+    )
+    Params = <>
+    left = 432
+    top = 104
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCode: TStringField
+      DisplayWidth = 12
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 12
+    end
+    object QueryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryGroupId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'GroupId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryGroupName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'GroupName'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QuerySalesUnitId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesUnitId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QuerySalesUnitSingular: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'SalesUnitSingular'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QuerySalesUnitPlural: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'SalesUnitPlural'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryPublicDescription: TMemoField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'PublicDescription'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object QueryInternalNotes: TMemoField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'InternalNotes'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object QueryStockmanaged: TSmallintField
+      FieldKind = fkData
+      FieldName = 'StockManaged'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+end

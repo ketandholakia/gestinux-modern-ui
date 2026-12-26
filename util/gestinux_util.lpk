@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="gestinux_util"/>
+    <Type Value="RunAndDesignTime"/>
+    <AddToProjectUsesSection Value="True"/>
+    <Author Value="Tintinux"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <IncludeFiles Value="$(LazarusDir)/lcl/include;images"/>
+        <OtherUnitFiles Value="$(LazarusDir)/lcl/units/$(TargetCPU)-$(TargetOS)/gtk2;$(LazarusDir)/lcl/units/$(TargetCPU)-$(TargetOS)"/>
+        <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+      <Parsing>
+        <SyntaxOptions>
+          <IncludeAssertionCode Value="True"/>
+          <UseAnsiStrings Value="False"/>
+        </SyntaxOptions>
+      </Parsing>
+      <CodeGeneration>
+        <SmartLinkUnit Value="True"/>
+        <Checks>
+          <IOChecks Value="True"/>
+          <RangeChecks Value="True"/>
+          <OverflowChecks Value="True"/>
+          <StackChecks Value="True"/>
+        </Checks>
+        <VerifyObjMethodCallValidity Value="True"/>
+        <Optimizations>
+          <OptimizationLevel Value="0"/>
+        </Optimizations>
+        <SmallerCode Value="True"/>
+      </CodeGeneration>
+      <Linking>
+        <Debugging>
+          <DebugInfoType Value="dsStabs"/>
+          <UseLineInfoUnit Value="False"/>
+        </Debugging>
+      </Linking>
+      <Other>
+        <Verbosity>
+          <ShowWarn Value="False"/>
+          <ShowNotes Value="False"/>
+          <ShowHints Value="False"/>
+        </Verbosity>
+      </Other>
+    </CompilerOptions>
+    <Description Value="Components for Gestinux"/>
+    <License Value="GPL"/>
+    <Version Major="1" Minor="6"/>
+    <Files Count="43">
+      <Item1>
+        <Filename Value="gedit.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GEdit"/>
+      </Item1>
+      <Item2>
+        <Filename Value="gtranslations.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GTranslations"/>
+      </Item2>
+      <Item3>
+        <Filename Value="gsplash.pas"/>
+        <AddToUsesPkgSection Value="False"/>
+        <UnitName Value="gsplash"/>
+      </Item3>
+      <Item4>
+        <Filename Value="gsplash.lfm"/>
+        <Type Value="LFM"/>
+      </Item4>
+      <Item5>
+        <Filename Value="gnavbuttons.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GNavbuttons"/>
+      </Item5>
+      <Item6>
+        <Filename Value="glabel.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GLabel"/>
+      </Item6>
+      <Item7>
+        <Filename Value="gcheckbox.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GCheckBox"/>
+      </Item7>
+      <Item8>
+        <Filename Value="gcombobox.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GComboBox"/>
+      </Item8>
+      <Item9>
+        <Filename Value="gradiogroup.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="gradiogroup"/>
+      </Item9>
+      <Item10>
+        <Filename Value="gdateedit.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GDateEdit"/>
+      </Item10>
+      <Item11>
+        <Filename Value="gdatetimeedit.pas"/>
+        <HasRegisterProc Value="True"/>
+        <AddToUsesPkgSection Value="False"/>
+        <UnitName Value="GDateTimeEdit"/>
+      </Item11>
+      <Item12>
+        <Filename Value="gspinedit.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GSpinEdit"/>
+      </Item12>
+      <Item13>
+        <Filename Value="gmemo.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GMemo"/>
+      </Item13>
+      <Item14>
+        <Filename Value="gmenu.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="gmenu"/>
+      </Item14>
+      <Item15>
+        <Filename Value="gbutton.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="gbutton"/>
+      </Item15>
+      <Item16>
+        <Filename Value="gpagecontrol.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GPageControl"/>
+      </Item16>
+      <Item17>
+        <Filename Value="gcoloredit.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GColorEdit"/>
+      </Item17>
+      <Item18>
+        <Filename Value="gframe.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GFrame"/>
+      </Item18>
+      <Item19>
+        <Filename Value="ggrid.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GGrid"/>
+      </Item19>
+      <Item20>
+        <Filename Value="gdbgrid.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="gdbgrid"/>
+      </Item20>
+      <Item21>
+        <Filename Value="gdatabases.lfm"/>
+        <Type Value="LFM"/>
+      </Item21>
+      <Item22>
+        <Filename Value="gdatabases.pas"/>
+        <AddToUsesPkgSection Value="False"/>
+        <UnitName Value="gdatabases"/>
+      </Item22>
+      <Item23>
+        <Filename Value="gpanel.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GPanel"/>
+      </Item23>
+      <Item24>
+        <Filename Value="gtranslator.lfm"/>
+        <Type Value="LFM"/>
+      </Item24>
+      <Item25>
+        <Filename Value="gtranslator.pas"/>
+        <UnitName Value="GTranslator"/>
+      </Item25>
+      <Item26>
+        <Filename Value="gfileedit.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GFileEdit"/>
+      </Item26>
+      <Item27>
+        <Filename Value="geditbutton.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GEditButton"/>
+      </Item27>
+      <Item28>
+        <Filename Value="gform.lfm"/>
+        <Type Value="LFM"/>
+      </Item28>
+      <Item29>
+        <Filename Value="gform.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GForm"/>
+      </Item29>
+      <Item30>
+        <Filename Value="glanguages.lfm"/>
+        <Type Value="LFM"/>
+      </Item30>
+      <Item31>
+        <Filename Value="glanguages.pas"/>
+        <UnitName Value="GLanguages"/>
+      </Item31>
+      <Item32>
+        <Filename Value="gdbidentification.lfm"/>
+        <Type Value="LFM"/>
+      </Item32>
+      <Item33>
+        <Filename Value="gdbidentification.pas"/>
+        <UnitName Value="GDbidentification"/>
+      </Item33>
+      <Item34>
+        <Filename Value="gimage.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GImage"/>
+      </Item34>
+      <Item35>
+        <Filename Value="gname.pas"/>
+        <UnitName Value="GName"/>
+      </Item35>
+      <Item36>
+        <Filename Value="gname.lfm"/>
+        <Type Value="LFM"/>
+      </Item36>
+      <Item37>
+        <Filename Value="gfolderedit.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GFolderEdit"/>
+      </Item37>
+      <Item38>
+        <Filename Value="gmessage.pas"/>
+        <UnitName Value="gmessage"/>
+      </Item38>
+      <Item39>
+        <Filename Value="gmessage.lfm"/>
+        <Type Value="LFM"/>
+      </Item39>
+      <Item40>
+        <Filename Value="gdatabase.pas"/>
+        <UnitName Value="GDatabase"/>
+      </Item40>
+      <Item41>
+        <Filename Value="gdatabase.lfm"/>
+        <Type Value="LFM"/>
+      </Item41>
+      <Item42>
+        <Filename Value="gcommongui.pas"/>
+        <UnitName Value="GCommonGUI"/>
+      </Item42>
+      <Item43>
+        <Filename Value="gdbconnection.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="GDbConnection"/>
+      </Item43>
+    </Files>
+    <CompatibilityMode Value="True"/>
+    <RequiredPkgs Count="3">
+      <Item1>
+        <PackageName Value="gestinux_base"/>
+        <MaxVersion Major="1" Minor="5"/>
+        <MinVersion Major="1" Minor="6" Valid="True"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="LCL"/>
+        <MaxVersion Major="1" Minor="2"/>
+        <MinVersion Major="2" Valid="True"/>
+      </Item2>
+      <Item3>
+        <PackageName Value="FCL"/>
+        <MinVersion Major="1" Valid="True"/>
+      </Item3>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+    <CustomOptions Items="ExternHelp" Version="2">
+      <_ExternHelp Items="Count"/>
+    </CustomOptions>
+  </Package>
+</CONFIG>

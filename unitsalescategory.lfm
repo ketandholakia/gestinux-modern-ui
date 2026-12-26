@@ -1,0 +1,216 @@
+inherited FormSalesCategory: TFormSalesCategory
+  Left = 549
+  Height = 461
+  Top = 215
+  Width = 625
+  HelpType = htKeyword
+  HelpKeyword = 'SalesCategories'
+  Caption = 'SalesCategory entry'
+  ClientHeight = 461
+  ClientWidth = 625
+  Constraints.MinHeight = 350
+  Constraints.MinWidth = 500
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 50
+    Top = 411
+    Width = 625
+    Align = alBottom
+    TabOrder = 0
+    object BtnSave: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 472
+      Height = 30
+      Top = 12
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      ModalResult = 6
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnSave
+      Left = 317
+      Height = 30
+      Top = 12
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 5
+      Cancel = True
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+  object Grid: TGGrid[1]
+    Left = 0
+    Height = 219
+    Top = 192
+    Width = 625
+    Align = alClient
+    BorderSpacing.Top = 8
+    Columns = <    
+      item
+        MinSize = 160
+        MaxSize = 160
+        ReadOnly = True
+        Title.Caption = 'TaxGroup'
+        Width = 160
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        MinSize = 80
+        MaxSize = 80
+        SizePriority = 2
+        Title.Alignment = taCenter
+        Title.Caption = 'Applicable'
+        Width = 80
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Alignment = taCenter
+        Title.Caption = 'Required'
+      end    
+      item
+        ReadOnly = True
+        Title.Caption = 'DefaultTax'
+        Width = 250
+      end>
+    FixedCols = 0
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goEditing, goTabs, goAlwaysShowEditor, goSmoothScroll]
+    TabOrder = 1
+    OnClick = GridClick
+    OnGetCellEditable = GridGetCellEditable
+  end
+  object PanelTop: TGEntryPanel[2]
+    Left = 0
+    Height = 184
+    Top = 0
+    Width = 625
+    Align = alTop
+    AutoSize = False
+    Table = DataModule1.TableSalesCategories
+    TabOrder = 2
+    object EditDefaultSalesAccount: TGEditButton
+      Left = 6
+      Height = 26
+      Top = 38
+      Width = 613
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'DefaultSalesAccount'
+      CaptionWidth = 180
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditDefaultSalesAccountButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 0
+      Visible = True
+    end
+    object EditName: TGEdit
+      AnchorSideRight.Side = asrBottom
+      Left = 6
+      Height = 26
+      Top = 6
+      Width = 613
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Name'
+      CaptionWidth = 180
+      MaxLength = 50
+      Password = False
+      NoDbLink = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 1
+    end
+    object EditQuoteLayout: TGEditButton
+      Left = 6
+      Height = 26
+      Top = 67
+      Width = 613
+      BorderSpacing.Left = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'QuoteLayout'
+      CaptionWidth = 180
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditLayoutButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 2
+      Visible = True
+    end
+    object EditInvoiceLayout: TGEditButton
+      Left = 6
+      Height = 26
+      Top = 154
+      Width = 613
+      BorderSpacing.Left = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'InvoiceLayout'
+      CaptionWidth = 180
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditLayoutButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 3
+      Visible = True
+    end
+    object EditOrderLayout: TGEditButton
+      Left = 6
+      Height = 26
+      Top = 96
+      Width = 613
+      BorderSpacing.Left = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'OrderLayout'
+      CaptionWidth = 180
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditLayoutButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 4
+      Visible = True
+    end
+    object EditDeliveryBillLayout: TGEditButton
+      Left = 6
+      Height = 26
+      Top = 125
+      Width = 613
+      BorderSpacing.Left = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'DeliveryBillLayout'
+      CaptionWidth = 180
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditLayoutButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 5
+      Visible = True
+    end
+  end
+end

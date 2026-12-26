@@ -1,0 +1,86 @@
+inherited FormTariff: TFormTariff
+  Left = 602
+  Height = 100
+  Top = 301
+  Width = 400
+  HelpType = htKeyword
+  HelpKeyword = 'Tariffs'
+  AutoSize = True
+  Caption = 'Tarif'
+  ClientHeight = 100
+  ClientWidth = 400
+  Constraints.MinHeight = 100
+  Constraints.MinWidth = 400
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 38
+    Top = 62
+    Width = 400
+    Align = alBottom
+    TabOrder = 0
+    object BtnSave: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 247
+      Height = 30
+      Top = -1
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      ModalResult = 6
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnSave
+      Left = 92
+      Height = 30
+      Top = -1
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 5
+      Cancel = True
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+  object PanelEntry: TGEntryPanel[1]
+    Left = 0
+    Height = 62
+    Top = 0
+    Width = 400
+    AutoSize = False
+    Table = DataModule1.TableTariffs
+    TabOrder = 1
+    object EditName: TGEdit
+      AnchorSideLeft.Control = Owner
+      AnchorSideTop.Control = Owner
+      AnchorSideRight.Control = Owner
+      AnchorSideRight.Side = asrBottom
+      Left = 6
+      Height = 23
+      Top = 13
+      Width = 388
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 10
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Name'
+      CaptionWidth = 150
+      MaxLength = 50
+      Password = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 0
+    end
+  end
+end

@@ -1,0 +1,260 @@
+inherited FormTranslator: TFormTranslator
+  Left = 501
+  Height = 600
+  Top = 185
+  Width = 858
+  ActiveControl = PanelHaut
+  Caption = 'Translation Editor'
+  ClientHeight = 600
+  ClientWidth = 858
+  Constraints.MinHeight = 600
+  Constraints.MinWidth = 800
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  OnClose = FormClose
+  object PanelHaut: TPanel[0]
+    Left = 0
+    Height = 445
+    Top = 0
+    Width = 858
+    Align = alClient
+    ClientHeight = 445
+    ClientWidth = 858
+    TabOrder = 0
+    Visible = False
+    object Splitter1: TSplitter
+      Left = 334
+      Height = 443
+      Hint = 'To change width of lists'
+      Top = 1
+      Width = 5
+      Color = clWindowText
+      ParentColor = False
+    end
+    object EditSectionsList: TListBox
+      Left = 1
+      Height = 443
+      Top = 1
+      Width = 333
+      Align = alLeft
+      ItemHeight = 0
+      OnClick = EditSectionsListClick
+      ScrollWidth = 331
+      TabOrder = 0
+    end
+    object EditKeysList: TListBox
+      AnchorSideRight.Control = PanelHaut
+      Left = 339
+      Height = 443
+      Hint = 'Keys list for a section'
+      Top = 1
+      Width = 515
+      Align = alClient
+      BorderSpacing.Right = 3
+      Color = clWindow
+      ExtendedSelect = False
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'MS Sans Serif'
+      IntegralHeight = True
+      ItemHeight = 0
+      OnClick = EditKeysListClick
+      OnDrawItem = EditKeysListDrawItem
+      ParentFont = False
+      ScrollWidth = 513
+      Style = lbOwnerDrawFixed
+      TabOrder = 1
+    end
+  end
+  object StatusBar1: TStatusBar[1]
+    Left = 0
+    Height = 23
+    Top = 577
+    Width = 858
+    Panels = <>
+  end
+  object PanelBas: TPanel[2]
+    Left = 0
+    Height = 132
+    Top = 445
+    Width = 858
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 132
+    ClientWidth = 858
+    TabOrder = 1
+    object LabelLanguageRef: TLabel
+      Left = 96
+      Height = 1
+      Top = 22
+      Width = 1
+      ParentColor = False
+    end
+    object PanelBottom: TPanel
+      Left = 0
+      Height = 39
+      Top = 93
+      Width = 858
+      Align = alBottom
+      AutoSize = True
+      ClientHeight = 39
+      ClientWidth = 858
+      TabOrder = 1
+      object BtnClean: TGButton
+        AnchorSideTop.Control = PanelBottom
+        AnchorSideRight.Control = BtnFindSection
+        Left = 469
+        Height = 28
+        Hint = 'To find a word in section list, starting at current position'
+        Top = 7
+        Width = 117
+        Anchors = [akTop, akRight]
+        BorderSpacing.Top = 3
+        BorderSpacing.Right = 3
+        BorderSpacing.Around = 3
+        Caption = 'Clean'
+        Kind = bkNoToAll
+        OnClick = BtnCleanClick
+        TabOrder = 0
+      end
+      object BtnFindSection: TGButton
+        AnchorSideTop.Control = PanelBottom
+        AnchorSideRight.Control = BtnNextMissing
+        Left = 592
+        Height = 28
+        Hint = 'To find a word in section list, starting at current position'
+        Top = 7
+        Width = 98
+        Anchors = [akTop, akRight]
+        BorderSpacing.Top = 3
+        BorderSpacing.Right = 3
+        BorderSpacing.Around = 3
+        Caption = '&Find section'
+        Glyph.Data = {
+          76010000424D7601000000000000760000002800000020000000100000000100
+          04000000000000010000130B0000130B00001000000000000000000000000000
+          800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
+          333333333333333333FF33333333333330003FF3FFFFF3333777003000003333
+          300077F777773F333777E00BFBFB033333337773333F7F33333FE0BFBF000333
+          330077F3337773F33377E0FBFBFBF033330077F3333FF7FFF377E0BFBF000000
+          333377F3337777773F3FE0FBFBFBFBFB039977F33FFFFFFF7377E0BF00000000
+          339977FF777777773377000BFB03333333337773FF733333333F333000333333
+          3300333777333333337733333333333333003333333333333377333333333333
+          333333333333333333FF33333333333330003333333333333777333333333333
+          3000333333333333377733333333333333333333333333333333
+        }
+        NumGlyphs = 2
+        OnClick = BtnFindSectionClick
+        TabOrder = 1
+      end
+      object BtnNextMissing: TGButton
+        AnchorSideTop.Control = PanelBottom
+        AnchorSideRight.Control = PanelBottom
+        AnchorSideRight.Side = asrBottom
+        Left = 696
+        Height = 28
+        Hint = 'check if all translations are completed and compute a checksum'
+        Top = 7
+        Width = 155
+        Anchors = [akTop, akRight]
+        BorderSpacing.Top = 3
+        BorderSpacing.Right = 3
+        BorderSpacing.Around = 3
+        Caption = '&Next missing'
+        Glyph.Data = {
+          76010000424D7601000000000000760000002800000020000000100000000100
+          04000000000000010000120B0000120B00001000000000000000000000000000
+          800000800000008080008000000080008000808000007F7F7F00BFBFBF000000
+          FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00555555555555
+          555555555555555555555555555555555555555555FF55555555555559055555
+          55555555577FF5555555555599905555555555557777F5555555555599905555
+          555555557777FF5555555559999905555555555777777F555555559999990555
+          5555557777777FF5555557990599905555555777757777F55555790555599055
+          55557775555777FF5555555555599905555555555557777F5555555555559905
+          555555555555777FF5555555555559905555555555555777FF55555555555579
+          05555555555555777FF5555555555557905555555555555777FF555555555555
+          5990555555555555577755555555555555555555555555555555
+        }
+        NumGlyphs = 2
+        OnClick = BtnNextMissingClick
+        TabOrder = 2
+      end
+      object BtnCountMissing: TGButton
+        AnchorSideLeft.Control = PanelBottom
+        AnchorSideTop.Control = PanelBottom
+        Left = 7
+        Height = 28
+        Hint = 'To find a word in section list, starting at current position'
+        Top = 7
+        Width = 137
+        BorderSpacing.Left = 3
+        BorderSpacing.Top = 3
+        BorderSpacing.Around = 3
+        Caption = 'Cou&nt'
+        Kind = bkRetry
+        OnClick = BtnCountMissingClick
+        TabOrder = 3
+      end
+    end
+    object PanelTextRef: TGPanel
+      Left = 0
+      Height = 24
+      Top = 0
+      Width = 858
+      Align = alTop
+      TabOrder = 0
+      Visible = False
+      object EditTextRef: TEdit
+        Left = 186
+        Height = 24
+        Top = 0
+        Width = 666
+        Align = alClient
+        BorderSpacing.Left = 6
+        BorderSpacing.Right = 6
+        OnChange = EditTextRefChange
+        ReadOnly = True
+        TabOrder = 0
+      end
+      object LabelTextRef: TGLabel
+        Left = 0
+        Height = 24
+        Top = 0
+        Width = 180
+        Caption = 'LabelTextRef : '
+        Align = alLeft
+        Alignment = taRightJustify
+      end
+    end
+    object PanelTextTrad: TGPanel
+      Left = 0
+      Height = 24
+      Top = 24
+      Width = 858
+      Align = alTop
+      TabOrder = 2
+      Visible = False
+      object EditTextTrad: TEdit
+        Left = 186
+        Height = 24
+        Top = 0
+        Width = 666
+        Align = alClient
+        BorderSpacing.Left = 6
+        BorderSpacing.Right = 6
+        OnChange = EditTextRefChange
+        TabOrder = 0
+      end
+      object LabelTextTrad: TGLabel
+        Left = 0
+        Height = 24
+        Top = 0
+        Width = 180
+        Caption = 'LabelTextTrad : '
+        Align = alLeft
+        Alignment = taRightJustify
+      end
+    end
+  end
+end

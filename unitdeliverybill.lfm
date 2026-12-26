@@ -1,0 +1,192 @@
+inherited FormDeliveryBill: TFormDeliveryBill
+  Left = 432
+  Top = 272
+  Width = 1059
+  Caption = 'DeliveryBill'
+  ClientWidth = 1059
+  OnCreate = FormCreate
+  OnShow = FormShow
+  inherited PageControl: TGPageControl
+    Width = 1059
+    inherited TabSheetInvoice: TTabSheet
+      ClientWidth = 1051
+      inherited Panel1: TGPanel
+        Width = 1051
+        inherited PanelInvoice: TGPanel
+          Width = 1051
+          inherited EditInvoiceAddress2: TGEdit
+            Width = 1039
+          end
+          inherited EditInvoiceCity: TGEdit
+            Width = 1039
+          end
+          inherited EditInvoicePostCode: TGEdit
+            Width = 1039
+          end
+          inherited EditInvoiceCountry: TGEditButton
+            Width = 1039
+          end
+          inherited EditTariff: TGEditButton
+            Width = 1039
+          end
+          inherited EditSalesCategory: TGEditButton
+            Width = 1039
+          end
+          inherited EditInvoiceContact: TGEditButton
+            Width = 1042
+          end
+          inherited EditInvoiceAddress1: TGEditButton
+            Width = 1042
+          end
+        end
+      end
+    end
+    inherited TabSheetDelivery: TTabSheet
+      ClientWidth = 1055
+    end
+    inherited TabSheetLines: TTabSheet
+      ClientWidth = 1051
+      inherited PanelLines: TGPanel
+        Width = 1051
+        inherited PanelLinesButtons: TGPanel
+          Left = 990
+        end
+        inherited Grid: TGGrid
+          Width = 990
+        end
+      end
+    end
+    inherited TabSheetTaxes: TTabSheet
+      ClientWidth = 1055
+      inherited GridTaxes: TGGrid
+        Height = 316
+        Width = 1049
+      end
+    end
+    inherited TabSheetPayment: TTabSheet
+      ClientWidth = 1055
+      inherited PanelPayments: TGPanel
+        Width = 1051
+        inherited EditPaymentMode: TGEditButton
+          Width = 1039
+        end
+        inherited GridDues: TGGrid
+          Width = 1043
+        end
+        inherited EditTotalAmount: TGEdit
+          Width = 1039
+        end
+      end
+    end
+    inherited TabSheetDocument: TTabSheet
+      ClientWidth = 1055
+      inherited EntryPanelDocument: TGEntryPanel
+        Width = 1051
+        inherited FrameReportSalesDoc: TFrameReport
+          Height = 314
+          Width = 1051
+          Align = alClient
+          ClientHeight = 314
+          ClientWidth = 1051
+          inherited EditDefinition: TGEditButton
+            AnchorSideLeft.Control = FrameReportSalesDoc
+            AnchorSideTop.Control = FrameReportSalesDoc
+            AnchorSideRight.Control = FrameReportSalesDoc
+            Width = 1045
+            Visible = False
+          end
+          inherited EditLayout: TGEditButton
+            AnchorSideLeft.Control = FrameReportSalesDoc
+            AnchorSideRight.Control = FrameReportSalesDoc
+            Width = 1045
+            OnButtonClick = nil
+          end
+          inherited Report: TfrReport
+            left = 405
+            top = 8
+          end
+          inherited frTNPDFExport1: TfrTNPDFExport
+            left = 222
+            top = 108
+          end
+        end
+      end
+    end
+  end
+  inherited PanelTop: TGPanel
+    Width = 1059
+    inherited EditDate: TGDateEdit
+      Width = 1050
+      Caption = 'EditDate'
+    end
+    inherited EditCustomer: TGEditButton
+      Width = 1053
+      Caption = 'EditCustomer'
+    end
+    inherited EditCode: TGEdit
+      Width = 1050
+      Caption = 'EditCode'
+    end
+  end
+  inherited PanelBottom: TGPanel
+    Width = 1059
+    inherited BtnCancel: TGButton
+      Left = 630
+    end
+    inherited BtnSave: TGButton
+      Left = 773
+      OnClick = BtnSaveClick
+    end
+    inherited BtnValidate: TGButton
+      Left = 916
+      OnClick = BtnValidateClick
+    end
+  end
+  inherited QueryDocLines: TGQuery
+    SQL.Strings = (
+      'SELECT '
+      'SIL.Quantity, '
+      'U.Singular,'
+      'U.Plural, '
+      'SIL.Description, '
+      'SIL.Description2, '
+      'SIL.UnitPrice / :DecimalMultiplicator as UnitPrice,'
+      '(SIL.UnitPrice*SIL.Quantity) / :DecimalMultiplicator as Price,'
+      'SIL.Id'
+      'FROM  SalesDocsLines SIL'
+      'LEFT OUTER JOIN Units U ON U.Id=SIL.UnitId'
+      'WHERE DocId = :DocId'
+    )
+    Params = <    
+      item
+        DataType = ftInteger
+        Name = 'DecimalMultiplicator'
+        ParamType = ptInput
+      end    
+      item
+        DataType = ftInteger
+        Name = 'DocId'
+        ParamType = ptInput
+      end>
+    left = 504
+    ParamData = <    
+      item
+        DataType = ftInteger
+        Name = 'DecimalMultiplicator'
+        ParamType = ptInput
+      end    
+      item
+        DataType = ftInteger
+        Name = 'DocId'
+        ParamType = ptInput
+      end>
+  end
+  inherited QueryDoc: TGQuery
+    inherited QueryDocDocDate: TDateField
+      Required = False
+    end
+  end
+  inherited DatasourceLines: TDataSource
+    left = 624
+  end
+end

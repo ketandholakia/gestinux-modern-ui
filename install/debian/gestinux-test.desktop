@@ -1,0 +1,11 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Name=Gestinux Test  
+Exec=gestinux-test
+Icon=/usr/share/gestinux-test/icons/gestinux_32x32_test.png
+Type=Application
+Categories=Office;
+
+
+

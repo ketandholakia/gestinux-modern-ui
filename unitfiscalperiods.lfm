@@ -1,0 +1,255 @@
+inherited FormFiscalPeriods: TFormFiscalPeriods
+  Left = 643
+  Height = 366
+  Top = 317
+  Width = 615
+  HelpType = htKeyword
+  HelpKeyword = 'FiscalPeriods'
+  ActiveControl = Panel1
+  Caption = 'FiscalPeriods'
+  ClientHeight = 366
+  ClientWidth = 615
+  Constraints.MinHeight = 360
+  Constraints.MinWidth = 600
+  OnShow = FormShow
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 316
+    Top = 50
+    Width = 615
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'StartDate'
+        FieldName = 'StartDate'
+      end    
+      item
+        Title.Caption = 'EndDate'
+        FieldName = 'EndDate'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'Active'
+        FieldName = 'Active'
+      end    
+      item
+        Color = clSilver
+        Title.Caption = 'NumberOfMonths'
+        FieldName = 'NumberOfMonths'
+      end    
+      item
+        Color = clSilver
+        Title.Caption = 'JournalsCloseDate'
+        FieldName = 'JournalCloseDate'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    Footer = False
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object Panel1: TGPanel[1]
+    Left = 0
+    Height = 50
+    Top = 0
+    Width = 615
+    Align = alTop
+    TabOrder = 1
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 48
+      Top = 1
+      Width = 613
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+      object BtnCloseOpen: TGButton
+        AnchorSideTop.Control = Panel1
+        AnchorSideRight.Control = Panel1
+        AnchorSideRight.Side = asrBottom
+        AnchorSideBottom.Control = Panel1
+        AnchorSideBottom.Side = asrBottom
+        Left = 430
+        Height = 50
+        Top = 0
+        Width = 183
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        Caption = ' ClosePeriod'
+        Glyph.Data = {
+          C6070000424DC607000000000000360000002800000016000000160000000100
+          2000000000009007000064000000640000000000000000000000FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00000000040000000A0000000B0000000600000001FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF0000000004000000090000000D0000000B000000070000
+          0002FFFFFF00FFFFFF00FFFFFF00FFFFFF0000000005000000130000001E0000
+          002600000029000000260000001E0000000F00000001FFFFFF00000000040000
+          00110000001B000000240000002900000029000000240000001B0000000D0000
+          0001FFFFFF00FFFFFF000000000E2727272E4D5250AC545856EE474A48AD1616
+          16460000002D00000023000000160000000D000000170000001E1C1C1C364D52
+          4FB7545755F04F5350CB1C202048000000260000001900000009FFFFFF00FFFF
+          FF000000000B505453A67E8381FCA4A7A6FF808483FA525654E31D1D1D3E0000
+          00270000001E000000180000001E1D1D1D34525655DF7D817EFAA4A7A6FF8386
+          85FD515554C9000000220000001600000009FFFFFF00FFFFFF00000000015559
+          57EAA4A7A6FF8E9290FFA4A8A6FF858987FA545855DE2424242A000000130000
+          00152B2B2B24535756DC838685FAA6AAA8FF919694FFA6A9A7FF545956F20000
+          001200000009FFFFFF00FFFFFF00FFFFFF00FFFFFF0055595790808483F9A4A8
+          A6FF888D8BFFA6AAA8FF878A89F9545A58DA3939391B3737371C545958DA8588
+          86F9A8ACABFF8B908EFFA7AAA9FF808382F9555957AFFFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF0051515113555957DC858987F9A7AAA9FF8B90
+          8EFFA9ADABFF868B89F9565958D9565A59D8868A88F9ABAEADFF8F9391FFA8AC
+          ABFF868A88F9555957DC51515113FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF0059595914555A57DA878A89F9A9ADABFF909492FFACB0
+          AEFF8D918FF98D908EF9ADB1AFFF929795FFABAFADFF878B89F9555A58DA5959
+          5914FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF0051515113565A58D9878B89F9ACB0AEFF939896FFA7ABAAFFA7AB
+          AAFF959A98FFAEB1B0FF888B8AF9565A58D951515113FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF0055555512565958D98D9190F9A7ABAAFF939896FF949997FFA9ADABFF8E92
+          91F9565958D955555512FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF0055555512565A
+          59D88D918FF9A9ADABFF959A98FF979C9AFFABAFADFF8E9291F9565A59D85555
+          5512FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF0055555512565A59D8868A89F9AEB2B1FF979C
+          9AFFABAFAEFFADB1AFFF9A9F9DFFB1B4B3FF888B8AF9565A59D855555512FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF0055555512555957D8868987F9ADB0AFFF949997FFB0B4B2FF909391F98F92
+          91F9B1B5B4FF979B9AFFAEB2B0FF868A88F9555A57D855555512FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF005A5A5A11555957D8868A
+          88F8AAADACFF919694FFADB1AFFF898C8BF9565958D9565A59D8888B89F9AFB3
+          B1FF939896FFACB0AEFF878B89F8555957D85A5A5A11FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00565A599E7E8381F8A8ACAAFF8D9290FFAAAE
+          ACFF888B8AF9565A58D95555551255555512565A59D8858988F9ACB0AEFF9094
+          92FFAAADACFF808482F8555A57A2FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00565958EBA2A7A5FF929695FFA7ABA9FF868A89F9575A58DA5151
+          5113FFFFFF00FFFFFF0055555512555A57D8848786F9AAADACFF949997FFA4A7
+          A6FF555957EDFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00565A
+          58C0808483FCA5A9A7FF808482F9555957DC59595914FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF0055555512555957D87D8280F8A6A9A8FF808483FB565A58C3FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF004E595917565A59BD5559
+          56EF5659579551515113FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF005A5A5A1156595795555957EF565A58C05555551BFFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00
+        }
+        OnClick = BtnCloseOpenClick
+        TabOrder = 10
+      end
+    end
+  end
+  object Query: TGQuery[2]
+    Connection = DataModule1.Db
+    OnCalcFields = QueryCalcFields
+    SQL.Strings = (
+      'SELECT Id, '
+      '  StartDate,'
+      '  EndDate,'
+      '  Active,'
+      '  ResultMoveId,'
+      '  ANouveauMoveId'
+      'FROM FiscalYears'
+      'ORDER BY StartDate'
+    )
+    Params = <>
+    Left = 376
+    Top = 216
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryStartDate: TDateField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'StartDate'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryEndDate: TDateField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'EndDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryActive: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Active'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryResultMoveId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ResultMoveId'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryANouveauMoveId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ANouveauMoveId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryNumberOfMonths: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkCalculated
+      FieldName = 'NumberOfMonths'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryJournalCloseDate1: TDateField
+      DisplayWidth = 10
+      FieldKind = fkCalculated
+      FieldName = 'JournalCloseDate'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+  object Datasource: TDataSource[3]
+    DataSet = Query
+    Left = 264
+    Top = 216
+  end
+end

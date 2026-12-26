@@ -1,0 +1,171 @@
+inherited FormAccount: TFormAccount
+  Left = 668
+  Height = 220
+  Top = 314
+  Width = 500
+  HelpType = htKeyword
+  HelpKeyword = 'Accounts'
+  Caption = 'Account'
+  ClientHeight = 220
+  ClientWidth = 500
+  Constraints.MinHeight = 220
+  Constraints.MinWidth = 500
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 50
+    Top = 170
+    Width = 500
+    Align = alBottom
+    TabOrder = 1
+    object BtnSave: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 347
+      Height = 30
+      Top = 12
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      ModalResult = 6
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnSave
+      Left = 192
+      Height = 30
+      Top = 12
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 5
+      Cancel = True
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+  object PanelEntry: TGEntryPanel[1]
+    Left = 0
+    Height = 170
+    Top = 0
+    Width = 500
+    AutoSize = False
+    Table = DataModule1.TableAccounts
+    TabOrder = 0
+    object EditAccount: TGEdit
+      AnchorSideLeft.Control = Owner
+      AnchorSideRight.Control = Owner
+      Left = 6
+      Height = 26
+      Top = 13
+      Width = 488
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 10
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'EditAccount'
+      CaptionWidth = 180
+      MaxLength = 10
+      Password = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 0
+    end
+    object EditName: TGEdit
+      AnchorSideLeft.Control = Owner
+      AnchorSideRight.Control = Owner
+      Left = 6
+      Height = 26
+      Top = 45
+      Width = 488
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Name'
+      CaptionWidth = 180
+      MaxLength = 50
+      Password = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 1
+    end
+    object EditReconciliation: TGCheckBox
+      AnchorSideLeft.Control = Owner
+      AnchorSideRight.Control = Owner
+      Left = 6
+      Height = 26
+      Top = 77
+      Width = 488
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Reconciliation'
+      CaptionWidth = 180
+      OnChange = EditChange
+      TabOrder = 2
+      Checked = False
+      State = cbUnchecked
+      AllowGrayed = False
+    end
+    object EditHeader: TGComboBox
+      AnchorSideLeft.Control = Owner
+      AnchorSideRight.Control = Owner
+      Left = 6
+      Height = 28
+      Top = 109
+      Width = 488
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Header'
+      CaptionWidth = 180
+      OnChange = EditChange
+      TabOrder = 3
+      ItemIndex = -1
+      Sorted = False
+      Items.Strings = (
+        'Normal'
+        'Header'
+        'Do not use'
+        'Banks'
+        'Customers'
+        'Suppliers'
+        'Taxes '
+      )
+    end
+    object EditAnouveau: TGCheckBox
+      AnchorSideLeft.Control = Owner
+      AnchorSideRight.Control = Owner
+      Left = 6
+      Height = 26
+      Top = 143
+      Width = 488
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'ANouveau'
+      CaptionWidth = 180
+      OnChange = EditChange
+      TabOrder = 4
+      Checked = False
+      State = cbUnchecked
+      AllowGrayed = False
+    end
+  end
+end

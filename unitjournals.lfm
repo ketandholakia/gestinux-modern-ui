@@ -1,0 +1,208 @@
+inherited FormJournals: TFormJournals
+  Left = 816
+  Height = 270
+  Top = 334
+  Width = 700
+  HelpType = htKeyword
+  HelpKeyword = 'Journals'
+  ActiveControl = PanelTop
+  Caption = 'Journals'
+  ClientHeight = 270
+  ClientWidth = 700
+  Constraints.MinHeight = 270
+  Constraints.MinWidth = 700
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 230
+    Top = 40
+    Width = 700
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        MaxSize = 60
+        Title.Caption = 'Code'
+        Width = 110
+        FieldName = 'Code'
+      end    
+      item
+        MaxSize = 300
+        Title.Caption = 'Name'
+        Width = 110
+        FieldName = 'Name'
+      end    
+      item
+        ButtonStyle = cbsPickList
+        MinSize = 1
+        MaxSize = 150
+        PickList.Strings = (
+          'Cash'
+          'Purchases'
+          'Sales'
+          'General journal'
+          ''
+        )
+        Title.Caption = 'JournalClass'
+        Width = 110
+        FieldName = 'JournalClass'
+        DisplayFormat = '9'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        PickList.Strings = (
+          'Manuelle'
+          'Automatique'
+        )
+        Title.Caption = 'ManualEntry'
+        Width = 110
+        FieldName = 'ManualEntry'
+      end    
+      item
+        ButtonStyle = cbsEllipsis
+        Title.Caption = 'LinkedAccount'
+        FieldName = 'Account'
+      end    
+      item
+        Title.Caption = 'CloseDate'
+        Width = 113
+        FieldName = 'CloseDate'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object PanelTop: TGPanel[1]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 700
+    Align = alTop
+    TabOrder = 1
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 36
+      Top = 1
+      Width = 698
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Query: TGQuery[2]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT'
+      'J.Id,'
+      'J.Code, '
+      'J.Name, '
+      'J.ManualEntry,'
+      'J.JournalClass,'
+      'AC.Id as AccountId, '
+      'AC.Account, '
+      'J.CloseDate'
+      'FROM Journals J'
+      'LEFT JOIN Accounts AC ON AC.Id=J.LinkedAccountId'
+      'ORDER BY Code'
+    )
+    Params = <>
+    left = 512
+    top = 142
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCode: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object QueryName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryManualEntry: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ManualEntry'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryJournalClass: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalClass'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      OnGetText = QueryJournalClassGetText
+      DisplayFormat = '9'
+    end
+    object QueryAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AccountId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAccount: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Account'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object QueryCloseDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'CloseDate'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+  object Datasource: TDataSource[3]
+    DataSet = Query
+    left = 406
+    top = 142
+  end
+end

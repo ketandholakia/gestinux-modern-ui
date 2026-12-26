@@ -1,0 +1,353 @@
+inherited FormJournalReport: TFormJournalReport
+  Left = 566
+  Height = 220
+  Top = 340
+  Width = 560
+  HelpType = htKeyword
+  HelpKeyword = 'Printing_journal'
+  ActiveControl = FrameReportCommon.EditDefinition
+  Caption = 'Accounting Journal'
+  ClientHeight = 220
+  ClientWidth = 560
+  Constraints.MinHeight = 220
+  Constraints.MinWidth = 560
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  Position = poOwnerFormCenter
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 50
+    Top = 170
+    Width = 560
+    Align = alBottom
+    TabOrder = 0
+    object BtnSave: TGButton
+      AnchorSideRight.Control = BtnPreview
+      AnchorSideBottom.Side = asrBottom
+      Left = 295
+      Height = 32
+      Top = 10
+      Width = 115
+      Anchors = [akRight, akBottom]
+      BorderSpacing.Right = 5
+      BorderSpacing.Bottom = 5
+      Caption = 'Save'
+      Enabled = False
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000BA6A368FB969
+        35B5B86935EEB76835FFB56835FFB46734FFB26634FFB06533FFAE6433FFAC63
+        32FFAA6232FFA96132FFA86031FFA76031FEA66031F1A86131C4BA6A35DEEBC6
+        ADFFEAC5ADFFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFB
+        F8FFFEFBF8FFFEFBF8FFFEFBF8FFC89A7CFFC79879FFA76031EDBA6B37FEEDCA
+        B3FFE0A27AFFFEFAF7FF62C088FF62C088FF62C088FF62C088FF62C088FF62C0
+        88FF62C088FF62C088FFFDF9F6FFCA8D65FFC99B7CFFA76031FEBB6C38FFEECC
+        B6FFE1A27AFFFEFAF7FFBFDCC2FFBFDCC2FFBFDCC2FFBFDCC2FFBFDCC2FFBFDC
+        C2FFBFDCC2FFBFDCC2FFFDF9F6FFCD9068FFCC9E81FFA86132FFBB6B38FFEFCE
+        B8FFE1A279FFFEFAF7FF62C088FF62C088FF62C088FF62C088FF62C088FF62C0
+        88FF62C088FF62C088FFFDF9F6FFCF936AFFCEA384FFAA6132FFBA6A36FFEFD0
+        BBFFE2A27AFFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFB
+        F8FFFEFBF8FFFEFBF8FFFEFBF8FFD3966DFFD2A78AFFAB6232FFBB6A36FFF0D2
+        BEFFE2A37AFFE2A37AFFE1A37AFFE2A37BFFE1A37BFFE0A178FFDE9F77FFDD9F
+        76FFDC9D74FFD99B72FFD89971FFD69970FFD5AB8EFFAD6333FFBB6A36FFF2D5
+        C2FFE3A37AFFE3A37AFFE2A37BFFE2A37BFFE2A47BFFE1A279FFE0A178FFDEA0
+        77FFDE9E75FFDC9D74FFDA9B73FFD99B73FFDAB095FFAF6433FFBB6A36FFF2D8
+        C5FFE3A47BFFE3A37AFFE3A47AFFE2A47BFFE2A37BFFE1A37BFFE1A279FFDFA0
+        77FFDE9F76FFDD9E74FFDB9C72FFDC9D74FFDDB59AFFB16534FFBB6B36FFF4D9
+        C7FFE6A67DFFC88C64FFC98D65FFC98E67FFCB926CFFCB926DFFCA9069FFC88C
+        65FFC88C64FFC88C64FFC88C64FFDA9C74FFE1BA9FFFB36634FFBB6B36FEF4DC
+        C9FFE7A77DFFF9ECE1FFF9ECE1FFF9EDE3FFFCF4EEFFFDFAF7FFFDF7F3FFFAED
+        E5FFF7E7DBFFF7E5D9FFF6E5D8FFDEA077FFE4BEA4FFB46734FFBC6B36FAF5DD
+        CCFFE7A87EFFFAF0E8FFFAF0E8FFC98D66FFFAF0E9FFFDF8F3FFFEFAF8FFFCF4
+        EFFFF9E9DFFFF7E7DBFFF7E5D9FFE0A278FFE7C2A9FFB66835FFBC6B36F0F6DF
+        D0FFE8A87EFFFCF6F1FFFCF6F1FFC88C64FFFAF1E9FFFBF4EEFFFDFAF7FFFDF9
+        F6FFFAF0E8FFF8E8DDFFF7E6DBFFE1A37AFFEFD5C3FFB76935FEBC6B36D8F6DF
+        D1FFE9AA80FFFEFAF6FFFDFAF6FFC88C64FFFBF3EEFFFBF1EAFFFCF6F2FFFEFB
+        F8FFFCF6F1FFF9ECE2FFF8E7DBFFEED0BAFFECD0BDFFBB703EF8BC6B369BF6E0
+        D1FFF7E0D1FFFEFBF8FFFEFBF7FFFDF9F6FFFCF5F0FFFAF0EAFFFBF2EDFFFDF9
+        F6FFFDFAF7FFFBF1EBFFF8E9DFFEECD0BDFBC9895EECB5693563BC6B3671BC6B
+        3690BC6B36CCBC6B36EEBC6B36FABB6B36FEBB6B36FFBB6A36FFBB6A36FFBC6C
+        39FFBD6E3BFFBB6D3AFFBB6B38EFBB703ECBB6693554FFFFFF00
+      }
+      Layout = blGlyphRight
+      Margin = 6
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnPreview: TGButton
+      AnchorSideRight.Side = asrBottom
+      AnchorSideBottom.Side = asrBottom
+      Left = 415
+      Height = 32
+      Top = 10
+      Width = 145
+      Anchors = [akRight, akBottom]
+      BorderSpacing.Right = 5
+      BorderSpacing.Bottom = 5
+      Caption = '&Preview'
+      Default = True
+      Kind = bkOK
+      Layout = blGlyphRight
+      Margin = 6
+      OnClick = BtnPreviewClick
+      TabOrder = 1
+    end
+  end
+  object PanelEntry: TGPanel[1]
+    Left = 0
+    Height = 170
+    Top = 0
+    Width = 560
+    Align = alClient
+    TabOrder = 1
+    inline FrameReportCommon: TFrameReport
+      AnchorSideLeft.Control = Owner
+      AnchorSideTop.Control = Owner
+      AnchorSideRight.Control = Owner
+      Left = 3
+      Height = 54
+      Top = 3
+      Width = 554
+      HorzScrollBar.Page = 554
+      HorzScrollBar.Range = 287
+      VertScrollBar.Page = 54
+      VertScrollBar.Range = 54
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      ClientHeight = 54
+      ClientWidth = 554
+      TabOrder = 3
+      DesignLeft = 426
+      DesignTop = 189
+      inherited EditDefinition: TGEditButton
+        AnchorSideLeft.Control = FrameReportCommon
+        AnchorSideTop.Control = FrameReportCommon
+        AnchorSideRight.Control = FrameReportCommon
+        Width = 554
+        OnButtonClick = EditDefinitionButtonClick
+      end
+      inherited EditLayout: TGEditButton
+        AnchorSideLeft.Control = FrameReportCommon
+        AnchorSideRight.Control = FrameReportCommon
+        Width = 554
+        OnButtonClick = EditLayoutButtonClick
+      end
+      inherited Report: TfrReport
+        DataType = dtDataSet
+        left = 32
+        top = 78
+        ReportForm = {
+          19000000
+        }
+      end
+    end
+    inline AccountList: TFrameAccountList
+      Left = 3
+      Top = 89
+      Width = 554
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      ClientWidth = 554
+      TabOrder = 2
+      inherited EditAccounts: TGEditButton
+        AnchorSideLeft.Control = nil
+        AnchorSideTop.Control = nil
+        AnchorSideRight.Control = nil
+        AnchorSideRight.Side = asrTop
+        Width = 554
+        Align = alTop
+        DirectInput = True
+        OnButtonClick = EditAccountsButtonClick
+        OnChange = Editaccountschange
+        ReadOnly = False
+      end
+    end
+    inline JournalList: TFrameJournalList
+      Left = 3
+      Top = 122
+      Width = 554
+      Align = alTop
+      ClientWidth = 554
+      TabOrder = 1
+      inherited EditJournals: TGEditButton
+        AnchorSideLeft.Control = JournalList
+        AnchorSideTop.Control = JournalList
+        AnchorSideRight.Control = JournalList
+        Width = 554
+        OnButtonClick = EditJournalsButtonClick
+        OnChange = EditJournalsChange
+      end
+    end
+    object EditPeriod: TGPeriodEdit
+      AnchorSideLeft.Control = PanelEntry
+      AnchorSideRight.Control = PanelEntry
+      Left = 3
+      Height = 26
+      Top = 60
+      Width = 554
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      Caption = 'Period from'
+      CaptionWidth = 180
+      Enabled = True
+      OnChange = EditParameterChange
+      ReadOnly = False
+      TabOrder = 0
+    end
+  end
+  object ReportQuery: TfrDBDataSet[2]
+    DataSet = Query
+    left = 104
+    top = 344
+  end
+  object Datasource: TDatasource[3]
+    left = 192
+    top = 336
+  end
+  object Query: TGQuery[4]
+    Connection = DataModule1.Db
+    OnCalcFields = QueryCalcFields
+    ReadOnly = True
+    SQL.Strings = (
+      'SELECT M.Journal, J.Name AS JournalName, ML.Account, AC.Name AS AccountName, M.MoveDate, M.MoveText, ML.Amount/100 as Amount, RE.ReconciliationString '
+      'FROM Moves M'
+      'INNER JOIN MoveLines ML ON ML.MoveNumber=M.MoveNumber'
+      'LEFT JOIN Accounts AC ON AC.Account=ML.Account'
+      'LEFT JOIN Journals J ON J.Code = M.Journal'
+      'LEFT JOIN Reconciliations RE ON RE.MoveLineId=ML.MoveLineId'
+    )
+    Params = <>
+    left = 296
+    top = 344
+    object QueryJournal: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Journal'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object QueryJournalName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'JournalName'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryAccount: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Account'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object QueryAccountName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'AccountName'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryMoveDate: TDateField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryMoveText: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'MoveText'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryAmount: TFloatField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Amount'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+      MaxValue = 0
+      MinValue = 0
+      Precision = 25
+    end
+    object QueryReconciliationString: TStringField
+      DisplayWidth = 3
+      FieldKind = fkData
+      FieldName = 'ReconciliationString'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 3
+    end
+    object QueryMoveDateFormatted1: TStringField
+      DisplayWidth = 20
+      FieldKind = fkCalculated
+      FieldName = 'MoveDateFormatted'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAmountDebit: TCurrencyField
+      DisplayWidth = 10
+      FieldKind = fkCalculated
+      FieldName = 'AmountDebit'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      MaxValue = 0
+      MinValue = 0
+    end
+    object QueryAmountCredit: TCurrencyField
+      DisplayWidth = 10
+      FieldKind = fkCalculated
+      FieldName = 'AmountCredit'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      MaxValue = 0
+      MinValue = 0
+    end
+  end
+end

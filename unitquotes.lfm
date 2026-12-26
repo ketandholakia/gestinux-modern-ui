@@ -1,0 +1,109 @@
+inherited FormQuotes: TFormQuotes
+  Left = 777
+  Height = 300
+  Caption = 'FormQuotes'
+  ClientHeight = 300
+  Constraints.MinHeight = 300
+  OnCreate = FormCreate
+  inherited PanelTop: TGPanel
+    inherited NavButtons: TGNavButtons
+      Anchors = [akTop, akRight]
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      inherited BtnCopy: TGButton
+        OnClick = BtnCopyClick
+      end
+    end
+  end
+  inherited Grid: TGDbGrid
+    Height = 260
+    Columns = <    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'DocDate'
+        FieldName = 'DocDate'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'Code'
+        FieldName = 'Code'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'CustomerName'
+        FieldName = 'CustomerName'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'InvoicePostCode'
+        FieldName = 'InvoicePostCode'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'InvoiceCity'
+        FieldName = 'InvoiceCity'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'InvoiceContactName'
+        FieldName = 'InvoiceContactName'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        PickList.Strings = (        )
+        Title.Caption = 'Validated'
+        Width = 30
+        FieldName = 'Validated'
+      end    
+      item
+        PickList.Strings = (        )
+        Title.Caption = 'LayoutName'
+        FieldName = 'LayoutName'
+      end    
+      item
+        MinSize = 50
+        PickList.Strings = (        )
+        Title.Caption = 'TotalWOTaxes'
+        FieldName = 'TotalWOTaxes'
+      end>
+    OnDblClick = GridDblClick
+  end
+  inherited DatasourceSalesDocs: TDataSource
+    AutoEdit = True
+    Enabled = True
+  end
+  inherited Query: TGQuery
+    object QueryDocCode: TStringField[3]
+      FieldKind = fkData
+      FieldName = 'DocCode'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 320
+    end
+    inherited QueryCustomerName: TStringField[4]
+      Index = 4
+    end
+    inherited QueryInvoicePostCode: TStringField[5]
+      Index = 5
+    end
+    inherited QueryInvoiceCity: TStringField[6]
+      Index = 6
+    end
+    inherited QueryInvoiceContactName: TStringField[7]
+      Index = 7
+    end
+    inherited QueryValidated: TSmallintField[8]
+      Index = 8
+    end
+    inherited QueryLayoutName: TStringField[9]
+      Index = 9
+    end
+    inherited QueryTotalWOTaxes: TLargeintField[10]
+      Index = 10
+    end
+  end
+end

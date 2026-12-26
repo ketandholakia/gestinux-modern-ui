@@ -1,0 +1,177 @@
+inherited FormEndFiscalPeriod: TFormEndFiscalPeriod
+  Left = 478
+  Height = 270
+  Top = 238
+  Width = 470
+  HelpType = htKeyword
+  HelpKeyword = 'EndFiscalPeriod'
+  Caption = 'EndFiscalPeriod'
+  ClientHeight = 270
+  ClientWidth = 470
+  Constraints.MinHeight = 270
+  Constraints.MinWidth = 470
+  OnClose = FormClose
+  Position = poOwnerFormCenter
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 38
+    Top = 232
+    Width = 470
+    Align = alBottom
+    TabOrder = 0
+    object BtnSave: TGButton
+      AnchorSideTop.Control = PanelBottom
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 317
+      Height = 30
+      Top = 3
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      ModalResult = 6
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnCancel: TGButton
+      AnchorSideTop.Control = PanelBottom
+      AnchorSideRight.Control = BtnSave
+      Left = 164
+      Height = 30
+      Top = 3
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 1
+    end
+    object BtnHelp: TGButton
+      AnchorSideTop.Control = PanelBottom
+      AnchorSideRight.Control = BtnCancel
+      Left = 11
+      Height = 30
+      Top = 3
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      Kind = bkHelp
+      TabOrder = 2
+    end
+  end
+  object EntryPanel: TGEntryPanel[1]
+    Left = 0
+    Height = 232
+    Top = 0
+    Width = 470
+    AutoSize = False
+    TabOrder = 1
+    object EditResultJournal: TGEditButton
+      Left = 3
+      Height = 26
+      Top = 61
+      Width = 464
+      BorderSpacing.Around = 3
+      Caption = 'EditResultJournal'
+      CaptionWidth = 200
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditResultJournalButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 0
+      Visible = True
+    end
+    object EditProfitAccount: TGEditButton
+      Left = 3
+      Height = 26
+      Top = 90
+      Width = 464
+      BorderSpacing.Around = 3
+      Caption = 'EditProfitAccount'
+      CaptionWidth = 200
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditAccountButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 1
+      Visible = True
+    end
+    object EditDeficitAccount: TGEditButton
+      Left = 3
+      Height = 26
+      Top = 119
+      Width = 464
+      BorderSpacing.Around = 3
+      Caption = 'EditDeficitAccount'
+      CaptionWidth = 200
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditAccountButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 2
+      Visible = True
+    end
+    object EditANouveauJournal: TGEditButton
+      Left = 3
+      Height = 26
+      Top = 148
+      Width = 464
+      BorderSpacing.Around = 3
+      Caption = 'EditANouveauJournal'
+      CaptionWidth = 200
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = EditANouveauJournalButtonClick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 3
+      Visible = True
+    end
+    object EditFiscalYear: TGPeriodEdit
+      Left = 3
+      Height = 26
+      Top = 3
+      Width = 464
+      Align = alTop
+      BorderSpacing.Around = 3
+      Caption = 'FiscalYear'
+      CaptionWidth = 200
+      Enabled = False
+      NoDbLink = False
+      ReadOnly = True
+      TabOrder = 4
+    end
+    object GLabel1: TGLabel
+      Left = 0
+      Height = 55
+      Top = 177
+      Width = 470
+      Align = alClient
+    end
+    object EditResultAmount: TGEdit
+      Left = 3
+      Height = 26
+      Top = 32
+      Width = 464
+      Align = alTop
+      BorderSpacing.Around = 3
+      Caption = 'EditResultAmount'
+      CaptionWidth = 200
+      MaxLength = 12
+      Password = False
+      NoDbLink = False
+      ReadOnly = True
+      TabOrder = 5
+    end
+  end
+end

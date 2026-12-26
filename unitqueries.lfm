@@ -1,0 +1,117 @@
+inherited FormQueries: TFormQueries
+  Left = 593
+  Height = 215
+  Top = 330
+  Width = 686
+  HelpType = htKeyword
+  HelpKeyword = 'Initial_setup'
+  Caption = 'Queries'
+  ClientHeight = 215
+  ClientWidth = 686
+  Constraints.MinHeight = 200
+  Constraints.MinWidth = 400
+  OnShow = FormShow
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 175
+    Top = 40
+    Width = 686
+    Align = alClient
+    AutoFillColumns = True
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'Name'
+        Width = 332
+        FieldName = 'Name'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'Distribution'
+        Width = 333
+        FieldName = 'Distribution'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object NavButtons: TGNavButtons[1]
+    Left = 1
+    Height = 38
+    Top = 1
+    Width = 684
+    BtnSelect = False
+    BtnNone = False
+    TabOrder = 1
+    OnClickAdd = NavButtonsClickAdd
+    OnClickEdit = NavButtonsClickEdit
+    OnClickDelete = NavButtonsClickDelete
+    OnClickExport = NavButtonsClickExport
+    Datasource = Datasource
+  end
+  object Datasource: TDataSource[2]
+    AutoEdit = False
+    DataSet = Query
+    left = 280
+    top = 96
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT Id,Name,Distribution '
+      'FROM Queries'
+      'ORDER BY Name'
+    )
+    Params = <>
+    left = 184
+    top = 96
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryName: TStringField
+      DisplayWidth = 100
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      OnGetText = QueryNameGetText
+      Size = 100
+    end
+    object QueryDistribution: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Distribution'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+  object DialogImport: TOpenDialog[4]
+    DefaultExt = '.lrf'
+    Filter = 'LazReport layouts|*.lrf|All files|*.*'
+    FilterIndex = 0
+    Options = [ofPathMustExist, ofFileMustExist, ofEnableSizing, ofViewDetail]
+    left = 66
+    top = 96
+  end
+  object DialogExport: TSaveDialog[5]
+    DefaultExt = '.sql'
+    Filter = 'Queries |*.sql|All files|*.*'
+    FilterIndex = 0
+    left = 400
+    top = 94
+  end
+end

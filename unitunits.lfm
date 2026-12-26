@@ -1,0 +1,123 @@
+inherited FormUnits: TFormUnits
+  Left = 1131
+  Height = 200
+  Top = 352
+  Width = 400
+  HelpType = htKeyword
+  HelpKeyword = 'Units'
+  ActiveControl = Panel1
+  Caption = 'Product units'
+  ClientHeight = 200
+  ClientWidth = 400
+  Constraints.MinHeight = 200
+  Constraints.MinWidth = 400
+  OnShow = FormShow
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 160
+    Top = 40
+    Width = 400
+    Align = alClient
+    AutoFillColumns = True
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'Singular'
+        Width = 126
+        FieldName = 'Singular'
+      end    
+      item
+        Title.Caption = 'Plural'
+        Width = 126
+        FieldName = 'Plural'
+      end    
+      item
+        Title.Caption = 'Code'
+        Width = 127
+        FieldName = 'Code'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    Footer = False
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object Panel1: TGPanel[1]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 400
+    Align = alTop
+    TabOrder = 1
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 38
+      Top = 1
+      Width = 398
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Datasource: TDataSource[2]
+    DataSet = Query
+    left = 496
+    top = 88
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT Id,Singular,Plural,Code FROM Units'
+      'ORDER BY Singular'
+    )
+    Params = <>
+    left = 232
+    top = 88
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QuerySingular: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'Singular'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryPlural: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'Plural'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryCode: TStringField
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 12
+    end
+  end
+end

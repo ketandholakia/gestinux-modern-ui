@@ -1,0 +1,2987 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CONFIG>
+  <LazReport>
+    <Version Value="29"/>
+    <Title Value="_default"/>
+    <Subject Value=""/>
+    <KeyWords Value=""/>
+    <Comments Value=""/>
+    <ReportCreateDate Value="2017-02-01 15:31:08"/>
+    <ReportLastChange Value="2017-01-31 17:55:34"/>
+    <ReportVersionBuild Value=""/>
+    <ReportVersionMajor Value=""/>
+    <ReportVersionMinor Value=""/>
+    <ReportVersionRelease Value=""/>
+    <ReportAutor Value=""/>
+    <Script Value=""/>
+    <Pages>
+      <PrintToDefault Value="False"/>
+      <DoublePass Value="True"/>
+      <SelectedPrinter Value="Default printer"/>
+      <PageCount Value="1"/>
+      <Page1>
+        <Name Value="Page1"/>
+        <ClassName Value="TfrPageReport"/>
+        <Visible Value="True"/>
+        <Width Value="2159"/>
+        <Height Value="2794"/>
+        <Script Value=""/>
+        <PgSize Value="1"/>
+        <Margins>
+          <left Value="0"/>
+          <Top Value="0"/>
+          <Right Value="0"/>
+          <Bottom Value="0"/>
+        </Margins>
+        <Orientation Value="poPortrait"/>
+        <UseMargins Value="True"/>
+        <PrintToPrevPage Value="False"/>
+        <ColCount Value="1"/>
+        <ColGap Value="0"/>
+        <LayoutOrder Value="loColumns"/>
+        <Object1>
+          <Name Value="MasterData1"/>
+          <ClassName Value="TfrBandView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtBand"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="0"/>
+            <Top Value="408"/>
+            <Width Value="773"/>
+            <Height Value="44"/>
+          </Size>
+          <Flags Value="48"/>
+          <Data>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Frames>
+            <Restrictions Value=""/>
+          </Frames>
+          <BandType Value="btMasterData"/>
+          <Condition Value=""/>
+          <DatasetStr Value="DBDataSet"/>
+          <Child Value=""/>
+        </Object1>
+        <Object2>
+          <Name Value="PageHeader1"/>
+          <ClassName Value="TfrBandView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtBand"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="0"/>
+            <Top Value="340"/>
+            <Width Value="773"/>
+            <Height Value="68"/>
+          </Size>
+          <Flags Value="48"/>
+          <Data>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Frames>
+            <Restrictions Value=""/>
+          </Frames>
+          <BandType Value="btPageHeader"/>
+          <Condition Value=""/>
+          <DatasetStr Value=""/>
+          <Child Value=""/>
+        </Object2>
+        <Object3>
+          <Name Value="ReportTitle1"/>
+          <ClassName Value="TfrBandView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtBand"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="0"/>
+            <Top Value="20"/>
+            <Width Value="773"/>
+            <Height Value="320"/>
+          </Size>
+          <Flags Value="48"/>
+          <Data>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Frames>
+            <Restrictions Value=""/>
+          </Frames>
+          <BandType Value="btReportTitle"/>
+          <Condition Value=""/>
+          <DatasetStr Value=""/>
+          <Child Value=""/>
+        </Object3>
+        <Object4>
+          <Name Value="PageFooter1"/>
+          <ClassName Value="TfrBandView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtBand"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="0"/>
+            <Top Value="724"/>
+            <Width Value="752"/>
+            <Height Value="260"/>
+          </Size>
+          <Flags Value="48"/>
+          <Data>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Frames>
+            <Restrictions Value=""/>
+          </Frames>
+          <BandType Value="btPageFooter"/>
+          <Condition Value=""/>
+          <DatasetStr Value=""/>
+          <Child Value=""/>
+        </Object4>
+        <Object5>
+          <Name Value="Memo5"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="608"/>
+            <Top Value="412"/>
+            <Width Value="84"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="46"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDocLines.&quot;Price&quot;]&#xA;"/>
+            <Script Value="if [FormSalesDoc.QueryDocLines.&quot;RowType&quot;] = 0 then&#xA;  Text := FormatFloat('### ### ##0.00', [FormSalesDoc.QueryDocLines.&quot;Price&quot;])&#xA;else&#xA;  Text := FormatFloat('### ### ##0.00', [FormSalesDoc.QueryDocLines.&quot;UnitPrice&quot;] );&#xA;"/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value="[FormSalesDoc.QueryDocLines.&quot;RowType&quot;] &gt; 0"/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object5>
+        <Object6>
+          <Name Value="Memo30"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="24"/>
+            <Top Value="760"/>
+            <Width Value="728"/>
+            <Height Value="182"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value="frbLeft,frbTop,frbRight,frbBottom"/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value=""/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object6>
+        <Object7>
+          <Name Value="Memo33"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="476"/>
+            <Top Value="768"/>
+            <Width Value="120"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[TotalBeforeTaxes]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object7>
+        <Object8>
+          <Name Value="Memo3"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="192"/>
+            <Top Value="412"/>
+            <Width Value="328"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDocLines.&quot;Description&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value="[FormSalesDoc.QueryDocLines.&quot;RowType&quot;] &gt; 0"/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object8>
+        <Object9>
+          <Name Value="Memo35"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="24"/>
+            <Top Value="376"/>
+            <Width Value="724"/>
+            <Height Value="26"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clSilver"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value="frbLeft,frbTop,frbRight,frbBottom"/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value=""/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object9>
+        <Object10>
+          <Name Value="Memo34"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="24"/>
+            <Top Value="236"/>
+            <Width Value="252"/>
+            <Height Value="26"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clSilver"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value="frbLeft,frbTop,frbRight,frbBottom"/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value=""/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object10>
+        <Object11>
+          <Name Value="Memo29"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="24"/>
+            <Top Value="24"/>
+            <Width Value="304"/>
+            <Height Value="110"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clSilver"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value="frbLeft,frbTop,frbRight,frbBottom"/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value=""/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object11>
+        <Object12>
+          <Name Value="Memo2"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="100"/>
+            <Top Value="412"/>
+            <Width Value="88"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDocLines.&quot;Unit&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object12>
+        <Object13>
+          <Name Value="Memo15"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="40"/>
+            <Top Value="240"/>
+            <Width Value="116"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[DocDate]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object13>
+        <Object14>
+          <Name Value="Memo21"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="28"/>
+            <Width Value="296"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormCompany.Query.&quot;FullCompanyName&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsBold"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object14>
+        <Object15>
+          <Name Value="Memo22"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="52"/>
+            <Width Value="296"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormCompany.Query.&quot;Address1&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object15>
+        <Object16>
+          <Name Value="Memo23"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="72"/>
+            <Width Value="296"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormCompany.Query.&quot;Address2&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object16>
+        <Object17>
+          <Name Value="Memo26"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="112"/>
+            <Width Value="296"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormCompany.Query.&quot;CountryName&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object17>
+        <Object18>
+          <Name Value="Memo32"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="336"/>
+            <Top Value="28"/>
+            <Width Value="260"/>
+            <Height Value="34"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Title]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="14"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsBold"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taCenter"/>
+          <Layout Value="tlCenter"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object18>
+        <Object19>
+          <Name Value="Memo12"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="360"/>
+            <Top Value="276"/>
+            <Width Value="384"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;InvoiceCountryName&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object19>
+        <Object20>
+          <Name Value="Memo16"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="160"/>
+            <Top Value="240"/>
+            <Width Value="112"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;DocDate&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsBold"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object20>
+        <Object21>
+          <Name Value="Memo10"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="360"/>
+            <Top Value="256"/>
+            <Width Value="112"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;InvoicePostCode&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object21>
+        <Object22>
+          <Name Value="Memo9"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="360"/>
+            <Top Value="236"/>
+            <Width Value="384"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;InvoiceAddress2&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object22>
+        <Object23>
+          <Name Value="Memo8"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="360"/>
+            <Top Value="216"/>
+            <Width Value="384"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;InvoiceAddress1&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object23>
+        <Object24>
+          <Name Value="Memo6"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="360"/>
+            <Top Value="196"/>
+            <Width Value="384"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;CustomerName&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object24>
+        <Object25>
+          <Name Value="Memo7"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="360"/>
+            <Top Value="176"/>
+            <Width Value="384"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;InvoiceContactName&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object25>
+        <Object26>
+          <Name Value="Memo17"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="32"/>
+            <Top Value="380"/>
+            <Width Value="72"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Quantity]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="9"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object26>
+        <Object27>
+          <Name Value="Memo1"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="24"/>
+            <Top Value="412"/>
+            <Width Value="72"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDocLines.&quot;Quantity&quot;]&#xA;"/>
+            <Script Value="if [FormSalesDoc.QueryDocLines.&quot;RowType&quot;] = 0 then&#xA;  Text := [FormSalesDoc.QueryDocLines.&quot;Quantity&quot;]&#xA;else&#xA;  Text := '';&#xA;"/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object27>
+        <Object28>
+          <Name Value="Memo36"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="584"/>
+            <Top Value="344"/>
+            <Width Value="160"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Page] [PAGE#]/[TOTALPAGES]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object28>
+        <Object29>
+          <Name Value="Memo13"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="152"/>
+            <Top Value="344"/>
+            <Width Value="148"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;DocCode&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsBold"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object29>
+        <Object30>
+          <Name Value="Memo14"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="344"/>
+            <Width Value="120"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Code]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object30>
+        <Object31>
+          <Name Value="Memo38"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="476"/>
+            <Top Value="920"/>
+            <Width Value="120"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[TotalAfterTaxes]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="12"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsBold"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object31>
+        <Object32>
+          <Name Value="Memo18"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="104"/>
+            <Top Value="380"/>
+            <Width Value="84"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Unit]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="9"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object32>
+        <Object33>
+          <Name Value="Memo41"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="700"/>
+            <Top Value="412"/>
+            <Width Value="48"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[TaxCodes]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="8"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taCenter"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object33>
+        <Object34>
+          <Name Value="Memo42"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="696"/>
+            <Top Value="380"/>
+            <Width Value="48"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Taxes]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="9"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object34>
+        <Object35>
+          <Name Value="Memo45"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="600"/>
+            <Top Value="920"/>
+            <Width Value="148"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[TotalAfterTaxesAmount] €&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="12"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsBold"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object35>
+        <Object36>
+          <Name Value="Memo39"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="24"/>
+            <Top Value="728"/>
+            <Width Value="728"/>
+            <Height Value="26"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clSilver"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value="frbLeft,frbTop,frbRight,frbBottom"/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value=""/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object36>
+        <Object37>
+          <Name Value="Memo27"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="732"/>
+            <Width Value="204"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[PaymentMode]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object37>
+        <Object38>
+          <Name Value="Memo43"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="240"/>
+            <Top Value="732"/>
+            <Width Value="212"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Taxes]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object38>
+        <Object39>
+          <Name Value="Memo40"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="600"/>
+            <Top Value="768"/>
+            <Width Value="148"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clWhite"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="17039916"/>
+            <FormatStr Value="### ### ##0.00"/>
+            <Memo Value="[SUM([FormSalesDoc.QueryDocLines.&quot;Price&quot;])]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object39>
+        <Object40>
+          <Name Value="Memo28"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="768"/>
+            <Width Value="204"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;InvoiceText&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object40>
+        <Object41>
+          <Name Value="Memo25"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="124"/>
+            <Top Value="92"/>
+            <Width Value="200"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormCompany.Query.&quot;City&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object41>
+        <Object42>
+          <Name Value="Memo24"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="92"/>
+            <Width Value="96"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormCompany.Query.&quot;PostCode&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object42>
+        <Object43>
+          <Name Value="Memo11"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="476"/>
+            <Top Value="256"/>
+            <Width Value="268"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDoc.&quot;InvoiceCity&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object43>
+        <Object44>
+          <Name Value="Memo4"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="192"/>
+            <Top Value="432"/>
+            <Width Value="448"/>
+            <Height Value="14"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDocLines.&quot;Description2&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="8"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value="[FormSalesDoc.QueryDocLines.&quot;RowType&quot;] &gt; 0"/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object44>
+        <Object45>
+          <Name Value="Memo47"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="524"/>
+            <Top Value="412"/>
+            <Width Value="80"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="558"/>
+            <FormatStr Value=""/>
+            <Memo Value="[FormSalesDoc.QueryDocLines.&quot;UnitPrice&quot;]&#xA;"/>
+            <Script Value="if [FormSalesDoc.QueryDocLines.&quot;RowType&quot;] = 0 then&#xA;  Text := FormatFloat('### ### ##0.00', [FormSalesDoc.QueryDocLines.&quot;UnitPrice&quot;])&#xA;else&#xA;  Text := '';&#xA;"/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object45>
+        <Object46>
+          <Name Value="Memo20"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="608"/>
+            <Top Value="380"/>
+            <Width Value="84"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Price]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="9"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object46>
+        <Object47>
+          <Name Value="Memo46"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="496"/>
+            <Top Value="380"/>
+            <Width Value="108"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[UnitPrice]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="9"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taRightJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object47>
+        <Object48>
+          <Name Value="Memo19"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="192"/>
+            <Top Value="380"/>
+            <Width Value="300"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[Product]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="9"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object48>
+        <Object49>
+          <Name Value="Memo44"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="248"/>
+            <Top Value="768"/>
+            <Width Value="220"/>
+            <Height Value="130"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[TaxDetail]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value="fsItalic"/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object49>
+        <Object50>
+          <Name Value="Memo31"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="28"/>
+            <Top Value="796"/>
+            <Width Value="204"/>
+            <Height Value="126"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="[DueLines]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="arial [monotype]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taLeftJustify"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object50>
+        <Object51>
+          <Name Value="Memo48"/>
+          <ClassName Value="TfrMemoView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtMemo"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="24"/>
+            <Top Value="956"/>
+            <Width Value="728"/>
+            <Height Value="18"/>
+          </Size>
+          <Flags Value="3"/>
+          <FillColor Value="clNone"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Format Value="556"/>
+            <FormatStr Value=""/>
+            <Memo Value="SIRET : [FormCompany.Query.&quot;FiscalIdentification1&quot;]   APE : [FormCompany.Query.&quot;FiscalIdentification2&quot;]&#xA;"/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+            <OnClick Value=""/>
+            <OnMouseEnter Value=""/>
+            <OnMouseLeave Value=""/>
+            <DetailReport Value=""/>
+            <ParagraphGap Value="0"/>
+            <LineSpacing Value="2"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Font>
+            <Name Value="helvetica [urw]"/>
+            <Size Value="10"/>
+            <Color Value="clBlack"/>
+            <Charset Value="0"/>
+            <Style Value=""/>
+          </Font>
+          <Highlight>
+            <FontStyle Value="2"/>
+            <FontColor Value="clBlack"/>
+            <FillColor Value="clWhite"/>
+            <HighlightStr Value=""/>
+          </Highlight>
+          <Alignment Value="taCenter"/>
+          <Layout Value="tlTop"/>
+          <Angle Value="0"/>
+          <Justify Value="False"/>
+          <Cursor Value="0"/>
+        </Object51>
+        <Object52>
+          <Name Value="Picture1"/>
+          <ClassName Value="TfrPictureView"/>
+          <Visible Value="True"/>
+          <Typ Value="gtPicture"/>
+          <StreamMode Value="0"/>
+          <Size>
+            <Left Value="600"/>
+            <Top Value="28"/>
+            <Width Value="144"/>
+            <Height Value="122"/>
+          </Size>
+          <Flags Value="5"/>
+          <FillColor Value="clWindow"/>
+          <Frames>
+            <FrameColor Value="clBlack"/>
+            <FrameStyle Value="frsSolid"/>
+            <FrameWidth Value="1"/>
+            <FrameBorders Value=""/>
+            <Restrictions Value=""/>
+          </Frames>
+          <Data>
+            <Memo Value=""/>
+            <Script Value=""/>
+            <GapX Value="0"/>
+            <GapY Value="0"/>
+          </Data>
+          <Tag Value=""/>
+          <FURLInfo Value=""/>
+          <Picture>
+            <SharedName Value=""/>
+            <Type Ext="png" Value="255"/>
+            <Size Value="17393"/>
+            <Data Value="89504E470D0A1A0A0000000D4948445200000096000000840802000000FD7D4525000000097048597300000B1200000B1201D2DD7EFC000043A34944415478DAE57D077C1465FAFF3B6D77B349363D9BDDF4DE08045450F414F5142B5614141541B1A0A09E67B93B39F5F4F414BB277AA288FE50F414C576A820364887F44D424B4803BB22906C99F7FF3ECF3B3B99EC6EC04209FEDFCF306CB6CCEEBCDFF7E9E525F4D01FAAAAF2331B3E1CBB76ED62CF2C5AB4E8FCF3CF670FDC38D4A071B07FF8BE19E460FF807D367460FAFAFAD89FCB972F773A9DB22CDF7AEBADEC4F2F8EDF1372FAF83D4008A8A8949320A336F6CCE2C58B25492284F0F38C19333C1E0F7B9E9D03A8F07780E8A10AA111033E3C38D83377DF7D37834D10045112D97F8A22B33F274E9CF8DD77DFB157FBFBFB7F67BCF41083308074741818788C4FB227AEBFEE3A0698288A0C449188023B0B92D964664F8E1E3D7AD3E64D14456300151ED2701E6210D2C193CE07679E3B77EE9C34E94C06958C64C78850164D02FCCFCEA2A298D893696969151515ECCD4C5E32C819E335827788A2788841188C1F638CEC999E9E9EA38E1A8FF801548CF24006CAB2D91A2DB03F194765725154D8393C229C693AD48FA2F16A07FBE67EE53864200C068FD1D0EEDDBBD993EBD7AFCFCACA02C84C407F1601F827C332F3CF0FE43FB73622290F40951581C892086F60E3D1471FA528177535F5D005F29081900E2617861F371E56AE5C19171FA72B9F9224331D2622327ACCC3AF44D751B99E16BCBF39A1F8484491BD84042A01907FFBDBDF280A51AE041DA2F8D14308C200FB9DCBBF45CF3F6F369B0138932221484085367BEE53EF44355152DE2F54F40BCD346D4557FCB89350CD31314D479404009A908B2FBED8EB03FC820D7F7AE888C6430342E39C32D6C7F17BE05F0F109473668609916405D4CEB8BCD2CCB72A4CB59494B9C52A1F3B84320F59E7C95AFB43FE39B3D81B14D9240A8CA90A66E4BAA74D3CE5ABAFBFA2882245E23ED8F7FA8BC7B086308026B8F1C7FFBCEAAAAB103F59141501441F50554CF1F89CF73BE5064A2ADC42954AAA7D0243B1D2472A3DA44A4DA9F3265D763DE8A8123B14A6DB8888624141C1A64D606C184D467AE8B0D6610D211F46E39DFDC954980B2EB800951785997E1231C9B2CCD4CECCD32ECAF86C9B58EB13CBFA48B50A47A54AAA7C0C3CB942152BFB489527B69E96FCF5718B04D0899299191B6680922427A7949595514451B7340E15763A4C211CCAF8EBEEEE193B6E2C9B7493D9C4684916646202FA739E7B6566ED2E4676A4DA2355A802501EC34FE558024556A9408E15FDF18D34F5BE25166B0C2C02318C495009ED48265397BDF1061DC2F03FD8F3B1A7311C211CCAF86B6A6ACACBCBE7C6BBC47417511141CB9472AFBD2BA9A21F08AED28BC851785CCD1F305AA4002D7B5CC9F82A7B8337AC818E7C6E4D7412DA21B2092E25A1E548C8BFFFFD6F8A281A8D0D3ABC511C8E10D2C12872FA63C6437C7C3CE267616CD38C161E5365B26E7FC6DECCE0E997AA3C08954679A49A0E9CABF801A25162E7F29D96169AF5CABAA8B4622068504F6541324BE09623B7DD761B45BD2600C5613B861184C1C4C72691D3DFD2A54B2D160B128DC2A65946C32E22CA9EFFC89BE14C7929F70A556EE09300A14FC38C0359E587939160B52A568376C34423A9DA21D6D19C0F3A1D479D88284AA01A1141C12B4F9B368D471C8DC6061DAE0ACE3082900E963D8C0EB8FEF2CF7FFE937BAED179CDF00313DE1A9759F272654423533EFB44A030AF54E961328FD1995049992C142BA958C51E50F6009EAF04892856222156C22196BBA575347DCD3789275E24E0750511D42205159C0913267CFDF5D7D46F6C0C4FF0F8182E100658D60C3C6EA2DD74D34DE0B306A78BC0944F115DA0F1230ECB7ABD5601E36137136F420DA3308F5CE10113B0DC4DCA3D705418CEEC49F6A0C20D0F2ABD6255BF0456870F9E59479DEB7FCABFFC6670DC480AFBC7745C8B0C26E6889211CDCDCD34484D1D6EDEB8E1022145B2332A2F7D7D7DE79E7B2E1AE30A33DD45A210A48FF8C34FCEFFF44BB19EA92ABB844A8FB4D60D48D450524785462ABBA8C28E16AAB452B9D57F6EA1267C526EA1621325F554A8A662B9CA383013A24245BFB391A65DFD7746827008E82197E0BB12131375636358C1661C0713C2E0889D8E1F331E182B439FA702930AAAA7C2E637FDF4CB1D9F7683785BDB27D45073038D6DA48EEADD99ABDB8B5FFDA2F0C96531B73C163B777EDCDC87D8116F38C7DE303FE6C607626E7E28FB91D7462E2DCBFE68837DDD8EE8461A594BC55A7005D8D6BB0BEE7F21CC1A8D1E03C91F7424616161AFBCF20A1D9A160F3682C3830A75CF27F75CBB5CAEACAC6CAEF1B39954042D769477D99F536ADDC27A6A6DA41955BBF2973716FE6B49DE6537398F9C10979265512C5A18628F835DC8242B314969F1A327645F383BFFEE4505AF576556FC6469A4711B68D6A3EF2A11B188A209428D22B735C8934F3E49512EEAA91BC3C7157770200C295738FD7DF6D967494949FEC81F9B440C2F10C939F7FEE4569ABC6E67D11B3525B73C9E76F449B6C81821182011CC3C3C987A22F9CFDA33700822F2CB81111E66B38F39B6F8FABB735FFE3CBB61E761CBEBA2F38E40C35FD41238F0C18D37DE48FD695401B7F0FF1D84EAE028395FD11CBF254B96984C2634F8249DA111B36DDC936F8EA9F836FB1F8B328E3EC56A8BD6679FCD2E04E7C14D8A3916906931F0A2E1081CF0417671664268363D0C8BC992547A64E13D4F9EBAF8E3B4D26379E85F5B1AF84B98B1C17FA72E1A755A3C88401E7C2AD4230F8F3CF2084EBCA005D971EA9DE95913EF7AAEF4F6876D8E34C5CF0925094883D109A0860089F021409C610FDA2BFC0504041E70015EC567D86BFC3F052014F052F03AFBB02448C0B43960514969A74CBB746469A98857E14F7263E3B8E38EDBBE7D3B47910E8F88FF81867028E361EEDCB97CB10B7EA261731C1F9F70E6E4A9C979C5FE6798092E816A0A4003C529A2006622EA90BF7C488A2C8135882082FA42406F12644DA4C6D9126479D095392D161717B7B5B55183827370B13C388CD41879D8B56BD7C5175FAC2F73232364DAA07FEE4C82A0E04433C06420355134BCD1921A673BFE88A4E9E7A7DD7DF3C887E7E52FB827EBF90732963C9EFBDA82A2579EC85FF460C6D3F7663C362FEFFE5B475F7551FA89C738D253A24439DCC057813E255C1A8C3805414BD1108440262C23C04EA793C96C8A96CF41E7A8070EC200FAE3CCF3CB2FBF3CEAA8A3F4A9091E2244F790E131954614CCF200CC09D111A71C9F7AFF5F467CBEACB0B73A976E49A7DD09745B0CEDB5D1EE28DA1D4EBBC268A7058E6E2BED09A7BD11747B34ED8DA35B72BF595758F96EE193778D386F62468A3D5267A126F0A0B3D5A10864C8C17FAAC562F9EF7FFF4B87417CEA0041A8DF155FAD1CBF969696112346C0C4A10A33F460BC4E54FC994B11E161E74CCC7AEE5F259BBF28A1EDD9B43B9676087403F134137723E96B24BB1B487F233CF634117713F134C2B9AF89F437C1ABECEC7611DA42683BA13D91746BEAF6CAFCA5FF1E31F59C5C7B7C8CB66E645110F7F48344B053E1F73CF0C0031413700250FCFD4018D278E7F8AD59B3263636760FF4A70F45D64822372DE6D66B73EB578EA13DA9B4C7C260F331841A88AF51F036CBDE16596D117CADA2AF45505B45F6581D7820FA5AF171ABE86D15BCECDC6CF6362ADE06847313A15D26DA9DDC55917FD79F8B47E4276BDC5B469D87842648C663B968BCE9A69BF8DD71B91060FE1FF210D2A0B425AEC82D5BB6CC6AB512BF0724D49050F397F80CA626473F7267F1F7352368A79D6E26BE66A0306F8BE06D639048005B2B515D043113680B1EAD048E16A23F505BB4B3EA62A012F611C0B24DF0BA246F83E26D442CBB63773617BEF8F0C892C2788D6D32093D84BAC450E4EBEFBCF3CEE3E9907A32DC01406EBF43184C7FBA51FCF8E38F1383C91C7A7620AD09231216CB9CCBB23BCA4B686F0CA324C60FBD2E36F582AF456498F95A1036388B141F0048AD78F81FEBCF0CFCA96129A92E9122A23E2050766581AD0C40BD27E2FBFAA2BB6E2CB6C74412CCD061600D8522970213264CD8B66D1B0DAABC3900D271DF4368B4DC8DCC93E3F797BFFC85DF79B0B2877F33A382C890CC04E88E1FE7AC7C7734EDB1D336D1DD403C2D12A339E49683C0A07EF2A27EE434CA1B7CA8C6B3E153EC199FFF6A489A0213A5F0866D091B3F1B73C1A9195CFCF16470B47902571EA7C59C9C9CD6D6568A6A6A40AAFF7E1DFB850A8DAB8FD31F45CD6DDAB4695C7909C60FE706F4401940248A64BEFBE6929D2DD9B4C3BCBB11E883F33D5F8BC4859C4652AD7E9A6B1D4071C8A3C5C0510D1FE424CBB1E4283269EA71497D0D846E14697BDEB30F942644810522490A1962708BC8E1707CF2C92734A87EEA50A2C280DFAD7BAEBFF9E69B134F3C91F8AD6303E10DF281C918A8CB4A8DF9F0E523694F8A7B03C83CEAC2696DE56CD3CF398D54D83A24E5ED154EDA3288C1FAE14461D962F236492A9391BDB1B51F1C7EE46807FC7EC89A53820951BF3546913CB2C16EDCC854E97E63A7FB12C200CD53C76FCB962DDC7808523E450CCEA1C18E39A1ECFCC7A392367E3682F6587781C26282D96424087A0A0206708A03DACAFE3974A2641297694C408EEDE6AF1B0AA69D9D41B4806268355597EE0F3DF41035F8C48D4E9CE10861C0420BC06FCD179F2727A7E0229507449E610E90062513DAECE79D92DEB76904DD22B81B91145C815C4E3FF6316606ADC7F8458C6F7BD020713780E243B765DC782514D928B2A86933A1141C0EE49C3973740F70F0140D2F0883B1D48D87B7DE7AD38A4E32340F480801480057D10CAF9C37316DF7C662B5557237CB681E00E7345A05FB95F28C0768372EAEDAF87938A3C516C5C38CC8EECC1BAFC8235AC11BB7584328AB9CA95E78E1853B77EEA483D5547DAE86118446E45443CDCAD30B16A0A75F2BEF13429810C03F4588EB92F34E4AED6B2B6493D50F6C5342E63998F806DB0907889182C529785B184B279E36C1C3FE6C26B42BFBC69990CEEA373442DB1B5C6A1C7DF4D1DCD8085920BE4F80FCAD1006471EBC9E01E3010201C86C384E4949A96919597ED51C9732EA9FE71C9FBAABA598CD97BB59F0B481B906D63792C201A3BCD054D8069C80D3A2EA527CAD92C725781B25B5277DEE25057883A174541EE2F2ABA9454545757575D4E013DFB76AEAAF8430D872A77EDF445F7FDF65D3A773662220563272515B7AC1657FFA6B842D46E4B409715D08A0E766C46E5F57EADB4C3CCD22575EB84EB8772361FF51A15F34722EAADB8BB4099C001E97C9DB22EEDA9C77C29149282374190FC66E5C4C2C543842B418155413A0181B13B3FAE3D5D4E013E7BEE2834C85213D9FDF7DF7DD1FD17850C084E27A26DC4974F1D8092FAC88292AD6D5362EF5A322C2AAFF574A3B2D7DCD3047E8FD8283B66AE7837C18DD729A670E7C789E2689B6CA5D35A5E92951809360D2551B7B62E2F19327B309400C4588AFA01C3199CC8B9E7B8EA28B3F388DEA6052A131F2B079F3E631A347037E16B3CC4D065CA1F6634E3BB6E2EBEC8BE7129EAB894B169D1DC273FF2AA25DF17DB0BA251F87D0A8761E6C2A1C70E5006B1534D7395A8D7D4D0AEDB0AC5A32D22A9930D4C8801279802377E259E3EF78DC640913FDDE00B6A09126C97C3436787F8E7DC54B7F3184C1C603573E2B2B2B1D0E07B20E764332430852CF08493C6D7A52E54FF96F965920E19D5B8102A6D593F34E4DA65D4E7733F170E3AF55FC4DD6FA7E536DE8C09212FCB629E85CFD60F527FDE59A2CC8559621A009A9FD488D473FFDC6D8973E334524C07D5A18B4EC5591ABA9D75C730DEF3316D29B7A80A850F527CCEBFCF3EDB7DFB6D96C44F3EB33F29345D45372AFB823B1CE9DB8AE3FE5D8D39185825F4384124DE2880BDFBC66A46F8BEC6D9641F9041214D50097F4C182AD75B099D83A8822B9BD08D2B145F4B4CA3F36178C298A032A04916142B6294467161455ED485FFC694CE6081092664866161849A2823379F2646E6CEC135AFC0510063BCFB8FEF29F679EE5BCD1242958E8C5A88D29DA92F3BA7BA2EB54A5CE57FCF85B66BE46B5A47A588C0BEE2CA4BD364682B4053D67AD7A24C8C04B831C98C680C390EEEC601768EBC0C7038C77FC5353A002BC075C8BD1CEA15E623FBBBF49A09DE6152F8DF083872D5344701366FFF9BE98365AFC7E6B6CF10458DC2268E78CD39A31B271CCF8A3BBBABA6850993FFDE53ACECF853020FEC0FBEEB03FE7CD9B4730BE60062B89772D20D6B0D8510FBE1ED34C49F98FF65A5FCA29E703C4920815F1281B8E3D2C71576BA1D705E159EA0A0466EF38B5EC91805AF7E8416D19F2CF200558A08CB707F86BD0DE0065B50DF42F0FB3829A89AF2B63FAD9E081C23A4599E74E26161C9156F6B55047D3576E4E38E134012D451193ACCCFEC8464343033554DEFC0AFCF60EA11A2AECAE87A767CC9881DE26B41E788C8890B06867FA531F44BA28A9DC6D5AE7CD7DA5CC121109CB0F0349980923AE787E04ED36BB9B443F5FE2D324E8AB5B8B0542A8DDA8E308EA607B9F863A0CC809DA1530F83070C156C3055B8DA22E80D404FD1B7550F9EFF43B6EC079EB7649B45D707D5862B15844B082CDC090884911E482C7FEABD4AA428D37A7D2937AFE9548A0E0099060AD637387B8B80F3FFC901A5237685092F15E4125BF143FAEBC7CFBEDB7679C710619883C48BCDC392EEBF08237D69B9AA8B8D643CA7727ADA759E75F8EAE19D9EF6523278F73F8DAB3D8E2F5FA83B4FEC82D10A5872DED16023A0E3868449E48E105682161829D6930A70DC5307D1A6C78B00FB60910E587C79081C1675F3BC3F78AFEEF22DAF328EABC2D9257FB76C2DD34DAC7F52BC3654588F877A7CF9C9AA99B892611B8A563FCA9E995BB49A55BAAF6C5D6BAD366CD3363304D16401BE7198E8C34972C5942FDDDA80244E3CF214AB207F0E810C65F676767696929F1A72DE9D540518563D2DEDFA0D453A1AC5FAA729375BE9C8FB6DA92D2B91181594C00E1EB4F8FF4B49B76D5F1C922BA21CF7404B78B801F72A304B949ECD808317A049B47EA89CF05794D3CA969CF07BC877D760371BB847ECC83EA6F864C19B05EDAC073C61EB367FA9B4426CFD81B7C2DB21F4824AF66113E822FB9C1BB2621D931BB5E844FB9481FBB3847D405BC54DD2235BE5F6235A3B7175DBF8C675ACD91854BD7905AAF58F62359BB33AEA9AFF8CE6798F20A3386016459D424CB9D77DE4907374D0DA0C23D6039241506682EECD23C3D84190F19191906FAE346BA9471E6D4B48F7B85F514161D94D1BAC39A68E13D0B390942A81BF11B3732956E1B43B7996877A4B74DF0A3080F2034B8D5EC6BCF6EFFDC59F78EC3F581E3DBF559B4C341BB22E906E26D167D2E59DD886967DBC220A310F20AD96185F336FF017FE233EC6833C182E8B0C0FBBBC2E8B628F6586D9261DE9B44DA114E7B6C909FB8DD4ABB227C98CFA1425680C2F0A39B4C745B24ED655F144937997D4D32ACA166816EB6C033DD11745B046D57D466C4B5556228D2F6AC4927A4226181C8E051FECC6B6EB76FA18C2D85BB285BDC5617CDFCE74B565BBC04AA9D0557BFCCD3FE67CF9EAD7B987F91EDBF272A0C36FE56AC581111114106A52D812F293ED17ED292B5D12E2A54F549D0B3005ABDD82BFAE30E3F111519490F2F8D2C4E9A3333E3BAA9B1375E9EB6BD3A8341C2E60BF256D81474DA3F7AA9F8A4A35262A2C345C1146656329D31679C98FCF4DD055D1523BD6DE1DE4D64C3DA941BA63AAE9F9A78FD54FB751725E091683C66F3F3C589B3A6DAEBDE4E6773FDDAC3CE995313E65E1A7FE594D4952FA4A99B4D9E4641DD6259F270FAAC298E3997C6CF9A92F8CF39197D2D4EB44D056F93AC6E3195BD9176D5D484EB2F8BBF624ACA674B93E916C5D320A85B2D6FFD3BEBCA298E1B2E4DBAFA42C77BCF66AB1D2660F88C34D9ABDB22173F5880FE7C11972CF8872313929D17CEB25D70BDEDFCAB122EFF53F2AA6F229BE8C8256BC2ED29C44F8B02B4ADD2B2FDBFFCF24B6A50537F4EA091EC01399DFE38FFFCCF7FFEC3910B485BC2E62FB21C169D7ECDBCC8F29F844A552E739346EA7CA942348709838283C661DDF86909DD4CBC8D1298165B6316DE3F4A20DC6B2C0B83C3E245E9D1DBAAB26827F9ECAD715C71FF39E3D57F17A93FC5CE3C3B567FE6AE1BF2686FECAE0642B7C54C3DCBE9F76D824E56F36191DA2E7B9A4C8C7FD25ED3B3F715EA9F7AF4EFF96A6F545F1DA15FC65D7F598EFEFCADD714D16DD18C6983B47629EA26F25D7D7649761C9F22E4A802CFB411FDDF54F8C042539DC7544FB35EAD8E2D3882DBCA12BA3B38573BF2C823B76EDD4AFDDED49F93D2184885FAFBB8CDC034258EDF5D77DD450C05EF8236D0A9842564C05A95E8E8F7DA481D15CBFA229A68ECDC7B70310ABC9485E09DC890B70795113151B15B3E2D54378128F2B54B0D2B4A234C61EC1DCCB884EB4259A8248A2659012E1D6753367F91AD768A656F9798E508F671A6969B242648A06D1026E80BD0BE84A9BB78280A3B8B6F3E534A7FB4DD70710C9B9CA83028BEB8FFF602B52B66773D51BBA2674D4966EF0C5764B31914EA476ECD6338310265A24EED0A5FFC481EBB82390C26F63FF714AADD110C42B537FEF6ABB2D8A722C3C00575D74D052A336D9B403BF5B4621AE3B68439335251CA08BAE73B21214164B76162B6B11877FCE949EBDC4C2E9A6A69CEA75F261F7326E4FF8B5A25098F4FA5A6A6D6D7D7537F64831ADA8A85449118C10B693CB0F3AC5957F2C81146FF78299049F1C7C9A0F8C70C45464A4C4AFC3BADA45625159E981A5FCC8967238DA249CFB0038F29D6EB428E2D89B2456FF9A498AD5C7453255C7B7136EA470C11134F3FE4E46896A1F4C5116B6E5F93C9A8B062F91845B1CAB87415F058A12F04EB93045860662C70826E346C69BDF19FD1F4BBF86B2F4A60173263C4E0BE5B8A68674C3FA3A7AEA8995392B944E73D678E3FCAA96ECAF441BAB7447B2C2F3D9483D122F8114FDD934FBB6C0C78BA3DFA9659B9F03BCDF0913B6E2A60229941889A2DA4F9A89D96971F49C5B5CE89105DA639B9F1F151587A23582C91F94BABC53A95ACDDA5B4D092275EC3E68CA21E4CE5B4A81B1B214B8BF7C2480394CF1F7FFC911B0FCC8E819502653F4CA382AF51CC26476656526A8682394BD00B26263671792B594F850A5FF2E7DF47648F10345EC2834E83D8A92058377E329A6E02036047FDC8820C48BDC5AA22760869F6849C5447A4C5CCDF9C1C6FEEF92C5BED269FBD399E13F4A0817DD5A4A0D0EB92A747D11F62675F0457B6201AF7DF5A48BB62FB18189DB1575C88108ADCA929865BC3367E0C8CBDAF51A03D61FF371FA1C24B2EB837977646EF64ECF7CBD8DB30F1C28C16D4BC1B0B697714A8A398D4EA75094C9776ADCAB25A141EB7E05EFEF48CB4E3307AC39B85655E7387AD893208E3EABDCE532673BD54304C8ED6D84396172D5A4443D56C0442A8861A5C79D9B2650BAF59E19E3D8442B4E08F739C3CBD60C917A33EFFAA747567C10BABD32FBADE620A132CD6D8F73792F5D0EAA5E8DDE688D8443F95C26F8A8DB49C717CEA992738CE9CC08EA4C9A766F6941740F2F516A1FEC35166B305C1906C6196850F1FF665ED31DFD51DDDB032FFA97F948ECC4E8A94A4F6B599B44B747D547416BBC8718E334F4862973A6D7CBAD5246304D9CC0CD3138F4E3AE704E719C7274E3ADE79DA31C99FFDB7807E1B7EEDB458A44298CDFB6ED5A93066E614A73E5FB8F6C5A7FE99A7F68481A4EC8A7809141376E370B30BEEC96354BB0BA830E6564E85265846F31815F6D838155250AA25A694ED6ACB3EAC28016F858B0E62B65A2EB87AAEA89825741CC7668D48FBEC2B6669E42C6FB24644E15D0756E1E802EBDE7BEF351A1B3454EA0D0926419EB6545757C79832199C362828C020924FBBC4D1E816EBB4F64A421D4D64F6C3F32B134B8F8E79AB5E5C0F8D5CF39F7947E21C8E68DDB1CE9B9841BF3E8CB6DBE9D614BA3589763ADD6D8A1B048F69C5A26C982E28D224575F98467F48D55C5FCC40DC1EF563E3E847FE3ABA734DB2BA51565D56F8EC5627ED48A53D493F348ECE4A0CE381C970ABD4FEC548FA15BB7E3CED70D2CE947E17D812B32F8BC349E75458C4A8B09F81D1157B0567A430533CA649269DE4A09D69BB1863EFB2BE34BF00A950D0A8B02B7A17A7C25979FA8298775321ED412A6C655428795D123322698FE3DA4BE0CA108D11B86B989C76EB5DCEC34F20DAF789B90F2F89DB4073AF9B87488B648854718EE2D5575F4D0D5D7882E5622015F2F7FDEF7FFF8B898921836BFEC0472D90B0C48CEC0F18B7F4285FECC64E3CBC9F4BBFB9412DF860ABF5E3EFC44AAFB5414DBEE941DEE74700071C3C9C37A7C0D76B65D3E76DC28A0876E72ED9CDECB31ED3AB8F01AFC39632C263F3923C5D727FA3EC6D91FA9B4DBB1B8877039BD378B5D10C5E9B369199D50C78AE44F49427A7264470161D61565A3E88F36E24FD0D60A5B103A46C8FE5FA4B0764613084F8DBC0D866B31D1F1DD65396CF0C7FF6A917E717A2F8E01022158686D0868C9451A1E47349EE2641EDB6BCF8580AD16ACDB5B282BCCBE694DEF220F1B70E779E3EF9989AEF6DF9A350A000270F599920C00E0DF0B3274D9AB463C70E1A2A8D6A1084BAF1B778F1622DE125C078403F42E1B4B9710DCC7EEF836E837A6F336832E821D55E53B58FACED8F6EA4D9D3FE84B20DBAD38BB8CA5E79BCC0DB2BEF6E14DCCD821B240778B93CE09A92973CC6968B806E43E11F37A5D0ED913BD7038460FB3733435B62A8AB687AE3A1E506329B725B45A633D182BC9A845BA4D655492A247070EF1741F3C03AF712FB1E20847209B0616433DEDD2B8F1733E38F769B173F6484B0807645EE890A5D0286124548ABD922D5BE9B6301BA4668909F269F70C11FDEAF9523A3B9E00D4F701E77E3DF89C8131BF650CA48742A1A33660C373682531A898E1FA750DD78189C76ADAD0AA6B18F78FC3533E89C3EDEEAD370409F4111DB11C655BB638E3B8BA3CEB53299981B568CA55F5AC06DD6C1AC408129329A16D743DE7C3A99F84BEC4BF3EDDB9B8FA4DB2CB445F6325A7469DE4EC6A97C1C3F8490AD00BA816CAB4C4FB69BB982131126B7AEB2D32DE093E30970C8D6C2E65C9A380484DC2E24111111857939DC7934FD3CA6F7323E2FBEF850AE8191EE0D42F483C3BA714164E387FA8CA2CC70C2554D84302C67CC888AEF9DA74C436EC6546E126E0A03DB7FE8860EC128666666F21D1A8C65FE9A2CE4CC938D6BAFBD96E32784CA7165FFACB6F8ACFFB5907554ACF04157B30A2FE13DB32AB4B659227B50E94BABEE738C063D48805E14700FE126F39B0B4FA879BBA4FCF5DCCA65796B5F2BD8F471B2AFCD0249285B49C5B291127A7E71D908A585492F3F36B2B72A97493BDA0E5CD107396DA25610D38610B6887423D95E9991ECA7C2088BDCB63209206CD632F639150E0D21AF2394A2A2CCB7CE3E8A17E2A425DB7AD7B1EF352D9E9F8DB1330E2118157B64A47A9443443753D2F9A76ABC945F36CC9EED2CDF95FDE81B0C33668C09DC981E3CB77B1EDC640C0F0FE7C606A7458D0A39A43FFCF0C3D9679F4D820BDE07BE05BED19692E958BD9DD4A842A557ACF09AD7D30817B536D3707634C1D9C2749C4A35BB62476AF1485C8632CFB7675C1DCD05C84050C08B2F5E7BA91DECE246A26E147ACA4739E322F9E2D1F721484E88983139A37A39A38044149C044319E0A4C618821F42BB8577C76054D8B60A21D49294FC8CF4D23D3152B6C2C24CE4BD857F48716875FDCB9F2D52BFB7BDF06016742D1A60A4B63DAA339C0A4128C29F3DB137CFCA0431226A255A566741D2AAAF32CBBF4DC82842F7A9FC2B5A3C70B9C6007AE699678C7211A8B0B3B373DCB871648F05B79C1F26978CC9A8D8093CB3C26B5AAF663CF19EF3E23FD967DC9574F9DF1C97DF9674E99FED0FBE26D6ABCE4FB6C5A6676B5488EA225A86B2662DF114924BEDB4DBE6C17882DA957AC1499077A360C81F6C737F0319A6A6C24C75E4F89A982EA3785B652EE7F605849A51C1BEC9F5D161E74F4AE2D470E5C5E9F487E445F743468C81912284DBF7C44879FC8B8979B5277AD1431308870A99BCD59963FFA827AA85165F792B09AC0DFA6528720679CF3DF7507F693179F9E597F3F3F3C95E0BA6714E33C78CCBAEE9278C7F96439FEBDC697302DE157BEA94F0361AB3A2C392809206D9233A50445E3B28B1A58D326FF63407ED89E610D2AD619FBC320A62FAE05E93B43583FA2CE7E87FBFA988F62478312CE0C578D0BEA2425CDAE2E6D599CF3D5CC0BF373B2DDADB59B2E4817CE2F7CEEC9D0A5D1A8420DD1923ED352F7C309F68160BDC6CB823CBB1B287D4A9635EFD38C2C22C7FD3CF619E43D092E64D9D356B1653531913D55ED85BC3022D9D3E63CCB81C0E61A527AE5E2D9C7E8B20C93233EA99E96782A630B6F3679936AA51CBDBA4086C3D80CD2A84C18E69AEE75E73A983F646799BD047CCF4D2CEC43B6F2CC41B638487CE7E6CE8A4707F992C56BD9B4F3799DD4C3BD532E4F71115A2A3A9E57F719D6B8BAC662BE8CF44AEFEE8F0379E008D5F0E60A4DB6334EFCC80691FC5BE450B32632C1A42663DE2C287E04B214F8FABA08E9CA4953D4A132D7AF86566C6F080F0AF1E0C455EE63E67CE1C5067EEBCF3CEB8B8B8BD52212707C648332B76813A5AE9896DA0F9D3796A2824BC4AC03349D43933CD6DD4F6F606D916871F438B0BFCB8529864328B7084C1C4986EB8D4A9F68633A382A756301D8476E62CB8BBD01917C1BF119C97E0B610B95979D3F46C3683FD8D3C94BF2FA99051FFBAE571B42773C2B824FED5F7DC5EBCECE92389DF3BF31453673A2377B24F6D6354889A2A3AD8EEB8B160409D4159C8A950ED313F750F44F0F9EE3400A13337FEE39EB47A5F06CFE493C55F4D85C4AFAF9C74D249EDEDED4CAF0159C854D560474C3086EC14999A6D5FDD0BE6441983502D9C75BB8511614424FB5102AEACE87367985B68DC871DE149180F13CC2232C6DC347BCD8A239B3F8C777DE06CFAC0DEF07E4ACFDA5866F6618E8CE4C3F44398F1AE988EB545F3E7151D599AC0A508A20F2B6EFCE884FECDC96AA3C49327F61584B2003A73E59B89EAB7B67B6FCDE17CEFC4F18E850F83338517A119A9F0568D0AD159C1186977B44E855C160223ED8EBE893B6844598330292BE9F36FD397378659AD1251D0EC978450B56D7B1D5CA9B9FCF2CBB91E0AB29037A1DEB061C3A851A3F6488BDCA888CEF95F33A9F131A3C254D3E758B12579D9FADCF9AF2A8A99472FA3CE9DA934D3E44F7B13B3B0824B90D198153292A37635A78245D821F8932AB0F6C525FBB4BE22C4BD81F4B1FB6F53E8B670F7A68CB7178FCA4EC3D81B660AA53B62BEADCB678BDDC3186FABB4CF2044F5BE7A799CDA2B56BE339AEF9117171D31E79A89C4DF5816218C06E7F876DB5F900A797EC51D3730F323C6DD88F4A7A7983276DA9E3C69027CA9E46F116749CAC82BDB917CFDDD48278CF0D1E7ACD98544F87914A93728B8F9E69B8D8E53A23B65BEFBEEBB891327EE8116B1551D19F5F87B52BD0A8DAD2B3DD0B6BC9526BF5A6F3259507361547885DC44B32A7ECA1839163F23F11CF5789BD2F985D3D726B89B240F669D78C1CE933D6D9813D64CBC4DCC8A37C15C3459C0795627D0AF633F7BE358B36C463216EC71515BCB4AD58D98B1024685608010BE02ECC25F250B19AF5EF7761CDD4C766DC81D330278A9499247E465B197645C974F2384106CDA66FBC7DC4CE257676EBC2245658CB4D15F6B01A63D3431DA5E9D999604BF0A7B80614185B378DC7BADB602483862025236DB52F24AF89C0EE15C0B811F7FF0D4534FD1C19D51090F64E8A141BE114BC87622D82B90144FBF2DB19E92EADDCC3A94D7BAA53AAF7D490D13731A159E37536EA6CEB2BE84D2A3E13392D647C9AA58DA5617AB9B0528EEE28D0F5C10E976B789BE66936F93483B2477BDE263CF6C10DD6D82B7D9C4749C1DCDE939A95C340A7131919B3F3F5CDD041AACCFA551217A677E3115F60D92859074B07EB99D6E109860BB6D762E879007DB792BFE05F74250093ED513F9C43C90383CD834EDAC54DAED703713CC9BC2F49F66C1D7A17CF2DF111276CB44368A555DD9A5C7DDBD00345405FE8E2F3CECD4E75748661BAAE8127A26F644887A7FE2902DC3067CA48C2A39907A5F912008417DB3A5A6E7AEEE942B54A9BC5FAEDC2DD4FB0042B39968105EC1F4AED82A6FE269E7212332F35624ECE1C74B8BBDEDD83FAB991DA2A7117BF6B84CEA26A96995A37C7921FD2A12F3CC44AF4BF6B42A6C5E7634A414666A0DD2121363BA2BC7D2002AACD82B1586F9219489162FC46053A7DFB4C7BCD6756FC307D52DE68F5E1B29F0A24781EF5A29FBA9300AA8B0DBFAEA531884427DE40FA576EF86EC7E70012A5E64EF5095BF3DE3D2733391DA78D417AE903BF6C8D213CF40A10031B5D4D97FCD6AF3251E3B09799E190971C85E1A5CB4D9EDF6B56BD7D2A0F2B60137B74E8B3CD23B7FFE7CFE79235315FD3D5E932E99EB68F6923A4ACAFA493D75BED1209BC30481AB3333C3EA69643DCDBAFC26FC7A8BA8955290971E399CEE70D2AD91B43B86F1252645D41613C392764A9FBC7C58A22D66F1636CB167D32E85F24617DB48CB27632399D8C1C5949D6AFBB1BE406D032AE465B7E823CD4408C99010F658E718DCDCF7E921DF2E2DE40B360411ABDF4D64729A7DF0BB86FCFC4C882F9A442C2B90068C0AF629B5535CFB569EC8D08118A81069519A3E29A29D103203CF2DFBBAAF6C6F3D7F844581B4028DAEF0C767E466C7C6A25C27A239222A6F6979984B2DB8E70519CB1005220D45855CF92C2E2E76B95C7470AE69A09BDB18AFE028BEFEFAEBE1E1E14614B10328AC5076CF4953E7662F6B1E59BEB370ED5779773E8E5D5C0142A6CE581AA95CAF66FFF531CE7B25AD4E5B29CA4B9C7286FDBC93A3CF9F1833F994E84927C5D5BEEBF0B60B6ABB58BE6C142E43E9B4E353DE7FAE787B45D12E57E986B251679D809E465C86C71C11E3DD94E46DD2D27931DD94F456663913CDFCC70D4185E19C0A4D86A8FD6E462BDD319A2C0432916ADE4BA4ED421F440A13AEBB0C78A9051D2BBC2B02777333B585B6916F6BF3D2ECB144EB0C279C3EC1DE5E397A776BCE0E5741FFA6D255AF8E71C6DAA0B850AB82D5E491C562C6968E70232913CE72D6F431C32CE38BDEA8F47C1E711686C6EF8F7FFC23DF3163A81DDD090DAA77D153463FFDF453BEC78E0145096F1A96963522323DAF203E3515EA6180CB72467AA5A55125EB68D1E2558AA4E0E2E2066E0846B1727132DD2AB349FFE28DC325314CF6A78F24C445E5E5A6858783149404335F02575F9A417B13DC0D98A8024605280EDB2AFC54289070B3D4B6123AB4F1488566A5001526EA8CF4BE5B181890FEC4809CE9A74260A4EFDA9992BCBB51503BCCEF2C2E1D14CC87A87D3EED8E040EDF28AADDCE0B4FE78146F63970F6DA236D23F2928AB3EDC5392922668D60598CB15D2A6F550B3C9B3D1E31FF45D861A36C676413CD9C793BBCAA045AFA7ADB8C0B2FBC50DFF261A8FEFC440D9575AFE7CE30FA2D2CC4C89989730658B3D829D910CAE78E30D068C488B32F0B6FA4A4CA9BB3AADD969841F82778D35D280B15F8A180B35EFCFC25A7DAAEA8EDC29A656364310C9433D9240DF87F410386F5814FBDF34221DD6A618CD70B76241CB44DE8ADCC4CB187E98CB415A910E38560A8F51B18A9C52C211532233D06245677DC151702898B401AD2BAB713E91661375838C257EB0A335222096FEDCE21FC0783300232CD9B05260EDF593812372CC58A7A7110FDB05B5434A6381008E4D428E15B633273B33FEB2255AA54B1DB54E3CB7FB9CC1C6913FCB68726B0FC9D326FB9E516EAAFC3DD430614A141B5133A961CC5EDDBB71F71C411C83A64FF2FE2FF0BE02A12D1692773158E38AFFDBBB54925959EC4B26F6C79A3C880D1C35311454C1B14650532083F79D9A16E15E856E18BD7476A692632503878B9A1940BA6D76C415B7BB47DD7E62C48CE6FD3D2E6992AA46E10B75566A53B2D908C28C9B60879C32ABBAA5121BC07C2203DD61BA727B24560B5C252802444D42DD5AEF8AB2E4AC17445D92C9B6ADFB6AB5B843E9704DCB233E9B2B333D912359B251314F00A4FFF335FEDB67A1A249F4B847CC3F6AC338E73207336433089FD64DCC0CDA45844BF83D7A04088B051227B19770BCB9A756B4C3315CABC52B99B54ABF9EB763A4AC712433B10DD91CD9B0F05677607E41A0EE4CE0450A1FE0CD7517FFAE9A7C9932773ED28405315FC7B0644C4C417FDF9C1A4F29D52553F29F74635A809E7CE34FEB8C1B706E3A3179DB4CBE469265FD5A6CF98926D12CDFE574C03334048A623BCE9E362BA45F63631E233F978ECDE253133605B7976AC75801FB47EE864FCD0D32CA2BB47449D28EAEA0B12F437DC3DB798716348EAED89BD649243FF8A9A3793184B7737099E06C2D07AE98962E3EF7CFC8E22DA1BE3C1DE7A90BBBD51E9A8185992CF23C65051892A254F59B3E4E665080663CF689E994452B0B446AA5505A6065651679DDB3179B6A4B0752BF10F70E233994CDC780808D00F954ABAF7847CBD9490EFBD6A4491FB0BA2E3138BE7DC9EBDAC1512326AFAC52A8F50D92735D1F407DFC0DCCE817B305BCC93278D98716EE6CCF353A79F9DD6B8C2AE76489E26516D9568775AC53BA3E6CCC81B911F1B156E86EF1194D4C4882BCFCBDBF27921ED3069C0B86455F346421AFFF7EBEC7F9A9E79F13919979F9B396B4A76CF1A3B331CBDD05D040D8F6651ED085B323FF3A24939B32EC8BE7852F6FBFFC953DBC3A00866ABE9F9FB33A74ECAB8E2BCB419E766B47F12A36E96DCEC234D26DA4ABAABEC574FC99E7E4ECECCF3332F9E94B5FAC56CB5DDEC6DD1E2F2C04EB7983B6BF3E7CE4CCB4A8E099398B0972222238E1E93F0FAC233269D5CCAF9331705EC947CC4718E73E6DA4FBBD4397B5E6C659F58B65BACA1195F7C977516D67C4990CC8C8AA2663CAC5EBD9A866AC417405D7B8130402EEA26E37DF7DD470C2972BCC14A7864F4C87F3C17D1049B08CAE56ED8B5ACCA4DD6D382951D3667AAF6363C499252F9CE04FA75021348741BB3A64D4CEFF0B684412350C6C1B648B4376AA72BA3EDA3FCB2D7F32B97E7F456E6D12E07DDA0F89A44EF06C1B3019B88EA65EF68E34363E79E58A69ED09E38B54DA44D5ADB0C1F3409566833BB6C385CA42B81F624D2CD561F484A193A00B547B08FD0CE78DA134F5B1415CAA0C0B653A1F0588116DE5D76DA1507AD343759D5262CFC4014A108AB114C1A2650BFAD4D5FF76EFAA7CB8ADA56E6D18ED4F6EAC322CC8A9FDD800CB198AC6396AD896EA3D1B534BC810A5F78C4069AB6AA2B76F4B1A82F312D0B2C0B1366CCE6E5E571E3E1173552FC59F585466363D1A2459CDEFD6AAAD69F33E5CADB522164EF111990153EC64BEDF5BEF4732F4766833BCE63F8F4BA8BD23D1D76771DA8069E1691BAC481DE2EE066C3DCC3CD846EC5149B0D6805BAA0A61045A01C54C209D6189B50AF961227F9F42253DE020C582EE6CC35E31BFCE911202C5DF08CB701923F013997CC9D645EC80A90D965F935B584019788BF01D2E6FCEDA3D9F74A00643B3A7EDB98961B397F1E8609D12FCCAB29930F3B21B96A07815DDDBC64CD6E73032D78B7D95E7C18EA790AF72BF148DFB1C71D1BBC0306FD8D25A234A84486A7987EF8E187D1D1D13AEF0675147F74D6B41B922A76911A2A97F78B956E531D2D7CEA3D4C9CD4A3BEC41E17B9ADAAD4B751F46895A1E2A07A4F7CA0D51442CA8C30B8A6576B433AB8125FC4D6DBFC8134D0DA8077FC6DD52AE5B123CAA0AB0DAA276DF35FDF25681FF1AF00556F363CA8951FBA76B993A149E86F16981C756FCC3EBC24C10F21AF502385B73F1AD94885CA7E52E10E6FA259CF7E18EE00455D8414782C3741AD77F2059377ED0CDCF4721F50614820398AB5B5B5696969C46F7E82B342849050DC1FCECEFFFC5BA181B1530F332D32D77E17A7F973457F212979ECEE11B43B117B1D0E2E6F6F1928931FD4F1A265A08E7E5003B696C11F313E69E89C317004D4E9B704BE3AE823212BFD5B023FAEAD39C63C3ACC2B1697A0C52460B708E039E131F6C2771A15C8D6EC8B6EA0A54F2D374726227E12161168ADBD67CF9E4D31F2106CBCFF9CB17708030851F5A7EB7776768E1D3B16179D8CFBAC40DE04FB337DEC71791F75CAB59494F74735D0BCEBEE445ECAABDA40F5CACD88FEA1A15053498C15EE864679C612F8C01ECEFA9FAD811F31966E1B810C6C7A114485FA7568A8E707BD34F0ABB43E19A837314B23FDA46378E803AC3CDE31286BD2958975181EAFA769B73C065607061179D91657F1E6CF9F4F51F30FEE3FBB6F18A911481A54B1FDD34F3B4E3AE92432D06B1460040323A32867698DC5C56CFCFEC2151B6D4958840EB6ADC2C3374FDD3382690A5E7FD35163AB9783DE2BE8E7B5A4E1B9BF70789A04DA15BEE2A5523494C1FF08797B4CC259C247BCF4B9584B1D0DDE9CD97711AD28052C1011BD734C041A0B5F7E116CBF869106A3C8570DC3F2CA2B78E99A5670CCF70489B2678E7C7175583DB5D5FB72A75C45B4A681E06861B7919E1CDB5599EFDB80FE4CD781EB52B90F0EFE3BE13743C0CB87927B775BD6D1A53C590610E20EB3D4B1C73B6BFB63D77E9F3CF90AF4F54B3C5BCE84CA5D4C6C2C371E76EFDECDCDB63D5B0EFB920A0350E4CBE76F7FFB9B4667683FC8E8F20E8B88CBBAF795E8569AFF52B9D96225DA5E6502771E5F3B3D8BF6A6B89B392FDA5FED7EF77D2728833E0CBDF49905D293B8E0CE12A265C448DC690505BD4FBE33B27AA773C2794473F74BBAF2929F5FC094096A301EE8CF688BF05B210C80D38822178D0B162CF05762209B97CD201264A5E46F4FE56EA4A933E6426B24CC0CE659748A14F6E1D231B44BF6FA51A446C9373C2912B5686E5DF0E8926FB3D0F2F9A8C4A8087F1A85C22DA8B453CE3FFCFD8DB1638E47E3012282B05D1852E7F8F1E37B7B7B69A826B3BF02BF7D00A1B118FFADB7DE329BC14435F34EA4908DCF18A7ECB8E2B6B19F6EB624A611ADEACECA512EC98FDFD19283EA806950FF9EE1241707A890F7ACC13343B1BF5561B604DD9A75C6C94EE26FC8C21771744CFCC5F31744668D41B23371551C7253B046E9FBEFBFA7A11A93FE3AFC7E25847470330CD55015555656969202B764C2144CD1DF122AF79239A7FF7DBEDF792872DF1CB0D34BF3E8D6CC7EDE8CD4156A5B97830DA1DE8ACAE7EFF38CDD82C57ECC499C7F07E68CF9037E02CA9292516332D3D3D1290AA17BA8EC4205F5FAEBC07808D903F157E3F79B20A44318FE9B376FCACB83F43519134C047F2F87134F9F346EDC38810CEC1323E1CAFDBF8746D2EEC85DCDFEC658E8EB5203AC8883AEBC7041E8C23857AB080DF3DBCDAB5F2F31591485D75D060DEE9DC14DD8E0D5BBEEBE8B0E6E0EB4AF3674DE675D8175D1C89EECE9E939E1841388A1C88673CED8D85863DA385BB02641B49AC2CADF2EA55D96BE6654D331A033D01EF1A00B459DC363EF22EF06A1AFD144DBA5AD95A59909D17867E660FC34B54ED6F6B17CF1C5C534A8C0F3B74BC17D46853448C1A1E8289A3A75AA31B2218AC1B98D825984806D766A4CF3AA12BAD5E46E4079E30A6C6979A0811CD8FE49B379B0340E8AAA3C4D92BA51FCAA21E718DC3C06BD68A1D35E387E7171712B56ACA0839597DF88D93EA3C200388D40EAF1A93FFDE94F9C164367357217B8844EFAD4A8B6D523E9566B3F9BA366513716039D6D07508BE19DFDB45EE1CC04DC20B89B65DA6AF9AA3E7FC2184CDA90A4A1CA74F5A24E6E3C0497E6EE4314F7C1260774B04265D454A97F9F6C9DB70C921698AD2E80D0841BCE4D8D6FFD7434DD2AF737C9BE3651DB8FD0D066D24822FB852E8DDE3BEECB76F1ED2BA16400FAD17408DF36E41C7B582212D99029BC1C3F26F83B3A3A86C26F1F8E7DBF5B8C1145AEA6BEFCF2CBDCD808DEB3C97F08D8844C2C4C8F6E5A3D9A76C7429A13C4A124AD4F70ABC177DABAEF35D500FB5DD35F90FEFAA107A2E461FA6787B2ADBEE4F8C321DD1B5A080C31F83D9E7EFAE93FFEF8231D5C8EBB3FF0DBC710EA40520353E5287EFEF9E77CDBD721764E63042987A1FB342E26F2F50525747B1236C618D436DFB84F61A01DF91B682E303461F4BFB824770BF4B3A4BDB16BDE2C2948C35B9043172CE891876BAEB986AB9DFAA6A2FB03B9FD08E15028D6D7D7736323642DB8A429E25A97CE3B6ECEF76DC9A3ED307D1080C570396ECC4BA8D1E468FD4D7E9C413B20FAE30F3EBF09EF810A10C856A55D79CFDC3F3ADA069A171A4A5248FCB8A40868F6B3FFF8E7FE8550073220B2D1DBDB6B6C2715A4DA102D5B0A75D753FF90B6FE236632C679710F6C1F6CDB3BD09679DF52E1407362CCAEF0B440B759880276467554955E725E16EFF7C85758F0E6853CED8CDDD4C2850B292A9F5C0FD8DFF4B7DF210C89E20F3FFC70D65967913DF465C01E45DCDD111319F1E89D053BDB72E956A8C4F4402AB76208F40746FC0336EF1DB43F41C03E934687B54BF2EB4D5A3F5220BE2D66BA296FE91323D39D909F2042FA6C68F9C74543646464C8C677FB1BBFFD0E211D6CC0F21D7DD9E3D9B36793BD740D10FD4151615451FCDBCF1E463B72698719131D880737C4520D04145A4D0D688F1FD418DFB8D524F46E6A861ECE74B34C7B1C6BDE1875F2B8644E70B256421602422EFC323232AAABAB6950CEF501C0EF00414807C7A78C0D4E49286343E3A8988728291C48E98C53D23E7A6564FFC65CE8C6CC26BD81F13A4694D2202780B6D784A01A03F403469E30F0367F037C869C875DA70971ED66949759F3F698CB2767F2DD24A0C9A9200D653D7046525A5ADAD9D91980DF3EDC55EBE043188C222344EE4D7DE18517745912B0B889E60EC718376C5FC561368D1B637F6E7EF1F6DA1CC8106433BE01921E98A4848E60E010107812306FF90D5BD7F937B08394352C2786BAC616ECAD8E696DA0AD745A698FFDEBE6EC650B479DF40727DFCF1462B3A23FC137147E9CFECE38E38C6FBEF9860E91B67400E6F6404018ECBBE1287235F5DD77DFE5FDFA421588EB530749708A819339ED31179F95F3DABF8B3BD616D02DE9B43B9AB65B699BD670821F6EDE151F5BE543537D76341048D676610AE8168576DBE8D6D4DEEA11EF3C5F72ED4539D969F17E55138B5806DC2E812C546F1B72E5955772B9108CDF8101EF0041180C24F5977A7014D7AD5BC79B350C55E60F4A2A44FA25193B6261709C53AD98101F71DA8494FBFF3CF29DE78B5A3ECFFFBEB1986ECDA75D89B43B1C70852CE1383877C5429BFDDE48DA95F65353D1A635C5ABFEAFE4E179C5679D9A959C14A36F03CA38A622497EB137E486CB9C67E8DB12E8CEEBE0DBFC5D414807FB6E7499E18F4F6DD62A6F82D4545DE59164B38469459A9C840D4A65E3AECE366B785E56DCF147A59D797CE205A7D82E392BEECA0B93AFBD2473D694E44BCE4E987C5AF4E927C59E705C6A615EBC2D2AD2B87B2BBB0EDFED1462EE289925511C0A3FFEE0D9679FA506E3C128F97EB754684431004BEEC2F8FEFBEF4F39E5940014D97CC6C727FCF18FA7865BF4663416411C987D68650674298BC21E5B57850003085B922D7E534F46E098D895B5DA32490908AD7026C18C07C6FCE9103B491E60F00E028443C1A9C7A7A64D9B66A43C6E321F7DDC848B1E7E21FBECCBACE1D103625234019602562D6A451B60BA61FD22347285BC56E8688467B034811FF3CC7281B70AC79E7E82D6B873600598C222279C76E6E1878D83AC57BD151C2E2C87C3515353437F61CDC3EF13C2E0C5ABC7A7FEFAD7BF1A450E4F6C8C28283EF2D59A920F3767CCFD4BD2E1C78429113A9692685244B3249A45D15072154292F9FDB1822023B989D02B55D1DF6991C4C4FCD2CCAB6F3FF1C50F264CBF0A6A07052D60CBC3D4A3478FDEB46913356C747670913BC810060F2353E5F129BDD8D50C05DFC49C9054F2F267F64D34A5FCA7FCD7BE28B8FE5EE7D80951D1B69FD5B5652876CA1647648463E4E105336F2A787E5566F5AED1EB77C49F005BF5C97EB9CB7FC3C9279FCCD396F66BE4EFD78D8309A11A2A7583AFF165CB96F1660DBCC7862C42F393306B54C6DD2F581A28A9F544D7D394EA9D39EFD5E73DF166C13577669F72617CD1E8184786648A94C4303C2C4C706A67C92A49614CF24972982D2139AE7064E60967E4CCBA25F791FF2B7C637D7AF96E5B03B534D2F4F737DA0F3F0638B962E2EC96F3CF193366E8DDB2E860BDEC20CEDEB08030600444363EFDF453BE393094F9F3464CD0E94D29FCCB93CE464AD6EE2615FD620D35D5530640421DCDA8FA2177E546E7928A9417D6A62C2E4B7B616DDAA235FC9CFA4259F2E2B2E417BF487E696DDEBB1B72D6FEE0A8E98F6EA2E6F554A9A6A46A87A991662DAD094FC1D2326EDA0B32DF8EE3B6DB6EA38337501E56F8D1E10361002D72145B5B5B8B8A8AB83621339B4D84040EC6D7D2A6DF1A5BDD4FD6F70B5094EA21E57DA4DC0BFDC16BA858470546A68D7834188E7A785EACA7641DC5C6E2FDA462B75CDE2754EC8AACA385CF7D644B7208487F44E43BBA83145CB060010D523EE970C28F0E1F08F511C051B76FDF3E7EFC78A4451336E413798F22E7D9D3B2ABDD8C0AC50AB7500575C55285472957A50A2F740CAFF409153EB15C3F7BB18D3F7BC92356FAE46A8F54E5162AB1AB6A33CDB9FB05D912CDED435D1F0E0B0B5BBE7C39DD7739D7FB6F0C230883D5548E229BC40B2EBC800CD4328ABC0A2EEDC40B5357F5F0265452A55BE46DFDFC7DFB057654EA671FA9F609D50C693893753EA50C3AFC27D5D1E2BFFD5B91A1E001145468C68DEBC3E92C2B2BA3BFB9E6E8C08C6104A171184D463E6B5A7C0AB69E01638F37F88ECC1B93FDFE061343B1A20F715211420A07EE64C390C33F7DB807834FAC56C56AAAACF59075EEF8F53B9D17DD4878451D78D28909F163AC7BF3E6CD3494F2397C0C09E3187610AAA1521A39393EF4F04368094A588649046C49179F5D9CF35A25536A40BBA9009A4320550DC52AFCB39243EB13714B1461BD37AB7C67E6395853C7D832AF67C1CDC3264E9CA817BC0F67E6691CC30E423E0216BE9EEDFFE2E2C53C198EFB5344DEA8C5169FF1C4BB91B0073B938B5E7600F1556A1BA0684CB5AA9FB150A9AC5F68A429ABBAE28F98844E176C192368F24FEF9615BCD7FC701EC314421A0AC55DBBA1A1C0CA952B797C0AC3FA82822D5ECC91F1858FBE069BCA5562D7944ADCCC0644239263952A57305ADC2DBB68D1071B134BFE40788F3CAC59E16EA09B6FFE33CF59FA7505EF07710C5F0869A8E006A792DADADAACAC2C70DCC816506EB4BA5425E5FA7BB0DDAD47A8746B545809AC15B6172EEB63C67BD6A29551C9B948BE0C7FD852817B631F7DF4511A54F03EFC59281FC31A423ED450298D5D5D5D7C7B1409D454DCDD0A5DD2C5D7DCE168F4498C9D32D898F2020DEB18967D512E3AE2E98FCC51717E262CF01E99566BF8D2A54BE910C6DFF0C78F0E7F0883D9A98EE28E1D3B4E3E65224A34485002873826C93BCF9891F8C557649D576226633533E13DB1EBBD99B73D63B6E25EE09299605718F638213EBE620D6C64C50BDE83AD9A837DF73F6B0C7708F5A10625E0508CB5F2ADC2C06484CEA25AB790A40967E5ADF94A01A5F42747132D9CFB4F017BA95A04A059C502C6C388E211BC5BD6C14D9BF8EDE3908190864A86E37EE73BEEB8834793CCD0575291B07B6CFCE86353DE694AADF4A55C321738ACC2EB364CBC33FAF8F1E379ABDD9091A343450AF271C840A8864AA3D23BC32D5CB8107B4B09106C87FFC0648CCE2E741C77010A3F932840AF578EEED4A9537FFAE9276AA8D9A441190587D0386420E42340D1302A38CB97BF1381F129193763D07756C7B40CDEF6159EBF612EEC73A4D7CEE92ACCC1BEB35F3F0E3D08430E4E8BD5D5D569BC4F012F071744BDE09D97233DF2C82314D3CE0E7CCEF5FE1B871884210747424B86DBB48937131F28F3F7EFDCF8CA2BAF507FCE353D746C86BD8E430CC2908C348016999E72F2C92773D838393A1C8E4F3EF984FA3D9F9C04E9EF05C5430CC2A186EA2F63E01A0A3B4F99328553616666664B4B0B3DA43CD7BF68FC1E200C3636389C73E6CC193B766C4F4F0F1D02BFDF078ABF07086910247A33713E8CC6DFEF83791AC7FF03B84E9201D6C72B390000000049454E44AE426082"/>
+          </Picture>
+        </Object52>
+        <ObjectCount Value="52"/>
+      </Page1>
+      <FVal>
+        <Count Value="22"/>
+        <Objects1>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Account"/>
+        </Objects1>
+        <Objects2>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Comment"/>
+        </Objects2>
+        <Objects3>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="DueLines"/>
+        </Objects3>
+        <Objects4>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Dues"/>
+        </Objects4>
+        <Objects5>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="DocDate"/>
+        </Objects5>
+        <Objects6>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="DocNumber"/>
+        </Objects6>
+        <Objects7>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Page"/>
+        </Objects7>
+        <Objects8>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="PaymentMode"/>
+        </Objects8>
+        <Objects9>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Price"/>
+        </Objects9>
+        <Objects10>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="PrintedBy"/>
+        </Objects10>
+        <Objects11>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="PrintedDate"/>
+        </Objects11>
+        <Objects12>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Product"/>
+        </Objects12>
+        <Objects13>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Quantity"/>
+        </Objects13>
+        <Objects14>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="TaxCodes"/>
+        </Objects14>
+        <Objects15>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="TaxDetail"/>
+        </Objects15>
+        <Objects16>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Taxes"/>
+        </Objects16>
+        <Objects17>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Title"/>
+        </Objects17>
+        <Objects18>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="TotalAfterTaxes"/>
+        </Objects18>
+        <Objects19>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="TotalAfterTaxesAmount"/>
+        </Objects19>
+        <Objects20>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="TotalBeforeTaxes"/>
+        </Objects20>
+        <Objects21>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="Unit"/>
+        </Objects21>
+        <Objects22>
+          <Typ Value="0"/>
+          <OtherKind Value="0"/>
+          <Dataset Value=""/>
+          <Field Value=""/>
+          <Item Value="UnitPrice"/>
+        </Objects22>
+      </FVal>
+      <ParentVars Value="Common&#xA; Title&#xA; Page&#xA; PrintedDate&#xA; PrintedBy&#xA;Invoice&#xA; DocNumber&#xA; DocDate&#xA; Quantity&#xA; Unit&#xA; Product&#xA; Comment&#xA; UnitPrice&#xA; Taxes&#xA; Account&#xA; TaxCodes&#xA; TaxDetail&#xA; Price&#xA; PaymentMode&#xA; Dues&#xA; DueLines&#xA; TotalBeforeTaxes&#xA; TotalAfterTaxes&#xA; TotalAfterTaxesAmount&#xA;&#xA;"/>
+    </Pages>
+    <DetailReports>
+      <Count Value="0"/>
+    </DetailReports>
+  </LazReport>
+</CONFIG>

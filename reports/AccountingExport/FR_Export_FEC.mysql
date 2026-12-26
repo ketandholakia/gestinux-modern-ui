@@ -1,0 +1,63 @@
+    /* Version du 23/01/2017 avec Anouveau en premier */
+    SELECT
+         j.Code AS JournalCode,
+         j.Name AS JournalLib,
+         @i:=@i + 1 as EcritureNum,
+         date_format(m.MoveDate, '%Y%m%d') AS EcritureDate,
+         a.Account AS CompteNum,
+         a.Name AS CompteLib,
+         NULL AS CompAuxNum,
+         NULL AS CompAuxLib,
+         m.Id AS PieceRef,
+         date_format(m.MoveDate, '%Y%m%d') AS PieceDate,
+         m.MoveText AS EcritureLib,
+         CASE
+             WHEN
+                 ml.Amount > 0
+             THEN
+                 REPLACE(TRUNCATE(ml.Amount / 100, 2),
+                     '.',
+                     ',')
+             ELSE NULL
+         END AS Debit,
+         CASE
+             WHEN
+                 ml.Amount < 0
+             THEN
+                 REPLACE(- TRUNCATE(ml.Amount / 100, 2),
+                     '.',
+                     ',')
+             ELSE NULL
+         END AS Credit,
+         r.ReconciliationString AS EcritureLet,
+         date_format(r.UpdateDate, '%Y%m%d %H:%i:%s') AS DateLet,
+         date_format(j.CloseDate, '%Y%m%d %H:%i:%s') AS ValidDate,
+         NULL AS MontantDevise,
+         NULL AS IDevise
+    FROM
+         Moves m
+             JOIN
+         Journals j ON j.Id = m.JournalId
+             JOIN
+         MoveLines ml ON ml.MoveNumber = m.Id
+             JOIN
+         Accounts a ON a.id = ml.AccountId
+             LEFT JOIN
+         Reconciliations r ON r.MoveLineId = ml.MoveLineId
+             JOIN
+         (SELECT @i:=0) cpt
+    WHERE
+         m.MoveDate BETWEEN :StartDate AND :EndDate
+    ORDER BY CASE
+         WHEN
+             m.Id in (Select
+                     Max(AnouveauMoveId)
+                 From
+                     FiscalYears f
+                 where
+                     f.StartDate < :StartDate)
+         THEN
+             1
+         ELSE 2
+    END , 3;
+

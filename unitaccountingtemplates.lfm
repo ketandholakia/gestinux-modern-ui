@@ -1,0 +1,194 @@
+inherited FormAccountingTemplates: TFormAccountingTemplates
+  Left = 622
+  Height = 321
+  Top = 275
+  Width = 663
+  HelpType = htKeyword
+  HelpKeyword = 'AccountingTemplates'
+  ActiveControl = PanelTop
+  Caption = 'Templates'
+  ClientHeight = 321
+  ClientWidth = 663
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 281
+    Top = 40
+    Width = 663
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        ButtonStyle = cbsPickList
+        MaxSize = 60
+        Title.Caption = 'JournalClass'
+        Width = 110
+        FieldName = 'JournalClass'
+      end    
+      item
+        ButtonStyle = cbsNone
+        MaxSize = 300
+        Title.Caption = 'Journal'
+        Width = 110
+        FieldName = 'JournalName'
+      end    
+      item
+        ButtonStyle = cbsNone
+        MinSize = 1
+        MaxSize = 150
+        PickList.Strings = (
+          'Cash'
+          'Purchases'
+          'Sales'
+          'General journal'
+          ''
+        )
+        Title.Caption = 'TemplateName'
+        Width = 110
+        FieldName = 'TemplateName'
+        DisplayFormat = '9'
+      end    
+      item
+        ButtonStyle = cbsNone
+        PickList.Strings = (
+          'Manuelle'
+          'Automatique'
+        )
+        Title.Caption = 'MoveText'
+        Width = 110
+        FieldName = 'MoveText'
+      end    
+      item
+        ButtonStyle = cbsPickList
+        Title.Caption = 'Language'
+        FieldName = 'Language'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    Footer = False
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object PanelTop: TGPanel[1]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 663
+    Align = alTop
+    TabOrder = 1
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 36
+      Top = 1
+      Width = 661
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Query: TGQuery[2]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT'
+      '   MT.Id,'
+      '   MT.TemplateName,'
+      '   MT.JournalClass,'
+      '   MT.JournalId,'
+      '   J.Code AS JournalCode, '
+      '   J.Name AS JournalName,'
+      '   MT.MoveText,'
+      '   MT.Language'
+      'FROM MoveTemplates MT'
+      'LEFT OUTER JOIN Journals J ON J.Id = MT.JournalId'
+      'ORDER BY MT.JournalClass,J.Code'
+    )
+    Params = <>
+    left = 504
+    top = 144
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryTemplateName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'TemplateName'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryJournalClass: TSmallintField
+      Alignment = taLeftJustify
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalClass'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      OnGetText = QueryJournalClassGetText
+    end
+    object QueryJournalId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryJournalName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'JournalName'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryMoveText: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'MoveText'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryLanguage: TStringField
+      DisplayWidth = 5
+      FieldKind = fkData
+      FieldName = 'Language'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      OnGetText = QueryLanguageGetText
+      Size = 5
+    end
+  end
+  object Datasource: TDataSource[3]
+    DataSet = Query
+    left = 416
+    top = 144
+  end
+end

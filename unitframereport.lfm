@@ -1,0 +1,55 @@
+inherited FrameReport: TFrameReport
+  Height = 316
+  Width = 669
+  AutoSize = True
+  ClientHeight = 316
+  ClientWidth = 669
+  TabOrder = 0
+  DesignLeft = 525
+  DesignTop = 225
+  object EditDefinition: TGEditButton[0]
+    AnchorSideRight.Side = asrBottom
+    Left = 3
+    Height = 27
+    Top = 3
+    Width = 663
+    BorderSpacing.Around = 3
+    Caption = 'Definition'
+    CaptionWidth = 180
+    Id = 0
+    MaxLength = 0
+    ReadOnly = False
+    TabOrder = 1
+    Visible = True
+  end
+  object EditLayout: TGEditButton[1]
+    AnchorSideTop.Side = asrBottom
+    AnchorSideRight.Side = asrBottom
+    Left = 3
+    Height = 27
+    Top = 33
+    Width = 663
+    BorderSpacing.Around = 3
+    Caption = 'Layout'
+    CaptionWidth = 180
+    Id = 0
+    MaxLength = 0
+    OnButtonClick = BtnSelectLayoutClick
+    ReadOnly = False
+    TabOrder = 0
+    Visible = True
+  end
+  object Report: TfrReport[2]
+    InitialZoom = pzDefault
+    ModalPreview = False
+    Options = []
+    PreviewButtons = [pbZoom, pbLoad, pbSave, pbPrint, pbFind, pbHelp, pbExit]
+    DataType = dtDataSource
+    Left = 312
+    Top = 96
+  end
+  object frTNPDFExport1: TfrTNPDFExport[3]
+    Left = 320
+    Top = 194
+  end
+end

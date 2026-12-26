@@ -1,0 +1,9 @@
+object GForm: TGForm
+  Left = 445
+  Height = 257
+  Top = 295
+  Width = 375
+  KeyPreview = True
+  ShowHint = True
+  LCLVersion = '1.8.0.4'
+end

@@ -1,0 +1,209 @@
+inherited FormAccountingTemplate: TFormAccountingTemplate
+  Left = 837
+  Height = 330
+  Top = 366
+  Width = 550
+  HelpType = htKeyword
+  HelpKeyword = 'AccountingTemplates'
+  Caption = 'AccountingTemplate'
+  ClientHeight = 330
+  ClientWidth = 550
+  Constraints.MinHeight = 330
+  Constraints.MinWidth = 550
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  object Grid: TGGrid[0]
+    Left = 0
+    Height = 128
+    Top = 160
+    Width = 550
+    Align = alClient
+    Columns = <    
+      item
+        ButtonStyle = cbsEllipsis
+        MinSize = 50
+        MaxSize = 0
+        Title.Caption = 'Account'
+        Width = 100
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'NoDebit'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'NoCredit'
+      end    
+      item
+        MinSize = 50
+        MaxSize = 0
+        Title.Caption = 'Computation'
+        Width = 150
+      end>
+    DefaultRowHeight = 22
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowMoving, goEditing, goTabs, goAlwaysShowEditor, goSmoothScroll]
+    TabOrder = 1
+    OnClick = GridClick
+    OnColRowDeleted = GridColRowDeleted
+    OnColRowExchanged = RenumberRows
+    OnColRowInserted = GridColRowInserted
+    OnColRowMoved = GridColRowMoved
+    OnEditButtonClick = GridEditButtonClick
+    OnValidateEntry = GridValidateEntry
+    OnGetCellEditable = GridGetCellEditable
+    OnGetCellSelectable = GridGetCellSelectable
+    OnValidRow = GridValidRow
+    OnGetRowEmpty = GridGetRowEmpty
+  end
+  object PanelBottom: TGPanel[1]
+    Left = 0
+    Height = 42
+    Top = 288
+    Width = 550
+    Align = alBottom
+    TabOrder = 2
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnSave
+      Left = 244
+      Height = 30
+      Top = 8
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Cancel = True
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 0
+    end
+    object BtnSave: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 397
+      Height = 30
+      Top = 8
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      OnClick = BtnSaveClick
+      TabOrder = 1
+    end
+  end
+  object PanelHeader: TGEntryPanel[2]
+    Left = 0
+    Height = 160
+    Top = 0
+    Width = 550
+    Align = alTop
+    AutoSize = False
+    Table = DataModule1.TableMoveTemplates
+    TabOrder = 0
+    object EditTemplateName: TGEdit
+      AnchorSideRight.Side = asrBottom
+      Left = 6
+      Height = 26
+      Top = 3
+      Width = 538
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'TemplateName'
+      CaptionWidth = 150
+      MaxLength = 50
+      Password = False
+      NoDbLink = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 0
+    end
+    object EditMoveText: TGEdit
+      AnchorSideLeft.Control = PanelHeader
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = PanelHeader
+      AnchorSideRight.Side = asrBottom
+      Left = 6
+      Height = 26
+      Top = 131
+      Width = 538
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'MoveText'
+      CaptionWidth = 150
+      MaxLength = 50
+      Password = False
+      NoDbLink = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 4
+    end
+    object EditLanguage: TGComboBox
+      AnchorSideLeft.Control = PanelHeader
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = PanelHeader
+      AnchorSideRight.Side = asrBottom
+      Left = 6
+      Height = 26
+      Top = 35
+      Width = 538
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Language'
+      CaptionWidth = 150
+      OnChange = EditChange
+      TabOrder = 1
+      ItemIndex = -1
+      Sorted = False
+    end
+    object EditJournalClass: TGComboBox
+      AnchorSideLeft.Control = PanelHeader
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = PanelHeader
+      Left = 6
+      Height = 26
+      Top = 67
+      Width = 538
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'JournalClass'
+      CaptionWidth = 150
+      OnChange = EditJournalClassChange
+      TabOrder = 2
+      ItemIndex = -1
+      Sorted = False
+    end
+    object EditJournal: TGEditButton
+      AnchorSideLeft.Control = PanelHeader
+      AnchorSideTop.Side = asrBottom
+      AnchorSideRight.Control = PanelHeader
+      Left = 6
+      Height = 26
+      Top = 99
+      Width = 538
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Journal'
+      CaptionWidth = 150
+      Id = 0
+      MaxLength = 0
+      OnButtonClick = Btnselectjournalclick
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 3
+      Visible = True
+    end
+  end
+end

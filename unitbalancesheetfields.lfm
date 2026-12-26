@@ -1,0 +1,62 @@
+inherited FormBalanceSheetFields: TFormBalanceSheetFields
+  Left = 559
+  Height = 114
+  Top = 250
+  Width = 502
+  HelpType = htKeyword
+  HelpKeyword = 'Initial_setup'
+  Caption = 'BalanceSheetFields'
+  ClientHeight = 114
+  ClientWidth = 502
+  Constraints.MinHeight = 50
+  Constraints.MinWidth = 400
+  OnDestroy = FormDestroy
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 33
+    Top = 81
+    Width = 502
+    Align = alBottom
+    AutoSize = True
+    TabOrder = 0
+    object BtnOk: TGButton
+      AnchorSideTop.Control = PanelBottom
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 400
+      Height = 30
+      Top = 3
+      Width = 99
+      Anchors = [akTop, akRight]
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      Default = True
+      Kind = bkOK
+      ModalResult = 1
+      TabOrder = 0
+    end
+  end
+  object EntryPanel: TGEntryPanel[1]
+    Left = 0
+    Height = 81
+    Top = 0
+    Width = 502
+    AutoSize = True
+    TabOrder = 1
+    object EditFieldName: TGComboBox
+      Left = 6
+      Height = 26
+      Top = 13
+      Width = 490
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 10
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'FieldName'
+      CaptionWidth = 0
+      TabOrder = 0
+      ItemIndex = -1
+      Sorted = False
+    end
+  end
+end

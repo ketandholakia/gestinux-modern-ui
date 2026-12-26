@@ -1,0 +1,215 @@
+inherited FormBalanceExport: TFormBalanceExport
+  Left = 573
+  Height = 300
+  Top = 304
+  Width = 863
+  HelpType = htKeyword
+  HelpKeyword = 'BalanceExport'
+  Caption = 'BalanceExport'
+  ClientHeight = 300
+  ClientWidth = 863
+  Constraints.MinHeight = 300
+  Constraints.MinWidth = 800
+  object PanelExportEntry: TGPanel[0]
+    Left = 0
+    Height = 250
+    Top = 0
+    Width = 863
+    Align = alClient
+    TabOrder = 0
+    object PanelExportFileName: TGPanel
+      Left = 0
+      Height = 34
+      Top = 36
+      Width = 863
+      Align = alTop
+      TabOrder = 0
+      object BtnSelectExportFile: TGButton
+        AnchorSideTop.Control = PanelExportFileName
+        AnchorSideRight.Control = PanelExportFileName
+        AnchorSideRight.Side = asrBottom
+        Left = 812
+        Height = 31
+        Top = 3
+        Width = 48
+        Anchors = [akTop, akRight]
+        BorderSpacing.Top = 3
+        BorderSpacing.Right = 3
+        Glyph.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          20000000000000040000640000006400000000000000000000002C86D8D12D88
+          D8F72D87D8F72D88D8F72D88D8F72D88D8F72D88D8F72D88D8F72D88D8F72D88
+          D8F72D88D8F72D87D8F72D88D8F72C86D8D1FFFFFF00FFFFFF00338ED9FBDCF0
+          FAFF98E1F6FF95E0F6FF92DFF6FF8EDEF5FF89DCF5FF85DAF4FF80D9F4FF7AD7
+          F3FF74D5F3FF70D3F2FFC2EAF8FF3594DAFFFFFFFF00FFFFFF003594DAF7EFFA
+          FEFF93E5F8FF8FE4F8FF89E3F8FF82E1F7FF7ADFF7FF71DEF6FF67DBF5FF5BD8
+          F4FF4DD4F3FF40D1F2FFCAF2FBFF3594DAFFFFFFFF00FFFFFF00369ADAF8F2FA
+          FDFF94E6F8FF92E5F8FF90E5F8FF8BE3F8FF86E2F7FF7FE1F7FF77DEF6FF6CDC
+          F6FF5ED9F4FF4FD5F3FFCCF2FBFF3594DAFFFFFFFF00FFFFFF0036A1DAF9F6FC
+          FEFF94E5F8FF93E5F8FF93E5F8FF91E5F8FF93DBE9FF93D7E3FF93D2DCFF90CE
+          D7FF8CC8CFFF86C1C6FFC9D8D6FF3594DAFFC57444E8CA7F53F137A6DAFAFEFF
+          FFFFF8FDFFFFF6FDFFFFF5FCFFFFF3FCFEFF9AE4F4FF9AE6F7FF9BE6F6FF9DE5
+          F5FF9EE5F5FF9FE5F4FFDAF3F8FF3594DAFFFDF4EEFFCA8054F935ABDAFAE8F6
+          FBFF70BCE7FF55AAE2FF4DA5E0FF91C9EBFFFAF3EFFFFDFEFDFFFFFDFCFFFFFD
+          FCFFFEFDFCFFFEFCFBFFFEFEFDFF3594DAFFEFF2E8FFCE8156FF36AADAF2F1FA
+          FDFF94DEF5FF93DCF4FF64BCE9FF3594DAFF3594DAFF3594DAFF3594DAFF3594
+          DAFF3594DAFF3594DAFF3594DAFF3594DAFFFBF6EFFFCC8355FE35AFDAF0F7FC
+          FEFF8EE4F8FF91DEF5FF9FE0F5FFACE1F6FFCA8452FFFFF7F1FFFFE9D9FFFFEA
+          DBFFFFE9D9FFFFE7D7FFFFE5D2FFFFE2CBFFFFF7F1FFCB8555FE36B3DAF8FDFE
+          FEFFFEFFFFFFFEFEFFFFFDFEFFFFFEFFFFFFE4BA91FFFFF7F0FFFFE7D5FFFDE7
+          D6FFFDE6D4FFFCE4D0FFFBE3CBFFFADCC2FFFEF3E8FFCC8656FE34B4D9D05EC2
+          E1FA60C3E2FA60C3E2FA60C3E2FA5FC3E2FAE4BB91FFFFF7F2FFFEE7D5FFFEE7
+          D5FFFDE5D1FFFAE0CAFFF9DEC4FFF7D9BCFFFDF2E7FFCC8757FEFFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00E4BB92FFFEF7F1FFFCE5D2FFFCE4
+          D1FFFBE2CCFFF9DDC4FFF6D7BBFFF3D1AFFFFAEFE4FFCC8758FEFFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00E4BB92FFFEF6F0FFFCE2CDFFFCE3
+          CDFFFADFC8FFF7D9BCFFF5E9DDFFFAF3EBFFFBF8F3FFCA8353FEFFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00E4BB93FFFEF5EDFFFCDEC5FFFBE0
+          C7FFF9DCC2FFF5D3B4FFFEF9F3FFFAE2C4FFECC193FFC37D4893FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00E5BE96FFFFFFFEFFFDF3E9FFFDF3
+          EAFFFCF2E8FFFAEFE3FFFAF2E7FFEABB88FFCF8555B3B4693D0CFFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00EAC39DFFE6BF96FFE4BB92FFE4BB
+          92FFD1A06CF5D09E6DF6CC965FDAC479427EB2673C09FFFFFF00
+        }
+        OnClick = BtnSelectExportFileClick
+        TabOrder = 0
+      end
+      object EditExportFileName: TGEdit
+        AnchorSideLeft.Control = PanelExportFileName
+        AnchorSideTop.Control = PanelExportFileName
+        AnchorSideRight.Control = BtnSelectExportFile
+        AnchorSideBottom.Control = PanelExportFileName
+        Left = 0
+        Height = 31
+        Top = 3
+        Width = 809
+        Align = alLeft
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        BorderSpacing.Top = 3
+        BorderSpacing.Right = 3
+        Caption = 'ExportFileName'
+        CaptionWidth = 300
+        MaxLength = 0
+        Password = False
+        ReadOnly = True
+        TabOrder = 1
+      end
+    end
+    object EditHeaders: TGCheckBox
+      AnchorSideLeft.Control = PanelExportEntry
+      AnchorSideTop.Control = PanelExportFileName
+      AnchorSideRight.Control = PanelExportEntry
+      Left = 3
+      Height = 26
+      Top = 73
+      Width = 857
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      Caption = 'EditHeaders'
+      CaptionWidth = 298
+      TabOrder = 1
+      Checked = True
+      State = cbChecked
+      AllowGrayed = False
+    end
+    object EditRootLength: TGSpinEdit
+      AnchorSideLeft.Control = PanelExportEntry
+      AnchorSideTop.Control = EditHeaders
+      AnchorSideRight.Control = PanelExportEntry
+      AnchorSideRight.Side = asrBottom
+      Left = 3
+      Height = 27
+      Top = 102
+      Width = 857
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Right = 3
+      Caption = 'RootLength'
+      CaptionWidth = 300
+      Increment = 1
+      MaxValue = 12
+      MinValue = 1
+      ReadOnly = False
+      TabOrder = 2
+      Value = 2
+    end
+    object EditFieldSeparator: TGComboBox
+      AnchorSideTop.Control = EditRootLength
+      Left = 3
+      Height = 26
+      Hint = 'character between fields in the input file'
+      Top = 132
+      Width = 860
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      Caption = 'FieldSeparator'
+      CaptionWidth = 300
+      ParentFont = False
+      TabOrder = 3
+      Text = ','
+      ItemIndex = -1
+      Sorted = False
+      Items.Strings = (
+        ','
+        ';'
+        '|'
+        '<TAB>'
+      )
+    end
+    object EditPeriod: TGPeriodEdit
+      AnchorSideLeft.Control = PanelExportEntry
+      AnchorSideTop.Control = PanelExportEntry
+      AnchorSideRight.Control = PanelExportEntry
+      AnchorSideRight.Side = asrBottom
+      Left = 3
+      Height = 26
+      Top = 10
+      Width = 857
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 10
+      BorderSpacing.Right = 3
+      Caption = 'PeriodFrom'
+      CaptionWidth = 300
+      Enabled = True
+      ReadOnly = False
+      TabOrder = 4
+    end
+  end
+  object PanelBottom: TGPanel[1]
+    Left = 0
+    Height = 50
+    Top = 250
+    Width = 863
+    Align = alBottom
+    TabOrder = 1
+    object BtnOk: TGButton
+      AnchorSideTop.Control = PanelBottom
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 728
+      Height = 30
+      Top = 9
+      Width = 132
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Top = 9
+      BorderSpacing.Right = 3
+      Caption = '&Export'
+      Default = True
+      Kind = bkOK
+      ModalResult = 1
+      OnClick = BtnOkClick
+      TabOrder = 0
+    end
+  end
+  object SaveDialogExport: TSaveDialog[2]
+    DefaultExt = '.csv'
+    Filter = 'CsvFiles|*.csv|TxtFiles|*.txt|AllFiles|*.*'
+    left = 72
+    top = 120
+  end
+end

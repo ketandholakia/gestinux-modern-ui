@@ -1,0 +1,73 @@
+object AccountingEntryQueries: TAccountingEntryQueries
+  OldCreateOrder = False
+  Height = 245
+  HorizontalOffset = 386
+  VerticalOffset = 173
+  Width = 455
+  PPI = 96
+  object QueryIsInActivePeriod: TGQuery
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT 1 FROM FiscalYears '
+      ' WHERE ANouveauMoveId IS NULL'
+      '   AND  :MoveDate >= StartDate'
+      '   AND  :MoveDate <= EndDate'
+    )
+    Params = <    
+      item
+        DataType = ftUnknown
+        Name = 'MoveDate'
+        ParamType = ptUnknown
+      end>
+    left = 48
+    top = 24
+    ParamData = <    
+      item
+        DataType = ftUnknown
+        Name = 'MoveDate'
+        ParamType = ptUnknown
+      end>
+  end
+  object QueryIsValidatedInvoice: TGQuery
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT 1 FROM SalesInvoicesMoves'
+      'WHERE MoveId= :MoveId'
+    )
+    Params = <    
+      item
+        DataType = ftUnknown
+        Name = 'MoveId'
+        ParamType = ptUnknown
+      end>
+    left = 48
+    top = 104
+    ParamData = <    
+      item
+        DataType = ftUnknown
+        Name = 'MoveId'
+        ParamType = ptUnknown
+      end>
+  end
+  object QueryIsANouveauEntry: TGQuery
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT 1 FROM FiscalYears'
+      'WHERE ANouveauMoveId= :MoveId'
+    )
+    Params = <    
+      item
+        DataType = ftUnknown
+        Name = 'MoveId'
+        ParamType = ptUnknown
+      end>
+    left = 48
+    top = 184
+    ParamData = <    
+      item
+        DataType = ftUnknown
+        Name = 'MoveId'
+        ParamType = ptUnknown
+      end>
+  end
+end

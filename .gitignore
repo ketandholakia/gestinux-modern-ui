@@ -1,0 +1,12 @@
+*.exe
+*.dll
+*.dbg
+lib/
+tmp/
+util/lib/
+backup/
+util/backup/
+*.lps
+*.compiled
+*.o
+*.ppu

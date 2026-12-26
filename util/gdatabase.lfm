@@ -1,0 +1,451 @@
+inherited FormDatabase: TFormDatabase
+  Left = 832
+  Height = 280
+  Top = 318
+  Width = 624
+  HelpType = htKeyword
+  HelpKeyword = 'Gdatabase'
+  AllowDropFiles = True
+  AutoSize = True
+  BorderStyle = bsSingle
+  Caption = 'DatabaseParameters'
+  ClientHeight = 280
+  ClientWidth = 624
+  Constraints.MinHeight = 280
+  Constraints.MinWidth = 600
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDropFiles = FormDropFiles
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 51
+    Top = 229
+    Width = 624
+    Align = alBottom
+    TabOrder = 1
+    object BtnSaveParameters: TGButton
+      AnchorSideLeft.Control = BtnDelete
+      AnchorSideLeft.Side = asrBottom
+      Left = 237
+      Height = 30
+      Top = 13
+      Width = 144
+      BorderSpacing.Left = 5
+      BorderSpacing.Right = 5
+      Caption = 'Save'
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000BA6A368FB969
+        35B5B86935EEB76835FFB56835FFB46734FFB26634FFB06533FFAE6433FFAC63
+        32FFAA6232FFA96132FFA86031FFA76031FEA66031F1A86131C4BA6A35DEEBC6
+        ADFFEAC5ADFFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFB
+        F8FFFEFBF8FFFEFBF8FFFEFBF8FFC89A7CFFC79879FFA76031EDBA6B37FEEDCA
+        B3FFE0A27AFFFEFAF7FF62C088FF62C088FF62C088FF62C088FF62C088FF62C0
+        88FF62C088FF62C088FFFDF9F6FFCA8D65FFC99B7CFFA76031FEBB6C38FFEECC
+        B6FFE1A27AFFFEFAF7FFBFDCC2FFBFDCC2FFBFDCC2FFBFDCC2FFBFDCC2FFBFDC
+        C2FFBFDCC2FFBFDCC2FFFDF9F6FFCD9068FFCC9E81FFA86132FFBB6B38FFEFCE
+        B8FFE1A279FFFEFAF7FF62C088FF62C088FF62C088FF62C088FF62C088FF62C0
+        88FF62C088FF62C088FFFDF9F6FFCF936AFFCEA384FFAA6132FFBA6A36FFEFD0
+        BBFFE2A27AFFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFBF8FFFEFB
+        F8FFFEFBF8FFFEFBF8FFFEFBF8FFD3966DFFD2A78AFFAB6232FFBB6A36FFF0D2
+        BEFFE2A37AFFE2A37AFFE1A37AFFE2A37BFFE1A37BFFE0A178FFDE9F77FFDD9F
+        76FFDC9D74FFD99B72FFD89971FFD69970FFD5AB8EFFAD6333FFBB6A36FFF2D5
+        C2FFE3A37AFFE3A37AFFE2A37BFFE2A37BFFE2A47BFFE1A279FFE0A178FFDEA0
+        77FFDE9E75FFDC9D74FFDA9B73FFD99B73FFDAB095FFAF6433FFBB6A36FFF2D8
+        C5FFE3A47BFFE3A37AFFE3A47AFFE2A47BFFE2A37BFFE1A37BFFE1A279FFDFA0
+        77FFDE9F76FFDD9E74FFDB9C72FFDC9D74FFDDB59AFFB16534FFBB6B36FFF4D9
+        C7FFE6A67DFFC88C64FFC98D65FFC98E67FFCB926CFFCB926DFFCA9069FFC88C
+        65FFC88C64FFC88C64FFC88C64FFDA9C74FFE1BA9FFFB36634FFBB6B36FEF4DC
+        C9FFE7A77DFFF9ECE1FFF9ECE1FFF9EDE3FFFCF4EEFFFDFAF7FFFDF7F3FFFAED
+        E5FFF7E7DBFFF7E5D9FFF6E5D8FFDEA077FFE4BEA4FFB46734FFBC6B36FAF5DD
+        CCFFE7A87EFFFAF0E8FFFAF0E8FFC98D66FFFAF0E9FFFDF8F3FFFEFAF8FFFCF4
+        EFFFF9E9DFFFF7E7DBFFF7E5D9FFE0A278FFE7C2A9FFB66835FFBC6B36F0F6DF
+        D0FFE8A87EFFFCF6F1FFFCF6F1FFC88C64FFFAF1E9FFFBF4EEFFFDFAF7FFFDF9
+        F6FFFAF0E8FFF8E8DDFFF7E6DBFFE1A37AFFEFD5C3FFB76935FEBC6B36D8F6DF
+        D1FFE9AA80FFFEFAF6FFFDFAF6FFC88C64FFFBF3EEFFFBF1EAFFFCF6F2FFFEFB
+        F8FFFCF6F1FFF9ECE2FFF8E7DBFFEED0BAFFECD0BDFFBB703EF8BC6B369BF6E0
+        D1FFF7E0D1FFFEFBF8FFFEFBF7FFFDF9F6FFFCF5F0FFFAF0EAFFFBF2EDFFFDF9
+        F6FFFDFAF7FFFBF1EBFFF8E9DFFEECD0BDFBC9895EECB5693563BC6B3671BC6B
+        3690BC6B36CCBC6B36EEBC6B36FABB6B36FEBB6B36FFBB6A36FFBB6A36FFBC6C
+        39FFBD6E3BFFBB6D3AFFBB6B38EFBB703ECBB6693554FFFFFF00
+      }
+      OnClick = BtnSaveParametersClick
+      TabOrder = 2
+    end
+    object BtnConnect: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 440
+      Height = 30
+      Top = 13
+      Width = 179
+      Anchors = [akTop, akLeft, akRight]
+      BorderSpacing.Right = 5
+      Caption = '&Connect'
+      Default = True
+      Kind = bkYes
+      ModalResult = 1
+      OnClick = BtnConnectClick
+      TabOrder = 3
+    end
+    object BtnDelete: TGButton
+      AnchorSideLeft.Control = BtnHelp
+      AnchorSideLeft.Side = asrBottom
+      Left = 112
+      Height = 30
+      Top = 13
+      Width = 120
+      BorderSpacing.Left = 5
+      BorderSpacing.Right = 3
+      Caption = 'Delete'
+      Glyph.Data = {
+        36040000424D3604000000000000360000002800000010000000100000000100
+        2000000000000004000064000000640000000000000000000000FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF008989
+        89FF898989FFFFFFFF00898989FF898989FFFFFFFF00898989FF898989FFFFFF
+        FF00898989FF898989FFFFFFFF00898989FF898989FFFFFFFF001313FFFF0809
+        FFFF0303FFFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF007A7BFFFF898989FFFFFFFF001413FFFF0809
+        FFFF0302FFFF0D0EFFFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF006F70FFFF7A7AFFFFFFFFFF00FFFFFF001414FFFF0909
+        FFFF0202FFFF0E0DFFFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF006464FFFF6F70FFFF7B7BFFFF898989FFFFFFFF00FFFFFF000909
+        FFFF0202FFFF0D0DFFFF1818FFFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF006465FFFF6F6FFFFFFFFFFF00898989FFFFFFFF00FFFFFF008989
+        89FF0202FFFF0D0DFFFF1817FFFF2223FFFFFFFFFF00FFFFFF00FFFFFF00FFFF
+        FF005A5AFFFF6464FFFF6F70FFFFFFFFFF00FFFFFF00FFFFFF00FFFFFF008989
+        89FFFFFFFF000D0DFFFF1817FFFF2223FFFF2E2EFFFFFFFFFF00FFFFFF004E4F
+        FFFF595AFFFF6464FFFFFFFFFF00FFFFFF00898989FFFFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF001717FFFF2222FFFF2D2DFFFF3938FFFF4343FFFF4E4E
+        FFFF5959FFFFFFFFFF00FFFFFF00FFFFFF00898989FFFFFFFF00FFFFFF008989
+        89FFFFFFFF00FFFFFF00FFFFFF002222FFFF2D2EFFFF3838FFFF4343FFFF4E4D
+        FFFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF008989
+        89FFFFFFFF00FFFFFF00FFFFFF002222FFFF2D2DFFFF3738FFFF4242FFFF4E4E
+        FFFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00898989FFFFFFFF00FFFFFF00FFFF
+        FF00FFFFFF000C0CFFFF1717FFFF2222FFFF2C2DFFFF3737FFFF4343FFFF4E4D
+        FFFF5859FFFFFFFFFF00FFFFFF00FFFFFF00898989FFFFFFFF00FFFFFF000B0A
+        FFFF0101FFFF0B0BFFFF1617FFFF2222FFFF2C2DFFFFFFFFFF00FFFFFF00FFFF
+        FF005858FFFF6363FFFF6E6EFFFFFFFFFF00FFFFFF00FFFFFF001616FFFF0A0B
+        FFFF0000FFFF0B0BFFFF1616FFFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF006E6EFFFF7979FFFF8384FFFF7878FFFF1615FFFF0A0A
+        FFFF0000FFFFFFFFFF00898989FF898989FFFFFFFF00898989FF898989FFFFFF
+        FF00898989FF898989FFFFFFFF00898989FF898989FFFFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+        FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00
+      }
+      OnClick = BtnDeleteClick
+      TabOrder = 1
+    end
+    object BtnHelp: TGButton
+      AnchorSideLeft.Control = PanelBottom
+      Left = 3
+      Height = 30
+      Top = 13
+      Width = 104
+      HelpType = htKeyword
+      BorderSpacing.Left = 3
+      Caption = '&Help'
+      Kind = bkHelp
+      OnClick = BtnHelpClick
+      TabOrder = 0
+    end
+  end
+  object PageControl: TGPageControl[1]
+    Left = 0
+    Height = 229
+    Top = 0
+    Width = 624
+    Align = alClient
+    TabIndex = 0
+    TabOrder = 0
+    object TabSheetStandard: TTabSheet
+      Caption = 'Standard'
+      ClientHeight = 194
+      ClientWidth = 618
+      object PanelStandard: TGPanel
+        Left = 0
+        Height = 194
+        Top = 0
+        Width = 618
+        Align = alClient
+        TabOrder = 0
+        object EditParametersName: TGComboBox
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 6
+          Width = 606
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'ParametersName'
+          CaptionWidth = 180
+          OnChange = EditParametersNameChange
+          TabOrder = 0
+          ItemIndex = -1
+          Sorted = False
+        end
+        object EditProtocol: TGComboBox
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 38
+          Width = 606
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'Protocol'
+          CaptionWidth = 180
+          OnChange = EditProtocolChange
+          TabOrder = 1
+          ItemIndex = -1
+          Sorted = False
+          Items.Strings = (
+            'mysql-5'
+            'mysqld-5'
+            'postgresql'
+          )
+        end
+        object EditHostName: TGEdit
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Hint = 'This is the name or IP address of the database server.'
+          Top = 70
+          Width = 606
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'HostName'
+          CaptionWidth = 180
+          Text = 'localhost'
+          Password = False
+          NoDbLink = False
+          OnChange = EditServerParamChange
+          ReadOnly = False
+          TabOrder = 2
+        end
+        object EditPort: TGSpinEdit
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 102
+          Width = 606
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'Port'
+          CaptionWidth = 180
+          Increment = 1
+          MaxValue = 32767
+          MinValue = 0
+          OnChange = EditServerParamChange
+          ReadOnly = False
+          TabOrder = 3
+          Value = 0
+        end
+        object EditDatabase: TGEditButton
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 134
+          Width = 606
+          HelpType = htKeyword
+          HelpKeyword = 'Gdatabase'
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'Database'
+          CaptionWidth = 180
+          Id = 0
+          MaxLength = 0
+          OnButtonClick = EditDatabaseButtonClick
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 4
+          Visible = True
+        end
+        object EditCheck: TGCheckBox
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 166
+          Width = 606
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'Check'
+          CaptionWidth = 180
+          TabOrder = 5
+          Checked = False
+          State = cbUnchecked
+          AllowGrayed = False
+          NoDbLink = False
+        end
+      end
+    end
+    object TabSheetSsl: TTabSheet
+      Caption = 'SSL'
+      ClientHeight = 194
+      ClientWidth = 618
+      object PanelSSL: TGPanel
+        Left = 0
+        Height = 194
+        Top = 0
+        Width = 618
+        Align = alClient
+        TabOrder = 0
+        object EditUseSSL: TGCheckBox
+          AnchorSideLeft.Control = TabSheetSsl
+          AnchorSideTop.Control = TabSheetSsl
+          AnchorSideRight.Control = TabSheetSsl
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 6
+          Width = 606
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'UseSSL'
+          CaptionWidth = 180
+          OnChange = EditUseSSLChange
+          TabOrder = 0
+          Checked = False
+          State = cbUnchecked
+          AllowGrayed = False
+          NoDbLink = False
+        end
+        object EditSslCa: TGFileEdit
+          AnchorSideLeft.Control = TabSheetSsl
+          AnchorSideTop.Control = EditUseSSL
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetSsl
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 38
+          Width = 606
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'SslCa'
+          CaptionWidth = 180
+          DirectInput = True
+          OnChange = EditChange
+          ReadOnly = False
+          Save = False
+          TabOrder = 1
+          Visible = True
+        end
+        object EditSslCert: TGFileEdit
+          AnchorSideLeft.Control = TabSheetSsl
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetSsl
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 70
+          Width = 606
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'SslCert'
+          CaptionWidth = 180
+          DirectInput = True
+          OnChange = EditChange
+          ReadOnly = False
+          Save = False
+          TabOrder = 2
+          Visible = True
+        end
+        object EditSslKey: TGFileEdit
+          AnchorSideLeft.Control = TabSheetSsl
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetSsl
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 102
+          Width = 606
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'SslKey'
+          CaptionWidth = 180
+          DirectInput = True
+          OnChange = EditChange
+          ReadOnly = False
+          Save = False
+          TabOrder = 3
+          Visible = True
+        end
+      end
+    end
+    object TabSheetAdditional: TTabSheet
+      Caption = 'Additional'
+      ClientHeight = 194
+      ClientWidth = 618
+      object PanelAdditional: TGPanel
+        Left = 0
+        Height = 194
+        Top = 0
+        Width = 618
+        Align = alClient
+        TabOrder = 0
+        object LabelAdditionalInfo: TGLabel
+          Left = 0
+          Height = 50
+          Top = 0
+          Width = 618
+          Alignment = taLeftJustify
+        end
+        object EditDriver: TGFileEdit
+          Left = 3
+          Height = 26
+          Top = 53
+          Width = 612
+          BorderSpacing.Around = 3
+          Caption = 'Driver'
+          CaptionWidth = 0
+          DirectInput = True
+          ReadOnly = False
+          Save = False
+          TabOrder = 0
+          Visible = True
+        end
+        object MemoAdditional: TMemo
+          Left = 3
+          Height = 91
+          Top = 100
+          Width = 612
+          Align = alBottom
+          BorderSpacing.Around = 3
+          TabOrder = 1
+        end
+      end
+    end
+  end
+end

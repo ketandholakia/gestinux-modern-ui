@@ -1,0 +1,260 @@
+inherited FormCustomerAddresses: TFormCustomerAddresses
+  Left = 592
+  Height = 300
+  Top = 313
+  Width = 550
+  HelpType = htKeyword
+  HelpKeyword = 'Initial_setup'
+  ActiveControl = PanelHaut
+  Caption = 'CustomerAddresses'
+  ClientHeight = 300
+  ClientWidth = 550
+  Constraints.MinHeight = 300
+  Constraints.MinWidth = 550
+  OnShow = FormShow
+  object PanelHaut: TGPanel[0]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 550
+    Align = alTop
+    TabOrder = 0
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 36
+      Top = 1
+      Width = 548
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Grid: TGDbGrid[1]
+    Left = 0
+    Height = 260
+    Top = 40
+    Width = 550
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'Address1'
+        FieldName = 'Address1'
+      end    
+      item
+        Title.Caption = 'Address2'
+        FieldName = 'Address2'
+      end    
+      item
+        Title.Caption = 'City'
+        FieldName = 'City'
+      end    
+      item
+        Title.Caption = 'PostCode'
+        FieldName = 'PostCode'
+      end    
+      item
+        Title.Caption = 'CountryName'
+        FieldName = 'CountryName'
+      end    
+      item
+        Title.Caption = 'AreaName'
+        FieldName = 'AreaName'
+      end    
+      item
+        Title.Caption = 'MainAddress'
+        FieldName = 'MainAddress'
+      end    
+      item
+        Title.Caption = 'MainDeliveryAddress'
+        FieldName = 'MainDeliveryAddress'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 1
+    OnDblClick = GridDblClick
+    OnPrepareCanvas = GridPrepareCanvas
+  end
+  object Datasource: TDataSource[2]
+    DataSet = Query
+    left = 312
+    top = 144
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    OnCalcFields = QueryCalcFields
+    SQL.Strings = (
+      'SELECT '
+      'CA.Id,'
+      'CA.CustomerId,'
+      'CA.Address1, '
+      'CA.Address2, '
+      'CA.City, '
+      'CA.PostCode, '
+      'CA.CountryId, '
+      'CN.CountryName,'
+      'C.MainAddressId,'
+      'C.MainDeliveryAddressId,'
+      'CA.AreaId,'
+      'AR.Name as AreaName'
+      'FROM CustomerAddresses CA'
+      'INNER JOIN Customers C ON C.Id = CA.CustomerId'
+      'LEFT OUTER JOIN Countries CN ON CN.CountryCodeId = CA.CountryId '
+      'LEFT OUTER JOIN Areas AR ON AR.Id=CA.AreaId'
+      'ORDER BY CN.CountryName,CA.PostCode,CA.City'
+      ''
+    )
+    Params = <>
+    left = 168
+    top = 144
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCustomerId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'CustomerId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAddress1: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'Address1'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryAddress2: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'Address2'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryCity: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'City'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryPostCode: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'PostCode'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCountryId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CountryId'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCountryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'CountryName'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryMainAddressId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainAddressId'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryMainDeliveryAddressId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainDeliveryAddressId'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAreaId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AreaId'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAreaName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'AreaName'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryMainAddress: TBooleanField
+      DisplayWidth = 5
+      FieldKind = fkCalculated
+      FieldName = 'MainAddress'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      DisplayValues = 'True;False'
+    end
+    object QueryMainDeliveryAddress: TBooleanField
+      DisplayWidth = 5
+      FieldKind = fkCalculated
+      FieldName = 'MainDeliveryAddress'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      DisplayValues = 'True;False'
+    end
+  end
+end

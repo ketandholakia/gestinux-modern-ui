@@ -1,0 +1,50 @@
+inherited FormSalesDocCopy: TFormSalesDocCopy
+  Left = 1156
+  Height = 174
+  Top = 189
+  Width = 396
+  Caption = 'FormSalesDocCopy'
+  ClientHeight = 174
+  ClientWidth = 396
+  OnCreate = FormCreate
+  object CbxDestination: TGComboBox[0]
+    AnchorSideTop.Control = Owner
+    Left = 6
+    Height = 26
+    Top = 28
+    Width = 384
+    BorderSpacing.Left = 3
+    BorderSpacing.Top = 25
+    BorderSpacing.Right = 3
+    BorderSpacing.Around = 3
+    Caption = 'Destination'
+    CaptionWidth = 0
+    OnKeyDown = CbxDestinationKeyDown
+    TabOrder = 0
+    Text = 'Quote'
+    ItemIndex = -1
+    Sorted = False
+  end
+  object PanelBottom: TGPanel[1]
+    Left = 0
+    Height = 64
+    Top = 110
+    Width = 396
+    Align = alBottom
+    TabOrder = 1
+    object BtnCopy: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 256
+      Height = 30
+      Top = 16
+      Width = 137
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Default = True
+      Kind = bkOK
+      ModalResult = 1
+      TabOrder = 0
+    end
+  end
+end

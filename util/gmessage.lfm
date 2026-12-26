@@ -1,0 +1,102 @@
+object FormMessage: TFormMessage
+  Left = 697
+  Height = 167
+  Top = 400
+  Width = 400
+  ActiveControl = LabelMessage
+  AutoSize = True
+  Caption = 'Message'
+  ClientHeight = 167
+  ClientWidth = 400
+  Constraints.MinHeight = 150
+  Constraints.MinWidth = 400
+  FormStyle = fsStayOnTop
+  OnCreate = FormCreate
+  Position = poOwnerFormCenter
+  ShowInTaskBar = stNever
+  object LabelMessageId: TLabel
+    Left = 18
+    Height = 1
+    Top = 106
+    Width = 1
+    DragCursor = crDefault
+    ParentColor = False
+  end
+  object PanelBottom: TPanel
+    Left = 0
+    Height = 50
+    Top = 117
+    Width = 400
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 50
+    ClientWidth = 400
+    Constraints.MinWidth = 400
+    TabOrder = 0
+    object BtnNo: TGButton
+      Left = 250
+      Height = 32
+      Top = 11
+      Width = 61
+      Anchors = [akTop, akRight]
+      Caption = '&Non'
+      Kind = bkNo
+      ModalResult = 7
+      TabOrder = 0
+    end
+    object BtnOk: TGButton
+      Left = 334
+      Height = 32
+      Top = 11
+      Width = 53
+      Anchors = [akTop, akRight]
+      Caption = '&OK'
+      Default = True
+      Kind = bkOK
+      ModalResult = 1
+      TabOrder = 1
+    end
+    object BtnYes: TGButton
+      Left = 334
+      Height = 32
+      Top = 11
+      Width = 56
+      Anchors = [akTop, akRight]
+      Caption = '&Oui'
+      Kind = bkYes
+      ModalResult = 6
+      TabOrder = 2
+    end
+    object BtnHelp: TGButton
+      Left = 8
+      Height = 30
+      Top = 11
+      Width = 75
+      Caption = '&Aide'
+      Kind = bkHelp
+      OnClick = BtnHelpClick
+      TabOrder = 3
+    end
+    object BtnCopy: TGButton
+      Left = 96
+      Height = 30
+      Top = 11
+      Width = 75
+      Caption = '&Copy'
+      OnClick = BtnCopyClick
+      TabOrder = 4
+    end
+  end
+  object LabelMessage: TMemo
+    Left = 0
+    Height = 117
+    Top = 0
+    Width = 400
+    Align = alClient
+    Alignment = taCenter
+    BorderStyle = bsNone
+    ParentColor = True
+    ReadOnly = True
+    TabOrder = 1
+  end
+end

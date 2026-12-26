@@ -1,0 +1,170 @@
+inherited FormAccounts: TFormAccounts
+  Left = 542
+  Height = 300
+  Top = 389
+  Width = 674
+  HelpType = htKeyword
+  HelpKeyword = 'Accounts'
+  Caption = 'Accounts'
+  ClientHeight = 300
+  ClientWidth = 674
+  Constraints.MinHeight = 300
+  Constraints.MinWidth = 600
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 261
+    Top = 39
+    Width = 674
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'Account'
+        Width = 183
+        FieldName = 'Account'
+      end    
+      item
+        Title.Caption = 'Name'
+        Width = 183
+        FieldName = 'Name'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'Reconciliation'
+        Width = 183
+        FieldName = 'Reconciliation'
+      end    
+      item
+        ButtonStyle = cbsPickList
+        PickList.Strings = (
+          'Regular'
+          'Header'
+          'Don''t use'
+          'Banks'
+          'Customers'
+          'Suppliers'
+          'Taxes'
+        )
+        Title.Caption = 'Header'
+        FieldName = 'Header'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'ANouveau'
+        FieldName = 'ANouveau'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object PanelTop: TGPanel[1]
+    Left = 0
+    Height = 39
+    Top = 0
+    Width = 674
+    Align = alTop
+    TabOrder = 1
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 37
+      Top = 1
+      Width = 672
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Query: TGQuery[2]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT '
+      '  Id,'
+      '  Account,'
+      '  Name,'
+      '  Reconciliation,'
+      '  Header,'
+      '  ANouveau'
+      'FROM Accounts'
+      'ORDER BY Account'
+    )
+    Params = <>
+    left = 432
+    top = 104
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAccount: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Account'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object QueryName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryReconciliation: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Reconciliation'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryHeader: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Header'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      OnGetText = QueryHeaderGetText
+    end
+    object QueryANouveau: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ANouveau'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+  object Datasource: TDataSource[3]
+    AutoEdit = False
+    DataSet = Query
+    left = 322
+    top = 102
+  end
+end

@@ -1,0 +1,108 @@
+inherited FormPaymentModes: TFormPaymentModes
+  Left = 558
+  Height = 200
+  Top = 250
+  Width = 686
+  HelpType = htKeyword
+  HelpKeyword = 'PaymentModes'
+  ActiveControl = Panel1
+  Caption = 'PaymentModes'
+  ClientHeight = 200
+  ClientWidth = 686
+  Constraints.MinHeight = 200
+  Constraints.MinWidth = 400
+  OnShow = FormShow
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 160
+    Top = 40
+    Width = 686
+    Align = alClient
+    AutoFillColumns = True
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'Name'
+        Width = 334
+        FieldName = 'Name'
+      end    
+      item
+        Title.Caption = 'InvoiceText'
+        Width = 334
+        FieldName = 'InvoiceText'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object Panel1: TGPanel[1]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 686
+    Align = alTop
+    TabOrder = 1
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 38
+      Top = 1
+      Width = 684
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Datasource: TDatasource[2]
+    DataSet = Query
+    left = 496
+    top = 88
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT Id,Name,InvoiceText'
+      'FROM PaymentModes'
+      'ORDER BY Name'
+    )
+    Params = <>
+    left = 283
+    top = 88
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryInvoiceText: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'InvoiceText'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+  end
+end

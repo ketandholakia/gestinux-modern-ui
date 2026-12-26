@@ -1,0 +1,140 @@
+inherited FormPaymentMode: TFormPaymentMode
+  Left = 587
+  Height = 362
+  Top = 238
+  Width = 492
+  HelpType = htKeyword
+  HelpKeyword = 'PaymentModes'
+  Caption = 'Payment mode entry'
+  ClientHeight = 362
+  ClientWidth = 492
+  Constraints.MinHeight = 260
+  Constraints.MinWidth = 430
+  OnClose = FormClose
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 70
+    Top = 292
+    Width = 492
+    Align = alBottom
+    TabOrder = 0
+    object BtnSave: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 339
+      Height = 30
+      Top = 24
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnSave
+      Left = 184
+      Height = 30
+      Top = 24
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 5
+      Cancel = True
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+  object Grid: TGGrid[1]
+    Left = 0
+    Height = 201
+    Top = 91
+    Width = 492
+    Align = alClient
+    Columns = <    
+      item
+        Alignment = taRightJustify
+        MinSize = 160
+        MaxSize = 160
+        Title.Caption = 'Percent'
+        Width = 200
+      end    
+      item
+        Alignment = taRightJustify
+        Title.Caption = 'NumberOfDays'
+      end    
+      item
+        Alignment = taRightJustify
+        MinSize = 80
+        MaxSize = 80
+        SizePriority = 2
+        Title.Caption = 'PaymentDay'
+        Width = 80
+      end>
+    FixedCols = 0
+    Font.Style = [fsBold]
+    GOptions = [ggoInsertRow, ggoDeleteRow]
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goEditing, goTabs, goAlwaysShowEditor, goColSpanning, goSmoothScroll]
+    TabOrder = 1
+    TitleFont.Style = [fsBold]
+    OnColRowInserted = GridColRowInserted
+    OnGetEditText = GridGetEditText
+    OnSetEditText = GridSetEditText
+    OnValidateEntry = GridValidateEntry
+    OnGetCellSelectable = GridGetCellSelectable
+    OnGetRowEmpty = GridGetRowEmpty
+  end
+  object PanelEntry: TGEntryPanel[2]
+    Left = 0
+    Height = 91
+    Top = 0
+    Width = 492
+    Align = alTop
+    AutoSize = False
+    Table = DataModule1.TablePaymentModes
+    TabOrder = 2
+    object EditName: TGEdit
+      AnchorSideRight.Side = asrBottom
+      Left = 6
+      Height = 26
+      Top = 3
+      Width = 480
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'Name'
+      CaptionWidth = 150
+      MaxLength = 50
+      Password = False
+      NoDbLink = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 0
+    end
+    object EditInvoiceText: TGMemo
+      AnchorSideRight.Side = asrBottom
+      Left = 6
+      Height = 56
+      Top = 32
+      Width = 480
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Right = 3
+      BorderSpacing.Around = 3
+      Caption = 'InvoiceText'
+      CaptionWidth = 150
+      MaxLength = 300
+      NoCaption = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 1
+      Visible = True
+    end
+  end
+end

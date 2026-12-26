@@ -1,0 +1,31 @@
+inherited FrameJournalList: TFrameJournalList
+  Height = 30
+  Width = 439
+  AutoSize = True
+  BorderSpacing.Around = 3
+  ClientHeight = 30
+  ClientWidth = 439
+  Constraints.MaxHeight = 30
+  Constraints.MinHeight = 30
+  Constraints.MinWidth = 350
+  TabOrder = 0
+  DesignLeft = 815
+  DesignTop = 232
+  object EditJournals: TGEditButton[0]
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    Left = 0
+    Height = 26
+    Top = 0
+    Width = 439
+    Anchors = [akTop, akLeft, akRight]
+    Caption = 'Journals'
+    CaptionWidth = 180
+    Id = 0
+    OnButtonClick = EditJournalsButtonClick
+    ReadOnly = False
+    TabOrder = 0
+  end
+end

@@ -1,0 +1,5347 @@
+object DataModule1: TDataModule1
+  OnCreate = DataModuleCreate
+  OldCreateOrder = False
+  Height = 667
+  HorizontalOffset = 412
+  VerticalOffset = 177
+  Width = 1138
+  object Db: TGDbConnection
+    ControlsCodePage = cCP_UTF8
+    Catalog = 'gestinux'
+    Properties.Strings = (
+      'controls_cp=CP_UTF8'
+    )
+    AutoCommit = False
+    TransactIsolationLevel = tiReadCommitted
+    DesignConnection = True
+    SQLHourGlass = True
+    HostName = 'localhost'
+    Port = 0
+    Database = 'gestinux'
+    User = 'mrodot'
+    Protocol = 'mysql-5'
+    Left = 72
+    Top = 32
+  end
+  object TableJournals: TGTable
+    Connection = Db
+    SortedFields = 'Code'
+    AutoCalcFields = False
+    TableName = 'Journals'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY Journals_K0 (Code)'
+      'CONSTRAINT Journals_C1 FOREIGN KEY (LinkedAccountId) REFERENCES Accounts (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 110
+    Left = 176
+    Top = 144
+    object TableJournalsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableJournalsCode: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 10
+    end
+    object TableJournalsName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 50
+    end
+    object TableJournalsCloseDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'CloseDate'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableJournalsJournalClass: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalClass'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableJournalsManualEntry: TSmallintField
+      DefaultExpression = '1'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ManualEntry'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableJournalsLinkedAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'LinkedAccountId'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableJournalsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableJournalsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableAccounts: TGTable
+    Connection = Db
+    SortedFields = 'Account'
+    AutoCalcFields = False
+    TableName = 'Accounts'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY Accounts_K0 (Account) '
+    )
+    TableOrder = 100
+    Left = 72
+    Top = 88
+    object TableAccountsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableAccountsAccount: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Account'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 10
+    end
+    object TableAccountsName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 50
+    end
+    object TableAccountsReconciliation: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Reconciliation'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableAccountsHeader: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Header'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableAccountsANouveau: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ANouveau'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      MaxValue = 1
+    end
+    object TableAccountsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableAccountsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableMoveLines: TGTable
+    Connection = Db
+    SortedFields = 'MoveNumber;LineNumber'
+    AutoCalcFields = False
+    TableName = 'MoveLines'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY MoveLines_K1 (MoveNumber,LineNumber)'
+      'KEY MoveLines_K3 (AccountId,MoveNumber)'
+      'CONSTRAINT MoveLines_C3 FOREIGN KEY (AccountId) REFERENCES Accounts (Id)'
+      'CONSTRAINT MoveLines_C4 FOREIGN KEY (MoveNumber) REFERENCES Moves (Id) ON DELETE CASCADE'
+    )
+    TableOrder = 210
+    Left = 176
+    Top = 208
+    object TableMoveLinesId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableMoveLinesMoveLineId: TLongintField
+      FieldKind = fkData
+      FieldName = 'MoveLineId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveLinesMoveNumber: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveNumber'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableMoveLinesLineNumber: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'LineNumber'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableMoveLinesAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AccountId'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveLinesAmount: TLargeintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Amount'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableMoveLinesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveLinesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableMoves: TGTable
+    Connection = Db
+    SortedFields = 'MoveNumber'
+    AutoCalcFields = False
+    TableName = 'Moves'
+    Properties.Strings = (
+      'PRIMARY KEY  (Id)'
+      'KEY Moves_K4(MoveDate,Id)'
+      'KEY Moves_K5 (JournalId,MoveDate,Id)'
+      'CONSTRAINT Moves_C1 FOREIGN KEY (JournalId) REFERENCES Journals (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 200
+    Left = 72
+    Top = 144
+    object TableMovesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      Origin = 'Primary key'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableMovesMoveDate: TDateField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveDate'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableMovesJournalId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMovesMoveText: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'MoveText'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 50
+    end
+    object TableMovesEntryDate: TDateTimeField
+      DefaultExpression = 'NOW'
+      FieldKind = fkData
+      FieldName = 'EntryDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMovesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMovesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableFiscalYears: TGTable
+    Connection = Db
+    SortedFields = 'StartDate'
+    SortType = stDescending
+    AutoCalcFields = False
+    TableName = 'FiscalYears'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'CONSTRAINT FiscalYears_C5 FOREIGN KEY (ANouveauMoveId) REFERENCES Moves (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+      'CONSTRAINT FiscalYears_C6 FOREIGN KEY (ResultMoveId) REFERENCES Moves (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 220
+    Left = 304
+    Top = 144
+    object TableFiscalYearsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableFiscalYearsStartDate: TDateField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'StartDate'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableFiscalYearsEndDate: TDateField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'EndDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableFiscalYearsActive: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Active'
+      Index = 3
+      LookupCache = False
+      Origin = 'to be dropped'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableFiscalYearsResultMoveId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ResultMoveId'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableFiscalYearsANouveauMoveId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ANouveauMoveId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableFiscalYearsNumberOfMonths: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkCalculated
+      FieldName = 'NumberOfMonths'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableFiscalYearsJournalsCloseDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkCalculated
+      FieldName = 'JournalsCloseDate'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableFiscalYearsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableFiscalYearsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableMoveTemplates: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'MoveTemplates'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY MoveTemplates_K2 (JournalClass,JournalId)'
+      'CONSTRAINT MoveTemplates_C2 FOREIGN KEY (JournalId) REFERENCES Journals(Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 240
+    Left = 640
+    Top = 144
+    object TableMoveTemplatesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableMoveTemplatesTemplateName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'TemplateName'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 50
+    end
+    object TableMoveTemplatesJournalClass: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalClass'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveTemplatesJournalId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveTemplatesMoveText: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'MoveText'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object TableMoveTemplatesLanguage: TStringField
+      DisplayWidth = 5
+      FieldKind = fkData
+      FieldName = 'Language'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 5
+    end
+    object TableMoveTemplatesAmount: TStringField
+      DisplayWidth = 45
+      FieldKind = fkData
+      FieldName = 'Amount'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 45
+    end
+    object TableMoveTemplatesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveTemplatesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableMoveLinesTemplates: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'MoveLinesTemplates'
+    Properties.Strings = (
+      'PRIMARY KEY(Id)'
+      'UNIQUE KEY MoveLinesTemplates_K0 (TemplateNumber,LineNumber)'
+      'KEY MoveLinesTemplates_K2 (AccountId)'
+      'CONSTRAINT MoveLinesTemplates_C3 FOREIGN KEY (AccountId) REFERENCES Accounts (Id)'
+      'CONSTRAINT MoveLinesTemplates_C5 FOREIGN KEY (TemplateNumber) REFERENCES MoveTemplates(Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+    )
+    TableOrder = 250
+    Left = 792
+    Top = 144
+    object TableMoveLinesTemplatesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableMoveLinesTemplatesLineNumber: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'LineNumber'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableMoveLinesTemplatesAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AccountId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveLinesTemplatesComputation: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Computation'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object TableMoveLinesTemplatesNoDebit: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'NoDebit'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveLinesTemplatesNoCredit: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'NoCredit'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveLinesTemplatesTemplateNumber: TLongintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'TemplateNumber'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableMoveLinesTemplatesSequenceNumber: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkCalculated
+      FieldName = 'SequenceNumber'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveLinesTemplatesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableMoveLinesTemplatesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableCompany: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Company'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+    )
+    TableOrder = 20
+    Left = 176
+    Top = 88
+    object TableCompanyId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      Origin = 'Unique value, useful to edit row with some Sql tools'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCompanyFullCompanyName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FullCompanyName'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCompanyAddress1: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Address1'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCompanyAddress2: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Address2'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCompanyCity: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'City'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCompanyPostCode: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'PostCode'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyCountryId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CountryId'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyCountryName: TStringField
+      DisplayWidth = 20
+      FieldKind = fkCalculated
+      FieldName = 'CountryName'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyFiscalIdentification1: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FiscalIdentification1'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCompanyFiscalIdentification2: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FiscalIdentification2'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCompanyEmail: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Email'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object TableCompanyPhone: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Phone'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCompanyAddressPostCodeCity: TStringField
+      DisplayWidth = 92
+      FieldKind = fkCalculated
+      FieldName = 'AddressPostCodeCity'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 92
+    end
+    object TableCompanyAddress: TStringField
+      DisplayWidth = 71
+      FieldKind = fkCalculated
+      FieldName = 'Address'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 71
+    end
+    object TableCompanyFullAddress: TStringField
+      DisplayWidth = 20
+      FieldKind = fkCalculated
+      FieldName = 'FullAddress'
+      Index = 14
+      ImportedConstraint = '127'
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 127
+    end
+    object TableCompanyAddressCityPostcode: TStringField
+      DisplayWidth = 92
+      FieldKind = fkCalculated
+      FieldName = 'AddressCityPostcode'
+      Index = 15
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 92
+    end
+    object TableCompanyQuoteEncoding: TStringField
+      DefaultExpression = '''%5n'''
+      DisplayWidth = 80
+      FieldKind = fkData
+      FieldName = 'QuoteEncoding'
+      Index = 16
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 80
+    end
+    object TableCompanyNextQuoteNumber: TLongintField
+      DefaultExpression = '1'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'NextQuoteNumber'
+      Index = 17
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCompanyOrderEncoding: TStringField
+      DefaultExpression = '''%5n'''
+      DisplayWidth = 80
+      FieldKind = fkData
+      FieldName = 'OrderEncoding'
+      Index = 18
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+    object TableCompanyNextOrderNumber: TLongintField
+      DefaultExpression = '1'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'NextOrderNumber'
+      Index = 19
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCompanyDeliveryBillEncoding: TStringField
+      DefaultExpression = '''%5n'''
+      FieldKind = fkData
+      FieldName = 'DeliveryBillEncoding'
+      Index = 20
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 80
+    end
+    object TableCompanyNextDeliveryBillNumber: TLongintField
+      DefaultExpression = '1'
+      FieldKind = fkData
+      FieldName = 'NextDeliveryBillNumber'
+      Index = 21
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCompanyInvoiceEncoding: TStringField
+      DefaultExpression = '''%5n'''
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'InvoiceEncoding'
+      Index = 22
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCompanyNextInvoiceNumber: TLongintField
+      DefaultExpression = '1'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'NextInvoiceNumber'
+      Index = 23
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCompanyCreditNoteEncoding: TStringField
+      DefaultExpression = '''%5n'''
+      DisplayWidth = 80
+      FieldKind = fkData
+      FieldName = 'CreditNoteEncoding'
+      Index = 24
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 80
+    end
+    object TableCompanyNextCreditNoteNumber: TLongintField
+      DefaultExpression = '1'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'NextCreditNoteNumber'
+      Index = 25
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCompanyLastDbVersion: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'LastDbVersion'
+      Index = 26
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyMinDbVersion: TStringField
+      DisplayWidth = 80
+      FieldKind = fkData
+      FieldName = 'MinDbVersion'
+      Index = 27
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+      Size = 80
+    end
+    object TableCompanyWarningMessage: TStringField
+      DisplayWidth = 512
+      FieldKind = fkData
+      FieldName = 'WarningMessage'
+      Index = 28
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 512
+    end
+    object TableCompanyReconciliationRegulJournalId: TLongintField
+      FieldKind = fkData
+      FieldName = 'ReconciliationRegulJournalId'
+      Index = 29
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyReconciliationRegulDebitAccountId: TLongintField
+      FieldKind = fkData
+      FieldName = 'ReconciliationRegulDebitAccountId'
+      Index = 30
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyReconciliationRegulCreditAccountId: TLongintField
+      FieldKind = fkData
+      FieldName = 'ReconciliationRegulCreditAccountId'
+      Index = 31
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyReconciliationRegulMax: TLongintField
+      FieldKind = fkData
+      FieldName = 'ReconciliationRegulMax'
+      Index = 32
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyStockEntryMode: TSmallintField
+      FieldKind = fkData
+      FieldName = 'StockEntryMode'
+      Index = 33
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyProductCodeLength: TSmallintField
+      FieldKind = fkData
+      FieldName = 'ProductCodeLength'
+      Index = 34
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyEdiChrono: TLongintField
+      DefaultExpression = '1'
+      FieldKind = fkData
+      FieldName = 'EdiChrono'
+      Index = 35
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCompanyEdiCompanyCode: TStringField
+      FieldKind = fkData
+      FieldName = 'EdiCompanyCode'
+      Index = 36
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+    object TableCompanyEdiSellerCode: TStringField
+      FieldKind = fkData
+      FieldName = 'EdiSellerCode'
+      Index = 37
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+    object TableCompanyDefaultCurrency: TStringField
+      FieldKind = fkData
+      FieldName = 'DefaultCurrency'
+      Index = 38
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 12
+    end
+    object TableCompanyUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 39
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCompanyUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 40
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableCountries: TGTable
+    Connection = Db
+    SortedFields = 'UserLanguage,CountryCode'
+    AutoCalcFields = False
+    TableName = 'Countries'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY Countries_K0 (UserLanguage,CountryCode)'
+      'KEY Countries_K1 (CountryCodeId,UserLanguage)'
+    )
+    TableOrder = 10
+    Left = 448
+    Top = 32
+    object TableCountriesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableCountriesCountryCodeId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CountryCodeId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCountriesUserLanguage: TStringField
+      DisplayWidth = 5
+      FieldKind = fkData
+      FieldName = 'UserLanguage'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 5
+    end
+    object TableCountriesCountryName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'CountryName'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 50
+    end
+    object TableCountriesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCountriesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+    object TableCountriesCountryCode: TStringField
+      FieldKind = fkData
+      FieldName = 'CountryCode'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 8
+    end
+  end
+  object TableReportLayouts: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'ReportLayouts'
+    Properties.Strings = (
+      'PRIMARY KEY(Id)'
+      'UNIQUE KEY ReportLayouts_K0 (ReportType,LayoutName)'
+    )
+    TableOrder = 60
+    Left = 968
+    Top = 32
+    object TableReportLayoutsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableReportLayoutsReportType: TStringField
+      DisplayWidth = 25
+      FieldKind = fkData
+      FieldName = 'ReportType'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 25
+    end
+    object TableReportLayoutsLayoutName: TStringField
+      DisplayWidth = 100
+      FieldKind = fkData
+      FieldName = 'LayoutName'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 100
+    end
+    object TableReportLayoutsLrf_Xml: TMemoField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Lrf_Xml'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TableReportLayoutsDistribution: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Distribution'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReportLayoutsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReportLayoutsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableReconciliations: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Reconciliations'
+    Properties.Strings = (
+      'UNIQUE KEY Reconciliations_K1 (MoveLineId, ReconciliationString)'
+      'KEY Reconciliations_K2 (ReconciliationString)'
+      'CONSTRAINT Reconciliations_C2 FOREIGN KEY (MoveLineId) REFERENCES MoveLines (Id) '
+    )
+    TableOrder = 230
+    Left = 488
+    Top = 144
+    object TableReconciliationsReconciliationString: TStringField
+      DisplayWidth = 3
+      FieldKind = fkData
+      FieldName = 'ReconciliationString'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 3
+    end
+    object TableReconciliationsMoveLineId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveLineId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableReconciliationsEntryDate: TDateTimeField
+      DefaultExpression = 'NOW'
+      FieldKind = fkData
+      FieldName = 'EntryDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReconciliationsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReconciliationsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableReportDefinitions: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'ReportDefinitions'
+    Properties.Strings = (
+      'PRIMARY KEY(Id)'
+      'UNIQUE KEY ReportDefinitions_K1 (ReportId,ItemName)'
+      'CONSTRAINT  ReportDefinitions_C1 FOREIGN KEY (ReportId) REFERENCES Reports (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+    )
+    TableOrder = 50
+    Left = 816
+    Top = 32
+    object TableReportDefinitionsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableReportDefinitionsReportId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ReportId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReportDefinitionsReportType: TStringField
+      DisplayWidth = 25
+      FieldKind = fkData
+      FieldName = 'ReportType'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 25
+    end
+    object TableReportDefinitionsItemName: TStringField
+      DisplayWidth = 25
+      FieldKind = fkData
+      FieldName = 'ItemName'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 25
+    end
+    object TableReportDefinitionsItemOrder: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ItemOrder'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableReportDefinitionsItemType: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ItemType'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableReportDefinitionsItemValue: TStringField
+      DisplayWidth = 1024
+      FieldKind = fkData
+      FieldName = 'ItemValue'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 1024
+    end
+    object TableReportDefinitionsDuplicate: TSmallintField
+      FieldKind = fkData
+      FieldName = 'Duplicate'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReportDefinitionsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReportDefinitionsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableBankStatements: TGTable
+    Connection = Db
+    SortedFields = 'JournalCode;Date'
+    AutoCalcFields = False
+    TableName = 'BankStatements'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY BankStatements_K1 (JournalId,Date)'
+      'CONSTRAINT BankStatements_C1  FOREIGN KEY (JournalId) REFERENCES Journals (Id)'
+    )
+    TableOrder = 300
+    Left = 72
+    Top = 208
+    object TableBankStatementsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableBankStatementsJournalId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableBankStatementsDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Date'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableBankStatementsText: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Text'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 50
+    end
+    object TableBankStatementsAmount: TLargeintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Amount'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableBankStatementsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableBankStatementsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableBankStatementsMoveLines: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'BankStatementsMoveLines'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY BankStatementsMoveLines_K1  (BankStatementId,MoveLineId)'
+      'KEY BankStatementsMoveLines_K2 (MoveLineId,BankStatementId)'
+      'CONSTRAINT C1 FOREIGN KEY (BankStatementId) REFERENCES BankStatements (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+      'CONSTRAINT BankStatementsMoveLines_C2 FOREIGN KEY (MoveLineId) REFERENCES MoveLines (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+    )
+    TableOrder = 310
+    Left = 304
+    Top = 208
+    object ableBanksId2: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableBankStatementsMoveLinesBankStatementId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'BankStatementId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableBankStatementsMoveLinesMoveLineId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveLineId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableBankStatementsMoveLinesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableBankStatementsMoveLinesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableCustomerGroups: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'CustomerGroups'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY CustomerGroups_K1 (Name)'
+      'UNIQUE KEY CustomerGroups_K2 (ParentId,Name)'
+    )
+    TableOrder = 400
+    Left = 72
+    Top = 280
+    object TableCustomerGroupsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableCustomerGroupsParentId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ParentId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerGroupsName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableCustomerGroupsColor: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Color'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerGroupsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerGroupsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableCustomers: TGTable
+    Connection = Db
+    TableName = 'Customers'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY Customers_K1 (Name)'
+      'KEY Customers_K2 (AccountId)'
+      'CONSTRAINT Customers_C1 FOREIGN KEY (TariffId) REFERENCES Tariffs (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+      'CONSTRAINT Customers_C2 FOREIGN KEY (GroupId) REFERENCES CustomerGroups (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+      'CONSTRAINT Customers_C3 FOREIGN KEY (SalesCategoryId) REFERENCES SalesCategories (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+      'CONSTRAINT Customers_C4 FOREIGN KEY (PaymentModeId) REFERENCES PaymentModes (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+      'CONSTRAINT Customers_C5 FOREIGN KEY (InvoiceLayoutId) REFERENCES ReportLayouts (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 520
+    Left = 336
+    Top = 344
+    object TableCustomersId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableCustomersName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableCustomersAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AccountId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersAccountCode: TStringField
+      DisplayWidth = 10
+      FieldKind = fkLookup
+      FieldName = 'AccountCode'
+      Index = 3
+      KeyFields = 'AccountId'
+      LookupCache = False
+      LookupDataSet = TableAccounts
+      LookupKeyFields = 'Id'
+      LookupResultField = 'Account'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object TableCustomersSalesCategoryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesCategoryId'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersSalesCategoryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkLookup
+      FieldName = 'SalesCategoryName'
+      Index = 5
+      KeyFields = 'SalesCategoryId'
+      LookupCache = False
+      LookupDataSet = TableSalesCategories
+      LookupKeyFields = 'Id'
+      LookupResultField = 'Name'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCustomersGroupId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'GroupId'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersGroupName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkLookup
+      FieldName = 'GroupName'
+      Index = 7
+      KeyFields = 'GroupId'
+      LookupCache = False
+      LookupDataSet = TableCustomerGroups
+      LookupKeyFields = 'Id'
+      LookupResultField = 'Name'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersPaymentModeName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkLookup
+      FieldName = 'PaymentModeName'
+      Index = 8
+      KeyFields = 'PaymentModeId'
+      LookupCache = False
+      LookupDataSet = TablePaymentModes
+      LookupKeyFields = 'Id'
+      LookupResultField = 'Name'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCustomersPaymentModeId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'PaymentModeId'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersTariffId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'TariffId'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersTariffName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkLookup
+      FieldName = 'TariffName'
+      Index = 11
+      KeyFields = 'TariffId'
+      LookupCache = False
+      LookupDataSet = TableTariffs
+      LookupKeyFields = 'Id'
+      LookupResultField = 'Name'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCustomersLockedAccount: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'LockedAccount'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersInvoicingSchedule: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'InvoicingSchedule'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersMainAddressId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainAddressId'
+      Index = 14
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersMainAddressCityCountry: TStringField
+      DisplayWidth = 50
+      FieldKind = fkCalculated
+      FieldName = 'MainAddressCityCountry'
+      Index = 15
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object TableCustomersMainDeliveryAddressId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainDeliveryAddressId'
+      Index = 16
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersMainDeliveryContactId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainDeliveryContactId'
+      Index = 17
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersMainContactId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainContactId'
+      Index = 18
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersMainContactName: TStringField
+      DisplayWidth = 20
+      FieldKind = fkCalculated
+      FieldName = 'MainContactName'
+      Index = 19
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersQuoteLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'QuoteLayoutId'
+      Index = 20
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersOrderLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'OrderLayoutId'
+      Index = 21
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersDeliveryBillLayoutId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DeliveryBillLayoutId'
+      Index = 22
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersInvoiceLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'InvoiceLayoutId'
+      Index = 23
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomersRecipientEdiCode: TStringField
+      FieldKind = fkData
+      FieldName = 'RecipientEdiCode'
+      Index = 24
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+    object TableCustomersCustomerEdiCode: TStringField
+      FieldKind = fkData
+      FieldName = 'CustomerEdiCode'
+      Index = 25
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+    object TableCustomersUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 26
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableCustomersUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 27
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableCustomerContacts: TGTable
+    Connection = Db
+    TableName = 'CustomerContacts'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY CustomerContacts_K1 (CustomerId,ContactId)'
+      'KEY CustomerContacts_K2 (ContactId,CustomerId)'
+      'CONSTRAINT CustomerContacts_C1 FOREIGN KEY (CustomerId) REFERENCES Customers(Id) ON DELETE CASCADE  ON UPDATE RESTRICT'
+      'CONSTRAINT CustomerContacts_C2 FOREIGN KEY (ContactId) REFERENCES Contacts(Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 530
+    Left = 504
+    Top = 344
+    object TableCustomerContactsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableCustomerContactsContactId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ContactId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCustomerContactsCustomerId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'CustomerId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCustomerContactsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerContactsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableCustomerAddresses: TGTable
+    Connection = Db
+    SortedFields = 'CustomerId'
+    TableName = 'CustomerAddresses'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY CustomerAddresses_K1 (CustomerId)'
+      'KEY CustomerAddresses_K2 (CountryId)'
+      'CONSTRAINT CustomerAddresses_C1 FOREIGN KEY (CustomerId) REFERENCES Customers (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+      'CONSTRAINT CustomerAddresses_C2 FOREIGN KEY (AreaId) REFERENCES Areas (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+      'CONSTRAINT CustomerAddresses_C3 FOREIGN KEY (SalesCategoryId) REFERENCES SalesCategories (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 540
+    Left = 696
+    Top = 344
+    object TableCustomerAddressesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableCustomerAddressesCustomerId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'CustomerId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCustomerAddressesAddress1: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Address1'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCustomerAddressesAddress2: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Address2'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCustomerAddressesCity: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'City'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableCustomerAddressesPostCode: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'PostCode'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerAddressesCountryId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CountryId'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerAddressesAreaId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AreaId'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerAddressesSalesCategoryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesCategoryId'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerAddressesEdiCode: TStringField
+      FieldKind = fkData
+      FieldName = 'EdiCode'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerAddressesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerAdressesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableContactTitles: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'ContactTitles'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY ContactTitles_K1 (Name)'
+    )
+    TableOrder = 500
+    Left = 72
+    Top = 344
+    object TableContactTitlesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableContactTitlesName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableContactTitlesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableContactTitlesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableSalesCategories: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'SalesCategories'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY SalesCategories_K1 (Name)'
+    )
+    TableOrder = 420
+    Left = 304
+    Top = 280
+    object TableSalesCategoriesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableSalesCategoriesName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableSalesCategoriesDefaultSalesAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'DefaultSalesAccountId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesDefaultPurchasesAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'DefaultPurchasesAccountId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesQuoteLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'QuoteLayoutId'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesOrderLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'OrderLayoutId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesDeliveryBillLayoutId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DeliveryBillLayoutId'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesInvoiceLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'InvoiceLayoutId'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableSalesCategoriesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableTaxes: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Taxes'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY Taxes_K1 (Name)'
+      'UNIQUE KEY Taxes_K2 (GroupId,Name)'
+      'CONSTRAINT Taxes_C1 FOREIGN KEY (SalesAccountId) REFERENCES Accounts (Id)'
+      'CONSTRAINT Taxes_C2 FOREIGN KEY (SalesPaidAccountId) REFERENCES Accounts (Id)'
+    )
+    TableOrder = 610
+    Left = 192
+    Top = 400
+    object TableTaxesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableTaxesGroupId: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'GroupId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableTaxesName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableTaxesCode: TStringField
+      DisplayWidth = 3
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 3
+    end
+    object TableTaxesRate: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Rate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableTaxesSalesAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesAccountId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableTaxesSalesPaidAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesPaidAccountId'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableTaxesSalesDefault: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesDefault'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableTaxesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableTaxesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TablePaymentModes: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'PaymentModes'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY PaymentModes_K1 (Name)'
+    )
+    TableOrder = 450
+    Left = 776
+    Top = 280
+    object TablePaymentModesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TablePaymentModesName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TablePaymentModesInvoiceText: TMemoField
+      FieldKind = fkData
+      FieldName = 'InvoiceText'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TablePaymentModesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TablePaymentModesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableTariffs: TGTable
+    Connection = Db
+    SortType = stDescending
+    AutoCalcFields = False
+    ReadOnly = True
+    TableName = 'Tariffs'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY Tariffs_K1 (Name)'
+    )
+    TableOrder = 440
+    Left = 632
+    Top = 280
+    object TableTariffsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableTariffsName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableTariffsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableTariffsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableAreas: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Areas'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY Areas_K1 (Name)'
+      'UNIQUE KEY Areas_K2 (ParentId,Name)'
+    )
+    TableOrder = 410
+    Left = 192
+    Top = 280
+    object TableAreasId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableAreasParentId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ParentId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableAreasName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableAreasDeliveryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'DeliveryId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableAreasUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableAreasUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableSalesInvoiceLines: TGTable
+    Connection = Db
+    TableName = 'SalesInvoiceLines'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY SalesInvoiceLines_K2 (DocLineId)'
+    )
+    TableOrder = 830
+    Left = 568
+    Top = 520
+    object TableSalesInvoiceLinesId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesInvoiceLinesDocLineId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DocLineId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesInvoiceLinesBatch: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Batch'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object TableSalesInvoiceLinesOrderNum: TSmallintField
+      FieldKind = fkData
+      FieldName = 'OrderNum'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesInvoiceLinesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesInvoiceLinesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableUnits: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Units'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+    )
+    TableOrder = 600
+    Left = 72
+    Top = 400
+    object TableUnitsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableUnitsSingular: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'Singular'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object TableUnitsPlural: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'Plural'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object TableUnitsCode: TStringField
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 12
+    end
+    object TableUnitsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableUnitsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableSalesInvoicesMoves: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'SalesInvoicesMoves'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY SalesInvoicesMoves_K1 (MoveId)'
+      'KEY SalesInvoicesMoves_K3 (SalesDocId)'
+      'CONSTRAINT SalesInvoicesMoves_C3 FOREIGN KEY (MoveId) REFERENCES Moves (Id)'
+      'CONSTRAINT SalesInvoicesMoves_C4 FOREIGN KEY (SalesDocId) REFERENCES SalesDocs (Id)'
+    )
+    TableOrder = 840
+    Left = 752
+    Top = 520
+    object TableSalesInvoicesMovesId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesInvoicesMovesMoveId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesInvoicesMovesSalesInvoiceId: TLongintField
+      FieldKind = fkData
+      FieldName = 'SalesInvoiceId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesInvoicesMovesSalesDocId: TLongintField
+      FieldKind = fkData
+      FieldName = 'SalesDocId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesInvoicesMovesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesInvoicesMovesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableSalesCategoriesTaxes: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'SalesCategoriesTaxes'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY SalesCategoriesTaxes_K1 (SalesCategoryId,GroupId)'
+      'CONSTRAINT SalesCategoriesTaxes_C1 FOREIGN KEY (SalesCategoryId) REFERENCES SalesCategories (Id)'
+    )
+    TableOrder = 430
+    Left = 464
+    Top = 280
+    object TableSalesCategoriesId1: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableSalesCategoriesTaxesSalesCategoryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesCategoryId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesTaxesGroupId: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'GroupId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesTaxesApplicable: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Applicable'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesCategoriesTaxesRequired: TSmallintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Required'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesCategoriesTaxesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesCategoriesTaxesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TablePaymentModesDues: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'PaymentModesDues'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY PaymentModesDues_K1 (PaymentModeId,DelayInDays)'
+      'CONSTRAINT PaymentModesDues_C1 FOREIGN KEY (PaymentModeId) REFERENCES PaymentModes (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+    )
+    TableOrder = 460
+    Left = 952
+    Top = 280
+    object TablePaymentModesDuesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TablePaymentModesDuesPaymentModeId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'PaymentModeId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TablePaymentModesDuesPercent: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Percent'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TablePaymentModesDuesDelayInDays: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'DelayInDays'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TablePaymentModesDuesPaymentDay: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'PaymentDay'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TablePaymentModesDuesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TablePaymentModesDuesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableReports: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Reports'
+    Properties.Strings = (
+      'PRIMARY KEY(Id)'
+      'UNIQUE KEY ReportDefinitionsHeaders_K0 (ReportType,DefinitionName)'
+    )
+    TableOrder = 40
+    Left = 672
+    Top = 32
+    object TableReportsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableReportsReportType: TStringField
+      DisplayWidth = 25
+      FieldKind = fkData
+      FieldName = 'ReportType'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 25
+    end
+    object TableReportsName: TStringField
+      DisplayWidth = 100
+      FieldKind = fkData
+      FieldName = 'DefinitionName'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 100
+    end
+    object TableReportsDistribution: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Distribution'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReportsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableReportsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableCustomerDuesPayments: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'CustomerDuesPayments'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY CustomerDuesPayments_K3 (SalesDocDueId,MoveLineId)'
+      'KEY CustomerDuesPayments_K4 (MoveLineId,SalesDocDueId) '
+      'CONSTRAINT CustomerDuesPayments_C3 FOREIGN KEY (SalesDocDueId) REFERENCES SalesDocsDues (Id) ON DELETE CASCADE  ON UPDATE RESTRICT'
+      'CONSTRAINT CustomerDuesPayments_C4 FOREIGN KEY (MoveLineId) REFERENCES MoveLines (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+    )
+    TableOrder = 730
+    Left = 568
+    Top = 456
+    object TableCustomerDuesPaymentsId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCustomerDuesPaymentsDueId: TLongintField
+      DefaultExpression = '0'
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'DueId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCustomerDuesPaymentsSalesDocDueId: TLongintField
+      FieldKind = fkData
+      FieldName = 'SalesDocDueId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerDuesPaymentsMoveLineId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveLineId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableCustomerDuesPaymentsReference: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'Reference'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerDuesPaymentsPaymentMode: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'PaymentMode'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerDuesPaymentsDepositRef: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'DepositRef'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerDuesPaymentsPaymentRef: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'PaymentRef'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerDuesPaymentsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCustomerDuesPaymentsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableProducts: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Products'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY Products_K1 (Code)'
+      'KEY Products_K2 (Name)'
+      'KEY Products_K3 (GroupId,Name)'
+      'CONSTRAINT Products_C1 FOREIGN KEY (GroupId) REFERENCES ProductGroups (Id)'
+    )
+    TableOrder = 630
+    Left = 480
+    Top = 400
+    object TableUnitsId1: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableProductsCode: TStringField
+      DisplayWidth = 12
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 12
+    end
+    object TableProductsName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableProductsGroupId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'GroupId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductsPublicDescription: TMemoField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'PublicDescription'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TableProductsInternalNotes: TMemoField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'InternalNotes'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TableProductsPicture: TMemoField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Picture'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TableProductsStockManaged: TSmallintField
+      DefaultExpression = '0'
+      FieldKind = fkData
+      FieldName = 'StockManaged'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductsSalesUnitId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesUnitId'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductsCoeffStockSales: TLongintField
+      DefaultExpression = '1000'
+      FieldKind = fkData
+      FieldName = 'CoeffStockSales'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductsStockUnitId: TLongintField
+      FieldKind = fkData
+      FieldName = 'StockUnitId'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableProductsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableProductGroups: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'ProductGroups'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY ProductGroups_K1 (Name)'
+      'UNIQUE KEY ProductGroups_K2 (ParentId,Name)'
+    )
+    TableOrder = 620
+    Left = 320
+    Top = 400
+    object TableUnitsId2: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableProductGroupsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableProductGroupsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+    object TableProductGroupsParentId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ParentId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductGroupsName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 35
+    end
+    object TableProductGroupsColor: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Color'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductGroupsPublicDescription: TMemoField
+      FieldKind = fkData
+      FieldName = 'PublicDescription'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TableProductGroupsInternalNotes: TMemoField
+      FieldKind = fkData
+      FieldName = 'InternalNotes'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TableProductGroupsPicture: TMemoField
+      FieldKind = fkData
+      FieldName = 'Picture'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TableProductGroupsStockManaged: TSmallintField
+      DefaultExpression = '0'
+      FieldKind = fkData
+      FieldName = 'StockManaged'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductGroupsSalesUnitId: TLongintField
+      FieldKind = fkData
+      FieldName = 'SalesUnitId'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductGroupsCoeffStockSales: TLongintField
+      DefaultExpression = '1'
+      FieldKind = fkData
+      FieldName = 'CoeffStockSales'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductGroupsStockUnitId: TLongintField
+      FieldKind = fkData
+      FieldName = 'StockUnitId'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+  object TableProductTariffs: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'ProductTariffs'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY ProductTariffs_K1 (TariffId,ProductId)'
+      'UNIQUE KEY ProductTariffs_K2 (ProductId,TariffId)'
+      'CONSTRAINT ProductTariffs_C1 FOREIGN KEY (ProductId) REFERENCES Products (Id) ON DELETE CASCADE'
+      'CONSTRAINT ProductTariffs_C2 FOREIGN KEY (TariffId) REFERENCES Tariffs (Id) ON DELETE CASCADE'
+    )
+    TableOrder = 650
+    Left = 784
+    Top = 400
+    object TableUnitsId3: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableProductTariffsProductId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ProductId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductTariffsTariffId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'TariffId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductTariffsPrice: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Price'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductTariffsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableProductTariffsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableProductSalesAccounts: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'ProductSalesAccounts'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY ProductSalesAccounts_K1 (ProductId,SalesCategoryId,SalesAccountId)'
+      'UNIQUE KEY ProductSalesAccounts_K2 (SalesCategoryId,SalesAccountId,ProductId)'
+      'UNIQUE KEY ProductSalesAccounts_K3 (SalesAccountId,SalesCategoryId,ProductId)'
+      'CONSTRAINT ProductSalesAccounts_C1 FOREIGN KEY (ProductId) REFERENCES Products (Id) ON DELETE CASCADE'
+      'CONSTRAINT ProductSalesAccounts_C2 FOREIGN KEY (SalesCategoryId) REFERENCES SalesCategories (Id) ON DELETE CASCADE'
+    )
+    TableOrder = 750
+    Left = 1016
+    Top = 456
+    object TableUnitsId4: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableProductSalesAccountsProductId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ProductId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductSalesAccountsSalesCategoryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesCategoryId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductSalesAccountsSalesAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesAccountId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductSalesAccountsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableProductSalesAccountsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableProductTaxes: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'ProductTaxes'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY ProductTaxes_K1 (ProductId,SalesCategoryId,GroupId)'
+      'KEY ProductTaxes_K2 (TaxId,ProductId)'
+      'KEY ProductTaxes_K3 (SalesCategoryId)'
+      'CONSTRAINT ProductTaxes_C1 FOREIGN KEY (ProductId) REFERENCES Products (Id) ON DELETE CASCADE'
+      'CONSTRAINT ProductTaxes_C2 FOREIGN KEY (SalesCategoryId) REFERENCES SalesCategories (Id) ON DELETE CASCADE'
+      'CONSTRAINT ProductTaxes_C3 FOREIGN KEY (TaxId) REFERENCES Taxes (Id) ON DELETE CASCADE'
+    )
+    TableOrder = 640
+    Left = 640
+    Top = 400
+    object TableUnitsId5: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableProductTaxesProductId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ProductId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductTaxesSalesCategoryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesCategoryId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductTaxesGroupId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'GroupId'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductTaxesTaxId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'TaxId'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductTaxesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = False
+    end
+    object TableProductTaxesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableJournalsLocks: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'JournalsLocks'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+    )
+    TableOrder = 120
+    Left = 304
+    Top = 88
+    object TableJournalsId1: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableJournalsLocksConnectionId: TStringField
+      DisplayWidth = 180
+      FieldKind = fkData
+      FieldName = 'ConnectionId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 180
+    end
+    object TableJournalsLocksJournalId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'JournalId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableJournalsLocksStartDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'StartDate'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableJournalsLocksEndDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'EndDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableJournalsLocksUsername: TStringField
+      DisplayWidth = 180
+      FieldKind = fkData
+      FieldName = 'Username'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 180
+    end
+    object TableJournalsLocksUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableJournalLocksUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableContacts: TGTable
+    Connection = Db
+    TableName = 'Contacts'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'CONSTRAINT Contacts_C1 FOREIGN KEY (ContactTitleId) REFERENCES ContactTitles (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 510
+    Left = 192
+    Top = 352
+    object TableContactsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableContactsTitleId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ContactTitleId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableContactsFirstName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FirstName'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableContactsMiddleName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'MiddleName'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableContactsLastName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'LastName'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableContactsContactFunction: TStringField
+      FieldKind = fkData
+      FieldName = 'ContactFunction'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableContactsEMail: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'EMail'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableContactsPhone: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Phone'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableContactsFax: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Fax'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableContactsMobilePhone: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'MobilePhone'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object TableContactsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableContactsUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableSalesInvoicesTaxesPayments: TGTable
+    Connection = Db
+    TableName = 'SalesInvoicesTaxesPayments'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'CONSTRAINT SalesInvoicesTaxesPayments_K2 FOREIGN KEY (TaxId) REFERENCES Taxes (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+      'CONSTRAINT SalesInvoicesTaxesPayments_C1 FOREIGN KEY (MoveId) REFERENCES Moves (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+      'KEY SalesInvoicesTaxesPayments_C2 (DocId)'
+      'CONSTRAINT SalesInvoicesTaxesPayments_C3 FOREIGN KEY (DocId) REFERENCES SalesDocs (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 740
+    Left = 800
+    Top = 456
+    object TableSalesInvoicesTaxesPaymentsId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableSalesInvoicesTaxesPaymentsDocId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DocId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesInvoicesTaxesPaymentsTaxId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'TaxId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesInvoicesTaxesPaymentsMoveId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MoveId'
+      Index = 3
+      LookupCache = False
+      Origin = 'MoveId generated'
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesInvoicesTaxesPaymentsUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesInvoicesTaxesPaymentsUpdateUser: TStringField
+      DisplayWidth = 160
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 160
+    end
+  end
+  object TableQuotesLines: TGTable
+    Connection = Db
+    TableName = 'QuotesLines'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY QuotesLines_K2 (DocLineId)'
+    )
+    TableOrder = 800
+    Left = 72
+    Top = 520
+    object TableQuotesLinesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableQuotesLinesDocLineId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DocLineId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableQuotesLinesDeliveryDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'DeliveryDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableQuotesLinesOrderNum: TSmallintField
+      FieldKind = fkData
+      FieldName = 'OrderNum'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableQuotesLinesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableQuotesLinesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableQueries: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Queries'
+    Properties.Strings = (
+      'PRIMARY KEY(Id)'
+      'UNIQUE KEY Queries_K0 (ReportType,Name)'
+    )
+    TableOrder = 30
+    Left = 576
+    Top = 32
+    object TableQueriesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableQueriesReportType: TStringField
+      DisplayWidth = 25
+      FieldKind = fkData
+      FieldName = 'ReportType'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 25
+    end
+    object TableQueriesName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 50
+    end
+    object TableQueriesSqlCode: TMemoField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SqlCode'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      BlobType = ftMemo
+      Transliterate = False
+    end
+    object TableQueriesDistribution: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Distribution'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableQueriesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableQueriesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableOrdersLines: TGTable
+    Connection = Db
+    TableName = 'OrdersLines'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'CONSTRAINT OrdersLines_C1 FOREIGN KEY (DocLineId) REFERENCES SalesDocsLines (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+    )
+    TableOrder = 810
+    Left = 192
+    Top = 528
+    object TableOrdersLinesId: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableOrdersLinesDocLineId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DocLineId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableOrdersLinesDeliveryDate: TDateField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'DeliveryDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableOrdersLinesDeliveryClosed: TSmallintField
+      FieldKind = fkData
+      FieldName = 'DeliveryClosed'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableOrdersLinesUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableOrdersLinesUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableSalesDocs: TGTable
+    Connection = Db
+    TableName = 'SalesDocs'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY SalesDocs_I1 (CustomerId)'
+      'KEY SalesDocs_I2 (TariffId)'
+      'KEY SalesDocs_I3 (PaymentModeId)'
+      'KEY SalesDocs_I4 (AreaId)'
+      'KEY SalesDocs_I5 (CategoryId)'
+      'KEY SalesDocs_K1 (DocDate,CustomerId)'
+      'KEY SalesDocs_K2 (InvoiceCountryId)'
+      'KEY SalesDocs_K3 (DeliveryCountryId)'
+      'CONSTRAINT SalesDocs_C1 FOREIGN KEY (CustomerId) REFERENCES Customers (Id)'
+      'CONSTRAINT SalesDocs_C2 FOREIGN KEY (TariffId) REFERENCES Tariffs (Id)'
+      'CONSTRAINT SalesDocs_C3 FOREIGN KEY (PaymentModeId) REFERENCES PaymentModes (Id)'
+      'CONSTRAINT SalesDocs_C5 FOREIGN KEY (CategoryId) REFERENCES SalesCategories (Id)'
+    )
+    TableOrder = 700
+    Left = 72
+    Top = 456
+    object TableSalesDocsId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsDocType: TSmallintField
+      FieldKind = fkData
+      FieldName = 'DocType'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsDocDate: TDateField
+      FieldKind = fkData
+      FieldName = 'DocDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsDocNumber: TLongintField
+      FieldKind = fkData
+      FieldName = 'DocNumber'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsDocCode: TStringField
+      FieldKind = fkData
+      FieldName = 'DocCode'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+    object TableSalesDocsCustomerId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CustomerId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsCustomerName: TStringField
+      FieldKind = fkData
+      FieldName = 'CustomerName'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsCustomerAccountId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CustomerAccountId'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsInvoiceContactName: TStringField
+      FieldKind = fkData
+      FieldName = 'InvoiceContactName'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsInvoiceAddress1: TStringField
+      FieldKind = fkData
+      FieldName = 'InvoiceAddress1'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsInvoiceAddress2: TStringField
+      FieldKind = fkData
+      FieldName = 'InvoiceAddress2'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsInvoiceCity: TStringField
+      FieldKind = fkData
+      FieldName = 'InvoiceCity'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsInvoicePostCode: TStringField
+      FieldKind = fkData
+      FieldName = 'InvoicePostCode'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsInvoiceCountryId: TLongintField
+      FieldKind = fkData
+      FieldName = 'InvoiceCountryId'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsInvoiceEdiCode: TStringField
+      FieldKind = fkData
+      FieldName = 'InvoiceEdiCode'
+      Index = 14
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+    object TableSalesDocsTariffId: TLongintField
+      FieldKind = fkData
+      FieldName = 'TariffId'
+      Index = 15
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsCategoryId: TLongintField
+      FieldKind = fkData
+      FieldName = 'CategoryId'
+      Index = 16
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsPaymentModeId: TLongintField
+      FieldKind = fkData
+      FieldName = 'PaymentModeId'
+      Index = 17
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsDeliveryAddressId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DeliveryAddressId'
+      Index = 18
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsDeliveryContactName: TStringField
+      FieldKind = fkData
+      FieldName = 'DeliveryContactName'
+      Index = 19
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsDeliveryAddress1: TStringField
+      FieldKind = fkData
+      FieldName = 'DeliveryAddress1'
+      Index = 20
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsDeliveryAddress2: TStringField
+      FieldKind = fkData
+      FieldName = 'DeliveryAddress2'
+      Index = 21
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsDeliveryCity: TStringField
+      FieldKind = fkData
+      FieldName = 'DeliveryCity'
+      Index = 22
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsDeliveryPostCode: TStringField
+      FieldKind = fkData
+      FieldName = 'DeliveryPostCode'
+      Index = 23
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+    object TableSalesDocsDeliveryCountryId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DeliveryCountryId'
+      Index = 24
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsDeliveryEdiCode: TStringField
+      FieldKind = fkData
+      FieldName = 'DeliveryEdiCode'
+      Index = 25
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 80
+    end
+    object TableSalesDocsAreaId: TLongintField
+      FieldKind = fkData
+      FieldName = 'AreaId'
+      Index = 26
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLayoutId: TLongintField
+      FieldKind = fkData
+      FieldName = 'LayoutId'
+      Index = 27
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsValidated: TSmallintField
+      FieldKind = fkData
+      FieldName = 'Validated'
+      Index = 28
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsExternalReference: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'ExternalReference'
+      Index = 29
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object TableSalesDocsEDIChrono: TLongintField
+      FieldKind = fkData
+      FieldName = 'EDIChrono'
+      Index = 30
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsEDIDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'EDIDate'
+      Index = 31
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsUpdateDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 32
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsUpdateUser: TStringField
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 33
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 160
+    end
+  end
+  object TableSalesDocsLines: TGTable
+    Connection = Db
+    TableName = 'SalesDocsLines'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY SalesDocsLines_K1 (DocId,OrderNum)'
+      'CONSTRAINT SalesDocsLines_C1 FOREIGN KEY (DocId) REFERENCES SalesDocs (Id) ON DELETE CASCADE ON UPDATE RESTRICT'
+      'CONSTRAINT SalesDocsLines_C2 FOREIGN KEY (UnitId) REFERENCES Units (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+      'CONSTRAINT SalesDocsLines_C3 FOREIGN KEY (ProductId) REFERENCES Products (Id) ON DELETE RESTRICT ON UPDATE RESTRICT'
+    )
+    TableOrder = 710
+    Left = 192
+    Top = 464
+    object TableSalesDocsLinesId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsLinesDocId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DocId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesOrderNum: TSmallintField
+      FieldKind = fkData
+      FieldName = 'OrderNum'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesRowType: TSmallintField
+      FieldKind = fkData
+      FieldName = 'RowType'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesQuantity: TLongintField
+      FieldKind = fkData
+      FieldName = 'Quantity'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesUnitId: TLongintField
+      FieldKind = fkData
+      FieldName = 'UnitId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesProductId: TLongintField
+      FieldKind = fkData
+      FieldName = 'ProductId'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesDescription: TStringField
+      FieldKind = fkData
+      FieldName = 'Description'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 320
+    end
+    object TableSalesDocsLinesDescription2: TStringField
+      FieldKind = fkData
+      FieldName = 'Description2'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 320
+    end
+    object TableSalesDocsLinesUnitPrice: TLongintField
+      FieldKind = fkData
+      FieldName = 'UnitPrice'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesAccountId: TLongintField
+      FieldKind = fkData
+      FieldName = 'AccountId'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesWarehouseId: TLongintField
+      FieldKind = fkData
+      FieldName = 'WarehouseId'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesUpdateDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesUpdateUser: TStringField
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 160
+    end
+  end
+  object TableSalesDocsLinesTaxes: TGTable
+    Connection = Db
+    TableName = 'SalesDocsLinesTaxes'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'CONSTRAINT SalesDocsLinesTaxes_C1 FOREIGN KEY (LineId) REFERENCES SalesDocsLines (Id) ON DELETE CASCADE'
+      'CONSTRAINT SalesDocsLinesTaxes_C2 FOREIGN KEY (TaxId) REFERENCES Taxes (Id) ON DELETE RESTRICT'
+    )
+    TableOrder = 820
+    Left = 368
+    Top = 520
+    object TableSalesDocsLinesTaxesId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsLinesTaxesLineId: TLongintField
+      FieldKind = fkData
+      FieldName = 'LineId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsLinesTaxesTaxId: TLongintField
+      FieldKind = fkData
+      FieldName = 'TaxId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsLinesTaxesAmount: TLongintField
+      FieldKind = fkData
+      FieldName = 'Amount'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsLinesTaxesUpdateDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsLinesTaxesUpdateUser: TStringField
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 160
+    end
+  end
+  object TableSalesDocsDues: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'SalesDocsDues'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'KEY SalesDocsDues_K1 (DocId,DueDate)'
+      'CONSTRAINT SalesDocsDues_C1 FOREIGN KEY (DocId) REFERENCES SalesDocs (Id) ON DELETE CASCADE'
+    )
+    TableOrder = 720
+    Left = 368
+    Top = 456
+    object TableSalesDocsDuesId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableSalesDocsDuesDocId: TLongintField
+      FieldKind = fkData
+      FieldName = 'DocId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsDuesDueDate: TDateField
+      FieldKind = fkData
+      FieldName = 'DueDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsDuesAmount: TLargeintField
+      FieldKind = fkData
+      FieldName = 'Amount'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsDuesUpdateDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableSalesDocsDuesUpdateUser: TStringField
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 160
+    end
+  end
+  object TableCountryCodes: TGTable
+    Connection = Db
+    SortedFields = 'UserLanguage,CountryCode'
+    AutoCalcFields = False
+    TableName = 'CountryCodes'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY CountryCode_K1 (Code)'
+    )
+    TableOrder = 8
+    Left = 320
+    Top = 32
+    object TableCountriesId1: TAutoIncField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = True
+      Required = True
+    end
+    object TableCountryCodesCode: TStringField
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 8
+    end
+    object TableCountriesUpdateDate1: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCountriesUpdateUser1: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableWarehouses: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'Warehouses'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY Warehouses_K1 (Name)'
+    )
+    TableOrder = 640
+    Left = 488
+    Top = 216
+    object TableWarehousesId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableWarehousesName: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 40
+    end
+    object TableWarehousesUpdateDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableWarehousesUpdateUser: TStringField
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableProductsStocks: TGTable
+    Connection = Db
+    AutoCalcFields = False
+    TableName = 'ProductsStocks'
+    Properties.Strings = (
+      'PRIMARY KEY (Id)'
+      'UNIQUE KEY ProductsStocks_K1 (ProductId,WarehouseId)'
+      'UNIQUE KEY ProductsStocks_K2 (WarehouseId,ProductId)'
+      'CONSTRAINT ProductsStocks_C1 FOREIGN KEY (ProductId) REFERENCES Products (Id)'
+      'CONSTRAINT ProductsStocks_C2 FOREIGN KEY (WarehouseId) REFERENCES Warehouses (Id)'
+    )
+    TableOrder = 650
+    Left = 632
+    Top = 216
+    object TableProductsStocksId: TAutoIncField
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductsStocksProductId: TLongintField
+      FieldKind = fkData
+      FieldName = 'ProductId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductsStocksWarehouseId: TLongintField
+      FieldKind = fkData
+      FieldName = 'WarehouseId'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object TableProductsStocksQty_checked: TLongintField
+      FieldKind = fkData
+      FieldName = 'Qty_checked'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductsStocksDate_checked: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'Date_checked'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductsStocksQty_quoted: TLongintField
+      FieldKind = fkData
+      FieldName = 'Qty_quoted'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductsStocksQty_ordered: TLongintField
+      FieldKind = fkData
+      FieldName = 'Qty_ordered'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductsStocksQty_delivered: TLongintField
+      FieldKind = fkData
+      FieldName = 'Qty_delivered'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductsStocksUpdateDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableProductsStocksUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+  object TableCountriesImport: TGTable
+    Connection = Db
+    SortedFields = 'CountryCode,UserLanguage'
+    AutoCalcFields = False
+    TableName = 'CountriesImport'
+    Properties.Strings = (
+      'UNIQUE KEY CountriesImport_K0 (CountryCode,UserLanguage)'
+    )
+    TableOrder = 6
+    Left = 168
+    Top = 32
+    object TableCountriesImportCountryCode: TStringField
+      FieldKind = fkData
+      FieldName = 'CountryCode'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 8
+    end
+    object TableCountriesImportCountryName: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'CountryName'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 50
+    end
+    object TableCountriesImportUserLanguage: TStringField
+      DisplayWidth = 5
+      FieldKind = fkData
+      FieldName = 'UserLanguage'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 5
+    end
+    object TableCountriesImportUpdateDate: TDateTimeField
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object TableCountriesImportUpdateUser: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'UpdateUser'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 40
+    end
+  end
+end

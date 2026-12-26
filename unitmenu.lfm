@@ -1,0 +1,223 @@
+inherited FormMenu: TFormMenu
+  Left = 590
+  Height = 450
+  Top = 193
+  Width = 723
+  HelpType = htKeyword
+  HelpKeyword = 'Using'
+  Caption = 'FormMenu'
+  ClientHeight = 450
+  ClientWidth = 723
+  Color = clForm
+  Constraints.MinHeight = 450
+  Constraints.MinWidth = 600
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnResize = FormResize
+  OnShow = FormShow
+  Position = poScreenCenter
+  Visible = True
+  object StatusBar: TStatusBar[0]
+    Left = 0
+    Height = 20
+    Top = 430
+    Width = 723
+    Panels = <>
+  end
+  object MainPanel: TGPanel[1]
+    Left = 0
+    Height = 430
+    Top = 0
+    Width = 723
+    Align = alClient
+    TabOrder = 1
+  end
+  object MainMenu: TGPopupMenu[2]
+    Left = 336
+    Top = 80
+    object MenuItemParameters: TMenuItem
+      Caption = 'Parameters'
+      OnClick = MainMenuClicked
+      Left = 65512
+      Top = 65528
+      object MenuItemLanguage: TMenuItem
+        Caption = 'Language'
+        OnClick = MenuItemLanguageClick
+      end
+      object MenuItemDatabase: TMenuItem
+        Caption = 'Database'
+        OnClick = MenuItemDatabaseClick
+      end
+      object MenuItemUsers: TMenuItem
+        Caption = 'Users'
+        OnClick = MenuItemUsersClick
+      end
+      object MenuItemImport: TMenuItem
+        Caption = 'Import data'
+        OnClick = MenuItemImportClick
+      end
+      object MenuItemCountries: TMenuItem
+        Caption = 'Countries'
+        OnClick = MenuItemCountriesClick
+      end
+      object MenuItemContactTitles: TMenuItem
+        Caption = 'ContactTitles'
+        OnClick = MenuItemContactTitlesClick
+      end
+      object MenuItemCompany: TMenuItem
+        Caption = 'Company'
+        OnClick = MenuItemCompanyClick
+      end
+      object MenuItemExit: TMenuItem
+        Caption = 'Exit'
+        OnClick = MenuItemExitClick
+      end
+    end
+    object MenuItemAccounting: TMenuItem
+      Caption = 'Accounting'
+      OnClick = MainMenuClicked
+      object MenuItemAccountingEntry: TMenuItem
+        Caption = 'Accounting entry'
+        ShortCut = 16497
+        OnClick = MenuItemAccountingEntryClick
+      end
+      object MenuItemBankStatements: TMenuItem
+        Caption = 'BankStatements'
+        OnClick = MenuItemBankStatementsClick
+      end
+      object MenuItemReconcile: TMenuItem
+        Caption = 'Reconcile'
+        OnClick = MenuItemReconcileClick
+      end
+      object MenuItemGeneralLedger: TMenuItem
+        Caption = 'General Ledger'
+        OnClick = MenuItemGeneralLedgerClick
+      end
+      object MenuItemJournal: TMenuItem
+        Caption = 'Journal'
+        OnClick = MenuItemJournalClick
+      end
+      object MenuItemBalance: TMenuItem
+        Caption = 'Balance'
+        OnClick = MenuItemBalanceClick
+      end
+      object MenuItemBalanceSheet: TMenuItem
+        Caption = 'BalanceSheet'
+        OnClick = MenuItemBalanceSheetClick
+      end
+      object MenuItemAccountingExport: TMenuItem
+        Caption = 'AccountingExport'
+        OnClick = MenuItemAccountingExportClick
+      end
+      object MenuItemBalanceExport: TMenuItem
+        Caption = 'BalanceExport'
+        OnClick = MenuItemBalanceExportClick
+      end
+      object MenuItemTemplates: TMenuItem
+        Caption = 'Templates'
+        OnClick = MenuItemTemplatesClick
+      end
+      object MenuItemAccounts: TMenuItem
+        Caption = 'Accounts'
+        OnClick = MenuItemAccountsClick
+      end
+      object MenuItemJournals: TMenuItem
+        Caption = 'Journals'
+        OnClick = MenuItemJournalsClick
+      end
+      object MenuItemFiscalYears: TMenuItem
+        Caption = 'FiscalYears'
+        OnClick = MenuItemFiscalYearsClick
+      end
+    end
+    object MenuItemProducts: TMenuItem
+      Caption = 'Products'
+      OnClick = MainMenuClicked
+      object MenuItemProductsProducts: TMenuItem
+        Caption = 'Products'
+        OnClick = MenuItemProductsProductsClick
+      end
+      object MenuItemInventory: TMenuItem
+        Caption = 'Inventory'
+        OnClick = MenuItemInventoryClick
+      end
+      object MenuItemProductGroups: TMenuItem
+        Caption = 'ProductGroups'
+        OnClick = MenuItemProductGroupsClick
+      end
+      object MenuItemUnits: TMenuItem
+        Caption = 'Units'
+        OnClick = MenuItemUnitsClick
+      end
+      object MenuItemWarehouses: TMenuItem
+        Caption = 'Warehouses'
+        OnClick = MenuItemWarehousesClick
+      end
+    end
+    object MenuItemSales: TMenuItem
+      Caption = 'Sales'
+      OnClick = MainMenuClicked
+      object MenuItemQuotes: TMenuItem
+        Caption = 'Quotes'
+        OnClick = MenuItemQuotesClick
+      end
+      object MenuItemOrders: TMenuItem
+        Caption = 'Orders'
+        OnClick = MenuItemOrdersClick
+      end
+      object MenuItemDeliveryBills: TMenuItem
+        Caption = 'DeliveryBills'
+        OnClick = MenuItemDeliveryBillsClick
+      end
+      object MenuItemInvoices: TMenuItem
+        Caption = 'Invoices'
+        OnClick = MenuItemInvoicesClick
+      end
+      object MenuItemCustomers: TMenuItem
+        Caption = 'Customers'
+        OnClick = MenuItemCustomersClick
+      end
+      object MenuItemCustomerPayments: TMenuItem
+        Caption = 'CustomerPayments'
+        OnClick = MenuItemCustomerPaymentsClick
+      end
+      object MenuItemCustomerGroups: TMenuItem
+        Caption = 'CustomerGroups'
+        OnClick = MenuItemCustomerGroupsClick
+      end
+      object MenuItemTaxes: TMenuItem
+        Caption = 'Taxes'
+        OnClick = MenuItemTaxesClick
+      end
+      object MenuItemTariffs: TMenuItem
+        Caption = 'Tariffs'
+        OnClick = MenuItemTariffsClick
+      end
+      object MenuItemSalesCategories: TMenuItem
+        Caption = 'SalesCategories'
+        OnClick = MenuItemSalesCategoriesClick
+      end
+      object MenuItemPaymentModes: TMenuItem
+        Caption = 'PaymentModes'
+        OnClick = MenuItemPaymentModesClick
+      end
+      object MenuItemAreas: TMenuItem
+        Caption = 'Areas'
+        OnClick = MenuItemAreasClick
+      end
+    end
+    object MenuItemHelp: TMenuItem
+      Caption = 'Help'
+      OnClick = MainMenuClicked
+      object MenuItemOnLineHelp: TMenuItem
+        Caption = 'On Line Help'
+        OnClick = MenuItemOnLineHelpClick
+      end
+      object MenuItemAbout: TMenuItem
+        Caption = 'About'
+        OnClick = MenuItemAboutClick
+      end
+    end
+  end
+end

@@ -1,0 +1,113 @@
+inherited FormFiscalPeriod: TFormFiscalPeriod
+  Left = 478
+  Height = 280
+  Top = 238
+  Width = 450
+  HelpType = htKeyword
+  HelpKeyword = 'Periods'
+  Caption = 'FiscalPeriod'
+  ClientHeight = 280
+  ClientWidth = 450
+  Constraints.MinHeight = 280
+  Constraints.MinWidth = 450
+  OnCloseQuery = FormCloseQuery
+  OnShow = FormShow
+  Position = poOwnerFormCenter
+  object PanelBottom: TGPanel[0]
+    Left = 0
+    Height = 38
+    Top = 242
+    Width = 450
+    Align = alBottom
+    TabOrder = 0
+    object BtnSave: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 297
+      Height = 30
+      Top = -1
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      ModalResult = 6
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnSave
+      Left = 142
+      Height = 30
+      Top = -1
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 5
+      Cancel = True
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+  object EntryPanel: TGEntryPanel[1]
+    Left = 0
+    Height = 242
+    Top = 0
+    Width = 450
+    AutoSize = False
+    Table = DataModule1.TableFiscalYears
+    TabOrder = 1
+    object EditStartDate: TGDateEdit
+      Left = 6
+      Height = 28
+      Top = 8
+      Width = 441
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 5
+      BorderSpacing.Around = 3
+      Caption = 'StartDate'
+      CaptionWidth = 200
+      NoCaption = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 0
+    end
+    object EditEndDate: TGDateEdit
+      Left = 6
+      Height = 26
+      Top = 42
+      Width = 441
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Around = 3
+      Caption = 'EndDate'
+      CaptionWidth = 200
+      NoCaption = False
+      OnChange = EditChange
+      ReadOnly = False
+      TabOrder = 1
+    end
+    object EditActive: TGCheckBox
+      Left = 6
+      Height = 27
+      Top = 74
+      Width = 441
+      Align = alTop
+      BorderSpacing.Left = 3
+      BorderSpacing.Top = 3
+      BorderSpacing.Around = 3
+      Caption = 'EditActive'
+      CaptionWidth = 200
+      OnChange = EditChange
+      TabOrder = 2
+      Checked = False
+      State = cbUnchecked
+      AllowGrayed = False
+      NoDbLink = False
+    end
+  end
+end

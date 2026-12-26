@@ -1,0 +1,32 @@
+object FormSplash: TFormSplash
+  Cursor = crHourGlass
+  Left = 409
+  Height = 80
+  Top = 244
+  Width = 565
+  BorderIcons = []
+  BorderWidth = 1
+  Caption = 'FormSplash'
+  ClientHeight = 80
+  ClientWidth = 565
+  KeyPreview = True
+  OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  Position = poOwnerFormCenter
+  ShowInTaskBar = stNever
+  LCLVersion = '1.6.0.4'
+  object LabelInfo: TLabel
+    Left = 1
+    Height = 78
+    Top = 1
+    Width = 563
+    Align = alClient
+    Alignment = taCenter
+    AutoSize = False
+    Color = clDefault
+    Layout = tlCenter
+    ShowAccelChar = False
+    Transparent = False
+    WordWrap = True
+  end
+end

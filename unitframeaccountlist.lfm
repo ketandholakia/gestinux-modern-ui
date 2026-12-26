@@ -1,0 +1,34 @@
+object FrameAccountList: TFrameAccountList
+  Left = 0
+  Height = 30
+  Top = 0
+  Width = 601
+  AutoSize = True
+  ClientHeight = 30
+  ClientWidth = 601
+  Constraints.MaxHeight = 30
+  Constraints.MinHeight = 30
+  Constraints.MinWidth = 350
+  ParentShowHint = False
+  ShowHint = True
+  TabOrder = 0
+  DesignLeft = 646
+  DesignTop = 317
+  object EditAccounts: TGEditButton
+    AnchorSideRight.Side = asrBottom
+    Left = 3
+    Height = 26
+    Top = 3
+    Width = 595
+    BorderSpacing.Around = 3
+    Caption = 'Accounts'
+    CaptionWidth = 180
+    Id = 0
+    MaxLength = 0
+    OnButtonClick = EditAccountsButtonClick
+    OnChange = EditAccountsChange
+    ReadOnly = True
+    TabOrder = 0
+    Visible = True
+  end
+end

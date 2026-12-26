@@ -1,0 +1,230 @@
+inherited FormTaxes: TFormTaxes
+  Left = 666
+  Height = 249
+  Top = 274
+  Width = 493
+  HelpType = htKeyword
+  HelpKeyword = 'Taxes'
+  ActiveControl = Panel1
+  Caption = 'Taxes'
+  ClientHeight = 249
+  ClientWidth = 493
+  Constraints.MinHeight = 200
+  Constraints.MinWidth = 400
+  OnShow = FormShow
+  object Grid: TGDbGrid[0]
+    Left = 0
+    Height = 199
+    Top = 50
+    Width = 493
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        ButtonStyle = cbsPickList
+        PickList.Strings = (
+          'V.A.T'
+          'Parafiscal'
+        )
+        Title.Caption = 'Group'
+        Width = 53
+        FieldName = 'GroupId'
+      end    
+      item
+        Title.Caption = 'Name'
+        Width = 50
+        FieldName = 'Name'
+      end    
+      item
+        Title.Caption = 'Code'
+        Width = 46
+        FieldName = 'Code'
+      end    
+      item
+        Alignment = taRightJustify
+        Title.Caption = 'Rate'
+        Width = 42
+        FieldName = 'Rate'
+      end    
+      item
+        ButtonStyle = cbsButton
+        Title.Caption = 'Account'
+        Width = 65
+        FieldName = 'SalesAccount'
+      end    
+      item
+        Title.Caption = 'SalesPaidAccount'
+        FieldName = 'SalesPaidAccount'
+      end    
+      item
+        ButtonStyle = cbsCheckboxColumn
+        Title.Caption = 'SalesDefault'
+        FieldName = 'SalesDefault'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    TabOrder = 0
+    OnDblClick = GridDblClick
+  end
+  object Panel1: TGPanel[1]
+    Left = 0
+    Height = 50
+    Top = 0
+    Width = 493
+    Align = alTop
+    TabOrder = 1
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 48
+      Top = 1
+      Width = 491
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object DatasourceTaxes: TDataSource[2]
+    DataSet = DataModule1.TableTaxes
+    left = 512
+    top = 8
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT '
+      '  T.Id,'
+      '  T.GroupId,'
+      '  T.Name,'
+      '  T.Code,'
+      '  T.Rate,'
+      '  A.Id as SalesAccountId, '
+      '  A.Account as SalesAccount,'
+      '  AP.Id as SalesPaidAccountId, '
+      '  AP.Account as SalesPaidAccount,'
+      '  T.SalesDefault'
+      '  FROM Taxes T'
+      ' LEFT OUTER JOIN Accounts A ON A.Id = T.SalesAccountId'
+      ' LEFT OUTER JOIN Accounts AP ON AP.Id = T.SalesPaidAccountId'
+      'ORDER BY T.GroupId,T.Name'
+    )
+    Params = <>
+    left = 88
+    top = 112
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryGroupId: TSmallintField
+      Alignment = taLeftJustify
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'GroupId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      OnGetText = QueryGroupIdGetText
+    end
+    object QueryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryCode: TStringField
+      DisplayWidth = 3
+      FieldKind = fkData
+      FieldName = 'Code'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 3
+    end
+    object QueryRate: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Rate'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      OnGetText = QueryRateGetText
+    end
+    object QuerySalesAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesAccountId'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QuerySalesAccount: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesAccount'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object QuerySalesPaidAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesPaidAccountId'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QuerySalesPaidAccount: TStringField
+      DisplayWidth = 40
+      FieldKind = fkData
+      FieldName = 'SalesPaidAccount'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 40
+    end
+    object QuerySalesDefault: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesDefault'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+  end
+  object Datasource: TDataSource[4]
+    DataSet = Query
+    left = 224
+    top = 112
+  end
+end

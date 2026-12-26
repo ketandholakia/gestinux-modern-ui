@@ -1,0 +1,468 @@
+inherited FormCustomers: TFormCustomers
+  Left = 688
+  Height = 328
+  Top = 168
+  Width = 830
+  HelpType = htKeyword
+  HelpKeyword = 'Customers'
+  ActiveControl = PanelTop
+  Caption = 'Customers'
+  ClientHeight = 328
+  ClientWidth = 830
+  OnShow = FormShow
+  object PanelTop: TGPanel[0]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 830
+    Align = alTop
+    TabOrder = 0
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 38
+      Top = 1
+      Width = 828
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = BtnNewClick
+      OnClickEdit = BtnEditClick
+      OnClickDelete = BtnDeleteClick
+      Datasource = DatasourceCustomers
+    end
+  end
+  object Grid: TGDbGrid[1]
+    Left = 0
+    Height = 288
+    Top = 40
+    Width = 830
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        ButtonStyle = cbsNone
+        Title.Caption = 'Id'
+        FieldName = 'AccountCode'
+      end    
+      item
+        Title.Caption = 'CustomerName'
+        FieldName = 'Name'
+      end    
+      item
+        Title.Caption = 'City'
+        FieldName = 'City'
+      end    
+      item
+        Title.Caption = 'PostCode'
+        FieldName = 'PostCode'
+      end    
+      item
+        Title.Caption = 'FirstName'
+        FieldName = 'FirstName'
+      end    
+      item
+        Title.Caption = 'MiddleName'
+        FieldName = 'MiddleName'
+      end    
+      item
+        Title.Caption = 'LastName'
+        FieldName = 'LastName'
+      end    
+      item
+        Title.Caption = 'GroupName'
+        FieldName = 'GroupName'
+      end    
+      item
+        Title.Caption = 'PaymentModeName'
+        FieldName = 'PaymentModeName'
+      end    
+      item
+        Title.Caption = 'QuotesLayoutName'
+        FieldName = 'QuotesLayoutName'
+      end    
+      item
+        Title.Caption = 'SalesInvoicesLayoutName'
+        FieldName = 'SalesInvoicesLayoutName'
+      end    
+      item
+        ButtonStyle = cbsNone
+        Title.Caption = 'UpdateDate'
+        FieldName = 'UpdateDate'
+      end>
+    DataSource = DatasourceCustomers
+    FixedCols = 0
+    TabOrder = 1
+    OnDblClick = GridDblClick
+  end
+  object DatasourceCustomers: TDataSource[2]
+    DataSet = Query
+    left = 592
+    top = 112
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    SQL.Strings = (
+      'SELECT '
+      'C.Id, '
+      'C.Name,'
+      'AC.Id as AccountId,'
+      'AC.Account as AccountCode,'
+      'C.MainAddressId,'
+      'C.MainDeliveryAddressId,'
+      'C.MainContactId,'
+      'C.MainDeliveryContactId,'
+      'CG.Id as GroupId,'
+      'CG.Name as GroupName,'
+      'SC.Id as SalesCategoryId,'
+      'SC.Name as SalesCategoryName,'
+      'C.LockedAccount,'
+      'C.InvoicingSchedule,'
+      'TR.Id as TariffId,'
+      'TR.Name as TariffName,'
+      'PM.Id as PaymentModeId,'
+      'PM.Name as PaymentModeName,'
+      'QRL.Id as QuotesLayoutId,'
+      'QRL.LayoutName as QuotesLayoutName,'
+      'ORL.Id as OrdersLayoutId,'
+      'ORL.LayoutName as OrdersLayoutName,'
+      'IRL.Id as SalesInvoicesLayoutId,'
+      'IRL.LayoutName as SalesInvoicesLayoutName,'
+      'CA.PostCode,'
+      'CA.City,'
+      'CT.FirstName,'
+      'CT.MiddleName,'
+      'CT.LastName,'
+      'C.UpdateDate'
+      'FROM Customers C'
+      'LEFT OUTER JOIN Accounts AC ON AC.Id=C.AccountId'
+      'LEFT OUTER JOIN CustomerAddresses CA ON CA.Id=C.MainAddressId'
+      'LEFT OUTER JOIN Contacts CT ON CT.Id=C.MainContactId'
+      'LEFT OUTER JOIN CustomerGroups CG ON CG.Id=C.GroupId'
+      'LEFT OUTER JOIN SalesCategories SC ON SC.Id=C.SalesCategoryId'
+      'LEFT OUTER JOIN Tariffs TR ON TR.Id=C.TariffId'
+      'LEFT OUTER JOIN PaymentModes PM ON PM.Id=C.PaymentModeId'
+      'LEFT OUTER JOIN ReportLayouts QRL ON QRL.Id = C.QuoteLayoutId'
+      'LEFT OUTER JOIN ReportLayouts IRL ON IRL.Id = C.InvoiceLayoutId'
+      'LEFT OUTER JOIN ReportLayouts ORL ON ORL.Id = C.OrderLayoutId'
+      'ORDER BY C.Name,AC.Account'
+    )
+    Params = <>
+    left = 448
+    top = 112
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Name'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryPostCode: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'PostCode'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCity: TStringField
+      DisplayWidth = 30
+      FieldKind = fkData
+      FieldName = 'City'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 30
+    end
+    object QueryLastName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'LastName'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryUpdateDate: TDateTimeField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'UpdateDate'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryFirstName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FirstName'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryMiddleName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'MiddleName'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryGroupId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'GroupId'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryGroupName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'GroupName'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryAccountId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AccountId'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryAccountCode: TStringField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'AccountCode'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 10
+    end
+    object QueryMainAddressId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainAddressId'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryMainDeliveryAddressId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainDeliveryAddressId'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryMainContactId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainContactId'
+      Index = 14
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryMainDeliveryContactId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainDeliveryContactId'
+      Index = 15
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QuerySalesCategoryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesCategoryId'
+      Index = 16
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QuerySalesCategoryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'SalesCategoryName'
+      Index = 17
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryLockedAccount: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'LockedAccount'
+      Index = 18
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryInvoicingSchedule: TSmallintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'InvoicingSchedule'
+      Index = 19
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryTariffId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'TariffId'
+      Index = 20
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryTariffName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'TariffName'
+      Index = 21
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryPaymentModeId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'PaymentModeId'
+      Index = 22
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryPaymentModeName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'PaymentModeName'
+      Index = 23
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryQuotesLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'QuotesLayoutId'
+      Index = 24
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryQuotesLayoutName: TStringField
+      DisplayWidth = 400
+      FieldKind = fkData
+      FieldName = 'QuotesLayoutName'
+      Index = 25
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      OnGetText = QueryLayoutNameGetText
+      Size = 400
+    end
+    object QueryOrdersLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'OrdersLayoutId'
+      Index = 26
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryOrdersLayoutName: TStringField
+      DisplayWidth = 400
+      FieldKind = fkData
+      FieldName = 'OrdersLayoutName'
+      Index = 27
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      Size = 400
+    end
+    object QuerySalesInvoicesLayoutId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'SalesInvoicesLayoutId'
+      Index = 28
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QuerySalesInvoicesLayoutName: TStringField
+      DisplayWidth = 400
+      FieldKind = fkData
+      FieldName = 'SalesInvoicesLayoutName'
+      Index = 29
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+      OnGetText = QueryLayoutNameGetText
+      Size = 400
+    end
+  end
+end

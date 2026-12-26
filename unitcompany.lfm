@@ -1,0 +1,864 @@
+inherited FormCompany: TFormCompany
+  Left = 860
+  Height = 430
+  Top = 287
+  Width = 738
+  HelpType = htKeyword
+  HelpKeyword = 'Company'
+  Caption = 'Company'
+  ClientHeight = 430
+  ClientWidth = 738
+  Constraints.MinHeight = 420
+  Constraints.MinWidth = 550
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  ParentFont = True
+  object PageControl: TGPageControl[0]
+    Left = 0
+    Height = 380
+    Top = 0
+    Width = 738
+    Align = alClient
+    TabIndex = 5
+    TabOrder = 0
+    object TabSheetAddress: TTabSheet
+      Caption = 'Address'
+      ClientHeight = 345
+      ClientWidth = 732
+      object EntryPanelAddress: TGEntryPanel
+        Left = 0
+        Height = 345
+        Top = 0
+        Width = 732
+        AutoSize = False
+        Table = DataModule1.TableCompany
+        TabOrder = 0
+        object EditFullCompanyName: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = TabSheetAddress
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 13
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 10
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'CompanyName'
+          CaptionWidth = 180
+          MaxLength = 35
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 0
+        end
+        object EditAddress1: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditFullCompanyName
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 45
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'Address1'
+          CaptionWidth = 180
+          MaxLength = 35
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 1
+        end
+        object EditAddress2: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditAddress1
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 77
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'EditAddress2'
+          CaptionWidth = 180
+          MaxLength = 35
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 2
+        end
+        object EditCity: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditAddress2
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 109
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'City'
+          CaptionWidth = 180
+          MaxLength = 35
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 3
+        end
+        object EditPostCode: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditCity
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 141
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'PostCode'
+          CaptionWidth = 180
+          MaxLength = 20
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 4
+        end
+        object EditCountry: TGEditButton
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditPostCode
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 173
+          Width = 720
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'EditCountry'
+          CaptionWidth = 180
+          Id = 0
+          MaxLength = 0
+          OnButtonClick = BtnSelectCountryClick
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 5
+          Visible = True
+        end
+        object EditFiscalIdentification1: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditCountry
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 212
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 10
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'FiscalIdentification1'
+          CaptionWidth = 180
+          MaxLength = 35
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 6
+        end
+        object EditFiscalIdentification2: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditFiscalIdentification1
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 244
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'FiscalIdentification2'
+          CaptionWidth = 180
+          MaxLength = 35
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 7
+        end
+        object EditEmail: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditFiscalIdentification2
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 283
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 10
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'Email'
+          CaptionWidth = 180
+          MaxLength = 50
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 8
+        end
+        object EditPhone: TGEdit
+          AnchorSideLeft.Control = TabSheetAddress
+          AnchorSideTop.Control = EditEmail
+          AnchorSideTop.Side = asrBottom
+          AnchorSideRight.Control = TabSheetAddress
+          AnchorSideRight.Side = asrBottom
+          Left = 6
+          Height = 26
+          Top = 315
+          Width = 720
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'Phone'
+          CaptionWidth = 180
+          MaxLength = 35
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 9
+        end
+      end
+    end
+    object TabSheetNumbering: TTabSheet
+      Caption = 'Numbering'
+      ClientHeight = 345
+      ClientWidth = 732
+      object PanelNumbering: TGEntryPanel
+        Left = 0
+        Height = 342
+        Top = 0
+        Width = 730
+        AutoSize = False
+        TabOrder = 0
+        object GridEncoding: TGGrid
+          Left = 0
+          Height = 342
+          Top = 0
+          Width = 730
+          Align = alClient
+          Columns = <          
+            item
+              ReadOnly = True
+              Title.Caption = 'DocumentType'
+              Width = 150
+            end          
+            item
+              Font.Style = [fsBold]
+              Title.Caption = 'Encoding'
+              Width = 200
+            end          
+            item
+              Font.Style = [fsBold]
+              MinSize = 200
+              Title.Caption = 'NextNumber'
+              Width = 100
+            end          
+            item
+              ReadOnly = True
+              Title.Caption = 'Result'
+            end>
+          FixedCols = 0
+          Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goEditing, goTabs, goAlwaysShowEditor, goSmoothScroll]
+          TabOrder = 0
+          OnValidateEntry = GridEncodingValidateEntry
+          OnGetCellEditable = GridEncodingGetCellEditable
+          OnGetRowDeletable = GridEncodingGetRowDeletable
+        end
+      end
+    end
+    object TabSheetAccounting: TTabSheet
+      Caption = 'Accounting'
+      ClientHeight = 345
+      ClientWidth = 732
+      object EntryPanelAccounting: TGEntryPanel
+        Left = 0
+        Height = 342
+        Top = 0
+        Width = 730
+        AutoSize = False
+        Table = DataModule1.TableCompany
+        TabOrder = 0
+        object EditReconciliationRegulJournal: TGEditButton
+          Left = 3
+          Height = 26
+          Top = 26
+          Width = 724
+          BorderSpacing.Around = 3
+          Caption = 'Journal'
+          CaptionWidth = 300
+          Id = 0
+          MaxLength = 0
+          OnButtonClick = EditReconciliationRegulJournalButtonClick
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 0
+          Visible = True
+        end
+        object EditReconciliationRegulDebitAccount: TGEditButton
+          Left = 3
+          Height = 26
+          Top = 55
+          Width = 724
+          BorderSpacing.Around = 3
+          Caption = 'ReconciliationRegulDebitAccount'
+          CaptionWidth = 300
+          Id = 0
+          MaxLength = 0
+          OnButtonClick = EditReconciliationRegulDebitAccountButtonClick
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 1
+          Visible = True
+        end
+        object EditReconciliationRegulCreditAccount: TGEditButton
+          Left = 3
+          Height = 26
+          Top = 84
+          Width = 724
+          BorderSpacing.Around = 3
+          Caption = 'ReconciliationRegulCreditAccount'
+          CaptionWidth = 300
+          Id = 0
+          MaxLength = 0
+          OnButtonClick = EditReconciliationRegulDebitAccountButtonClick
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 2
+          Visible = True
+        end
+        object EditReconciliationRegulMax: TGEdit
+          Left = 3
+          Height = 26
+          Top = 113
+          Width = 724
+          Align = alTop
+          BorderSpacing.Around = 3
+          Caption = 'ReconciliationRegulMax'
+          CaptionWidth = 300
+          MaxLength = 10
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          OnDbToDisplay = EditReconciliationRegulMaxDbToDisplay
+          OnEntryToSql = EditReconciliationRegulMaxEntryToSql
+          ReadOnly = False
+          TabOrder = 3
+        end
+        object LabelReconciliationRegularisation: TGLabel
+          Left = 0
+          Height = 23
+          Top = 0
+          Width = 730
+          Caption = 'ReconciliationRegularisation'
+          Font.Style = [fsBold]
+        end
+        object EditDefaultCurrency: TGEdit
+          Left = 3
+          Height = 26
+          Top = 183
+          Width = 724
+          Align = alTop
+          BorderSpacing.Top = 15
+          BorderSpacing.Around = 3
+          Caption = 'DefaultCurrency'
+          CaptionWidth = 300
+          CharCase = ecUppercase
+          MaxLength = 3
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 4
+        end
+        object LabelCurrencies: TGLabel
+          Left = 0
+          Height = 23
+          Top = 142
+          Width = 730
+          Caption = 'Currencies'
+          Font.Style = [fsBold]
+        end
+      end
+    end
+    object TabSheetEDI: TTabSheet
+      Caption = 'EDI'
+      ClientHeight = 345
+      ClientWidth = 732
+      object EntryPanelEDI: TGEntryPanel
+        Left = 0
+        Height = 339
+        Top = 0
+        Width = 734
+        AutoSize = False
+        Table = DataModule1.TableCompany
+        TabOrder = 0
+        object EditEDIChrono: TGSpinEdit
+          Left = 3
+          Height = 26
+          Top = 3
+          Width = 728
+          Align = alTop
+          BorderSpacing.Around = 3
+          Caption = 'EditEDIChrono'
+          CaptionWidth = 250
+          Increment = 1
+          MaxValue = 32767
+          MinValue = 0
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 0
+          Value = 0
+        end
+        object EditEDICompanyCode: TGEdit
+          Left = 3
+          Height = 26
+          Top = 32
+          Width = 728
+          Align = alTop
+          BorderSpacing.Around = 3
+          Caption = 'EDICompanyCode'
+          CaptionWidth = 250
+          CharCase = ecUppercase
+          MaxLength = 20
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 1
+        end
+        object EditEDISellerCode: TGEdit
+          Left = 3
+          Height = 26
+          Top = 61
+          Width = 728
+          Align = alTop
+          BorderSpacing.Around = 3
+          Caption = 'EDISellerCode'
+          CaptionWidth = 250
+          CharCase = ecUppercase
+          MaxLength = 20
+          Password = False
+          NoDbLink = False
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 2
+        end
+        object EditEDIExportFolder: TGFolderEdit
+          Left = 3
+          Height = 26
+          Top = 90
+          Width = 728
+          BorderSpacing.Around = 3
+          Caption = 'EDIExportFolder'
+          CaptionWidth = 250
+          DirectInput = True
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 3
+          Visible = True
+        end
+        object EditEDIImportErrorFolder: TGFolderEdit
+          Left = 3
+          Height = 26
+          Top = 177
+          Width = 728
+          BorderSpacing.Around = 3
+          Caption = 'EDIImportErrorFolder'
+          CaptionWidth = 250
+          DirectInput = True
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 6
+          Visible = True
+        end
+        object EditEDIImportProcessedFolder: TGFolderEdit
+          Left = 3
+          Height = 26
+          Top = 148
+          Width = 728
+          BorderSpacing.Around = 3
+          Caption = 'EDIImportProcessedFolder'
+          CaptionWidth = 250
+          DirectInput = True
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 5
+          Visible = True
+        end
+        object EditEDIImportToProcessFolder: TGFolderEdit
+          Left = 3
+          Height = 26
+          Top = 119
+          Width = 728
+          BorderSpacing.Around = 3
+          Caption = 'EditEDIImportToProcessFolder'
+          CaptionWidth = 250
+          DirectInput = True
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 4
+          Visible = True
+        end
+      end
+    end
+    object TabSheetStock: TTabSheet
+      Caption = 'Stock'
+      ClientHeight = 345
+      ClientWidth = 732
+      object EntryPanelStock: TGEntryPanel
+        Left = 0
+        Height = 339
+        Top = 0
+        Width = 734
+        AutoSize = False
+        Table = DataModule1.TableCompany
+        TabOrder = 0
+        object EditStockEntryMode: TGComboBox
+          AnchorSideLeft.Control = TabSheetStock
+          AnchorSideTop.Control = TabSheetStock
+          Left = 6
+          Height = 26
+          Top = 23
+          Width = 722
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 20
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'StockEntryMode'
+          CaptionWidth = 400
+          OnChange = EditChange
+          TabOrder = 0
+          ItemIndex = -1
+          Sorted = False
+          Items.Strings = (
+            '0'
+            '1'
+          )
+        end
+        object EditProductCodeLength: TGSpinEdit
+          AnchorSideLeft.Control = TabSheetStock
+          AnchorSideRight.Control = TabSheetStock
+          Left = 6
+          Height = 26
+          Top = 55
+          Width = 722
+          Align = alTop
+          BorderSpacing.Left = 3
+          BorderSpacing.Top = 3
+          BorderSpacing.Right = 3
+          BorderSpacing.Around = 3
+          Caption = 'ProductCodeLength'
+          CaptionWidth = 400
+          Increment = 1
+          MaxValue = 20
+          MinValue = 0
+          OnChange = EditChange
+          ReadOnly = False
+          TabOrder = 1
+          Value = 0
+        end
+      end
+    end
+    object TabSheetInformations: TTabSheet
+      Caption = 'Informations'
+      ClientHeight = 345
+      ClientWidth = 732
+      object MemoInformations: TGMemo
+        Left = 3
+        Height = 339
+        Top = 3
+        Width = 726
+        Align = alClient
+        BorderSpacing.Around = 3
+        Caption = 'Informations'
+        CaptionWidth = 1
+        MaxLength = 0
+        NoCaption = True
+        ParentColor = False
+        ReadOnly = True
+        TabOrder = 0
+        Visible = True
+      end
+    end
+  end
+  object PanelBottom: TGPanel[1]
+    Left = 0
+    Height = 50
+    Top = 380
+    Width = 738
+    Align = alBottom
+    TabOrder = 1
+    object BtnSave: TGButton
+      AnchorSideRight.Control = PanelBottom
+      AnchorSideRight.Side = asrBottom
+      Left = 585
+      Height = 30
+      Top = 8
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Caption = '&Save'
+      Default = True
+      Kind = bkYes
+      OnClick = BtnSaveClick
+      TabOrder = 0
+    end
+    object BtnCancel: TGButton
+      AnchorSideRight.Control = BtnSave
+      Left = 432
+      Height = 30
+      Top = 9
+      Width = 150
+      Anchors = [akTop, akRight]
+      BorderSpacing.Right = 3
+      Cancel = True
+      Caption = 'Cancel'
+      Kind = bkCancel
+      ModalResult = 2
+      TabOrder = 1
+    end
+  end
+  object Query: TGQuery[2]
+    Connection = DataModule1.Db
+    OnCalcFields = QueryCalcFields
+    SQL.Strings = (
+      'SELECT '
+      'CY.FullCompanyName,'
+      'CY.Address1,'
+      'CY.Address2,'
+      'CY.City,'
+      'CY.PostCode,'
+      'CT.CountryCode,'
+      'CT.CountryName,'
+      'CY.Email,'
+      'CY.FiscalIdentification1,'
+      'CY.FiscalIdentification2,'
+      'CY.Phone'
+      'FROM Company CY'
+      'LEFT OUTER JOIN Countries CT ON CT.CountryCodeId = CY.CountryId '
+      '        AND UserLanguage = :UserLanguage '
+    )
+    Params = <    
+      item
+        DataType = ftString
+        Name = 'UserLanguage'
+        ParamType = ptInput
+      end>
+    Left = 32
+    Top = 312
+    ParamData = <    
+      item
+        DataType = ftString
+        Name = 'UserLanguage'
+        ParamType = ptInput
+      end>
+    object QueryFullCompanyName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FullCompanyName'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryAddress1: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Address1'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryAddress2: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Address2'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryCity: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'City'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryPostCode: TStringField
+      DisplayWidth = 20
+      FieldKind = fkData
+      FieldName = 'PostCode'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCountryCode: TStringField
+      DisplayWidth = 2
+      FieldKind = fkData
+      FieldName = 'CountryCode'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 2
+    end
+    object QueryCountryName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'CountryName'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryEmail: TStringField
+      DisplayWidth = 50
+      FieldKind = fkData
+      FieldName = 'Email'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 50
+    end
+    object QueryFiscalIdentification1: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FiscalIdentification1'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryFiscalIdentification2: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FiscalIdentification2'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryPhone: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Phone'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryAddressPostCodeCity: TStringField
+      DisplayWidth = 100
+      FieldKind = fkCalculated
+      FieldName = 'AddressPostCodeCity'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 100
+    end
+    object QueryAddressCityPostCode: TStringField
+      DisplayWidth = 100
+      FieldKind = fkCalculated
+      FieldName = 'AddressCityPostCode'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 100
+    end
+    object QueryAddress: TStringField
+      DisplayWidth = 70
+      FieldKind = fkCalculated
+      FieldName = 'Address'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 70
+    end
+  end
+end

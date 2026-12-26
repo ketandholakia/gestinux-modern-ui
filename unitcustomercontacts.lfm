@@ -1,0 +1,310 @@
+inherited FormCustomerContacts: TFormCustomerContacts
+  Left = 749
+  Height = 300
+  Top = 308
+  Width = 550
+  HelpType = htKeyword
+  HelpKeyword = 'Initial_setup'
+  ActiveControl = PanelHaut
+  Caption = 'CustomerContacts'
+  ClientHeight = 300
+  ClientWidth = 550
+  Constraints.MinHeight = 300
+  Constraints.MinWidth = 550
+  OnShow = FormShow
+  object PanelHaut: TGPanel[0]
+    Left = 0
+    Height = 40
+    Top = 0
+    Width = 550
+    Align = alTop
+    TabOrder = 0
+    object NavButtons: TGNavButtons
+      Left = 1
+      Height = 36
+      Top = 1
+      Width = 548
+      BtnSelect = False
+      BtnNone = False
+      TabOrder = 0
+      OnClickAdd = NavButtonsClickAdd
+      OnClickEdit = NavButtonsClickEdit
+      OnClickDelete = NavButtonsClickDelete
+      Datasource = Datasource
+    end
+  end
+  object Grid: TGDbGrid[1]
+    Left = 0
+    Height = 260
+    Top = 40
+    Width = 550
+    Align = alClient
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'ContactTitleName'
+        FieldName = 'ContactTitleName'
+      end    
+      item
+        Title.Caption = 'FirstName'
+        FieldName = 'FirstName'
+      end    
+      item
+        Title.Caption = 'MiddleName'
+        FieldName = 'MiddleName'
+      end    
+      item
+        Title.Caption = 'LastName'
+        FieldName = 'LastName'
+      end    
+      item
+        Title.Caption = 'Function'
+        FieldName = 'ContactFunction'
+      end    
+      item
+        Title.Caption = 'Email'
+        FieldName = 'Email'
+      end    
+      item
+        Title.Caption = 'Phone'
+        FieldName = 'Phone'
+      end    
+      item
+        Title.Caption = 'Fax'
+        FieldName = 'Fax'
+      end    
+      item
+        Title.Caption = 'MobilePhone'
+        FieldName = 'MobilePhone'
+      end    
+      item
+        Title.Caption = 'MainContact'
+        FieldName = 'MainContact'
+      end    
+      item
+        Title.Caption = 'MainDeliveryContact'
+        FieldName = 'MainDeliveryContact'
+      end>
+    DataSource = Datasource
+    FixedCols = 0
+    Footer = False
+    TabOrder = 1
+    OnDblClick = GridDblClick
+    OnPrepareCanvas = GridPrepareCanvas
+  end
+  object Datasource: TDataSource[2]
+    DataSet = Query
+    left = 392
+    top = 112
+  end
+  object Query: TGQuery[3]
+    Connection = DataModule1.Db
+    OnCalcFields = QueryCalcFields
+    SQL.Strings = (
+      'SELECT '
+      '  CC.Id, '
+      '  CC.CustomerId,'
+      '  CT.Id AS ContactId,'
+      '  CTT.Id as ContactTitleId,'
+      '  CTT.Name as ContactTitleName,'
+      '  CT.FirstName, '
+      '  CT.MiddleName,'
+      '  CT.LastName,'
+      '  CT.ContactFunction,'
+      '  CT.Email,'
+      '  CT.Phone,'
+      '  CT.Fax,'
+      '  CT.MobilePhone,'
+      '  C.MainContactId,'
+      '  C.MainDeliveryContactId'
+      'FROM CustomerContacts CC'
+      'INNER JOIN Customers C ON C.Id = CC.CustomerId'
+      'INNER JOIN Contacts CT ON CT.Id=CC.ContactId'
+      'LEFT OUTER JOIN ContactTitles CTT ON CTT.Id=CT.ContactTitleId'
+      'ORDER BY  CT.LastName,CT.FirstName'
+    )
+    Params = <>
+    left = 176
+    top = 112
+    object QueryId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'Id'
+      Index = 0
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryCustomerId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'CustomerId'
+      Index = 1
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryContactTitleName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'ContactTitleName'
+      Index = 2
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryFirstName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'FirstName'
+      Index = 3
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryMiddleName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'MiddleName'
+      Index = 4
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryLastName: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'LastName'
+      Index = 5
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryEmail: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Email'
+      Index = 6
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryPhone: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Phone'
+      Index = 7
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryFax: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'Fax'
+      Index = 8
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryMobilePhone: TStringField
+      DisplayWidth = 35
+      FieldKind = fkData
+      FieldName = 'MobilePhone'
+      Index = 9
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 35
+    end
+    object QueryMainContactId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainContactId'
+      Index = 10
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryMainDeliveryContactId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'MainDeliveryContactId'
+      Index = 11
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+    end
+    object QueryMainContact: TBooleanField
+      DisplayWidth = 5
+      FieldKind = fkCalculated
+      FieldName = 'MainContact'
+      Index = 12
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      DisplayValues = 'True;False'
+    end
+    object QueryMainDeliveryContact: TBooleanField
+      DisplayWidth = 5
+      FieldKind = fkCalculated
+      FieldName = 'MainDeliveryContact'
+      Index = 13
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      DisplayValues = 'True;False'
+    end
+    object QueryContactId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ContactId'
+      Index = 14
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryContactTitleId: TLongintField
+      DisplayWidth = 10
+      FieldKind = fkData
+      FieldName = 'ContactTitleId'
+      Index = 15
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = True
+    end
+    object QueryContactFunction: TStringField
+      FieldKind = fkData
+      FieldName = 'ContactFunction'
+      Index = 16
+      LookupCache = False
+      ProviderFlags = [pfInUpdate, pfInWhere]
+      ReadOnly = False
+      Required = False
+      Size = 140
+    end
+  end
+end
