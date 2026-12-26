@@ -16,7 +16,7 @@ unit UnitBalance;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -529,7 +529,10 @@ begin
   FormBalance.FrameReportCommon.InitDefinitionsAndLayouts('Balance');
   FormBalance.FrameReportCommon.OnChange := @FormBalance.EditParameterChange;
   FormBalance.ReadDefinition;
-  FormBalance.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormBalance)
+  else
+    FormBalance.ShowModal;
 end;
 
 end.

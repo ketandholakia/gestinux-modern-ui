@@ -15,7 +15,7 @@ unit UnitProducts;
 
 interface
 
-uses
+uses UnitMenu,
   Classes, SysUtils, DB, Fileutil, Lresources, Forms, Controls, Graphics,
   Dialogs,
   ExtCtrls,
@@ -230,7 +230,10 @@ begin
   FormProducts.SelectMode := False;
   FormProducts.NavButtons.BtnSelect := False;
   FormProducts.Grid.OpenQuery;
-  FormProducts.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormProducts)
+  else
+    FormProducts.ShowModal;
 end;
 
 //-------------------------------------------------------------------------------------------

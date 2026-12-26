@@ -15,7 +15,7 @@ unit UnitAccountingExport;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   Fileutil,
@@ -118,7 +118,10 @@ class procedure TFormAccountingExport.Launch;
 begin
   if FormAccountingExport = nil then
     Application.CreateForm(TFormAccountingExport, FormAccountingExport);
-  FormAccountingExport.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormAccountingExport)
+  else
+    FormAccountingExport.ShowModal;
 end;
 
 //------------------------------------------------------------------------------

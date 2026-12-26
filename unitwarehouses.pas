@@ -16,7 +16,7 @@ unit UnitWarehouses;
 
 interface
 
-uses
+uses UnitMenu,
   Classes, SysUtils, DB, FileUtil, LResources, Forms, Controls, Graphics,
   Dialogs, ExtCtrls, Buttons, DBCtrls, GCommon, GNavbuttons, gdbgrid,
   gdbconnection, gedit, GEditButton, GForm, GPanel, UnitImportCommon;
@@ -138,7 +138,10 @@ begin
   FormWarehouses.SelectMode := False;
   FormWarehouses.Grid.OpenQuery;
   FormWarehouses.ModalResult := mrCancel;
-  FormWarehouses.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormWarehouses)
+  else
+    FormWarehouses.ShowModal;
 end;
 
 //-------------------------------------------------------------------------------------------

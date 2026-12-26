@@ -16,7 +16,7 @@ unit UnitJournalReport;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -521,7 +521,10 @@ begin
   FormJournalReport.FrameReportCommon.InitDefinitionsAndLayouts('Journal');
   FormJournalReport.ReadDefinition;
 
-  FormJournalReport.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormJournalReport)
+  else
+    FormJournalReport.ShowModal;
 end;
 
 end.

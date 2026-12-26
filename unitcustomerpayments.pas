@@ -15,7 +15,7 @@ unit UnitCustomerPayments;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   FileUtil,
@@ -136,7 +136,10 @@ class procedure TFormCustomerPayments.Launch;
 begin
   if FormCustomerPayments = nil then
     Application.CreateForm(TFormCustomerPayments, FormCustomerPayments);
-  FormCustomerPayments.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormCustomerPayments)
+  else
+    FormCustomerPayments.ShowModal;
 end;
 
 procedure TFormCustomerPayments.DisplayDues(Sender: TObject);

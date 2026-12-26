@@ -15,7 +15,7 @@ unit UnitProductStock;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   Fileutil,
@@ -85,7 +85,10 @@ begin
   if not Assigned(FormProductStock) then
     Application.CreateForm(TFormProductStock, FormProductStock);
   FormProductStock.Display(aProductStockId, aProductId, aWarehouseId);
-  FormProductStock.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormProductStock)
+  else
+    FormProductStock.ShowModal;
 end;
 
 procedure TFormProductStock.UpdateStock;

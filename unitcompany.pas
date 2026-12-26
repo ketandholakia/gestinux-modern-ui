@@ -15,7 +15,7 @@ unit UnitCompany;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -183,7 +183,10 @@ begin
   if FormCompany = nil then
     Application.CreateForm(TFormCompany, FormCompany);
   FormCompany.Display(WITH_LOCK);
-  FormCompany.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormCompany)
+  else
+    FormCompany.ShowModal;
 end;
 
 //-------------------------------------------------------------------------------

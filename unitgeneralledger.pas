@@ -16,7 +16,7 @@ unit UnitGeneralLedger;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -520,7 +520,10 @@ begin
   FormGeneralLedger.FrameReportCommon.OnChange :=
     @FormGeneralLedger.EditParameterChange;
   FormGeneralLedger.ReadDefinition;
-  FormGeneralLedger.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormGeneralLedger)
+  else
+    FormGeneralLedger.ShowModal;
 end;
 
 end.

@@ -15,7 +15,7 @@ unit UnitQuotes;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -70,7 +70,10 @@ begin
   FormQuotes.SelectMode := False;
   FormQuotes.DefineQuery( aFilter);
   FormQuotes.Grid.OpenQuery;
-  FormQuotes.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormQuotes)
+  else
+    FormQuotes.ShowModal;
 end;
 
 {==============================================================

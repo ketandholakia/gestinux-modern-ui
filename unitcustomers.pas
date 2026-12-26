@@ -15,7 +15,7 @@ unit UnitCustomers;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -243,7 +243,10 @@ begin
   FormCustomers.SelectMode := False;
   FormCustomers.NavButtons.BtnSelect := False;
   FormCustomers.Grid.OpenQuery;
-  FormCustomers.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormCustomers)
+  else
+    FormCustomers.ShowModal;
 end;
 
 //-------------------------------------------------------------------------------------------

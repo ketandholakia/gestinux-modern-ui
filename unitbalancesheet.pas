@@ -16,7 +16,7 @@ unit UnitBalanceSheet;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   FileUtil,
@@ -1548,7 +1548,10 @@ begin
   FormBalanceSheet.FrameReportCommon.OnChange := @FormBalanceSheet.EditFrameReportChange;
   FormBalanceSheet.ComputeBalance;
   FormBalanceSheet.Display;
-  FormBalanceSheet.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormBalanceSheet)
+  else
+    FormBalanceSheet.ShowModal;
 end;
 
 end.

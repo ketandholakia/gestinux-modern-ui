@@ -49,7 +49,7 @@
     <Description Value="Components for Gestinux"/>
     <License Value="GPL"/>
     <Version Major="1" Minor="6"/>
-    <Files Count="44">
+    <Files Count="45">
       <Item1>
         <Filename Value="gedit.pas"/>
         <HasRegisterProc Value="True"/>
@@ -254,6 +254,10 @@
         <Filename Value="gtheme.pas"/>
         <UnitName Value="gtheme"/>
       </Item44>
+      <Item45>
+        <Filename Value="unittabmanager.pas"/>
+        <UnitName Value="UnitTabManager"/>
+      </Item45>
     </Files>
     <CompatibilityMode Value="True"/>
     <RequiredPkgs Count="3">

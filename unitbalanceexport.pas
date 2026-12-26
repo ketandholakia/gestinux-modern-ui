@@ -15,7 +15,7 @@ unit UnitBalanceExport;
 
 interface
 
-uses
+uses UnitMenu,
   Classes, SysUtils, Fileutil, Lresources, Forms, Controls, Graphics, Dialogs,
   ExtCtrls, Buttons, Menus, GEdit, GButton, GForm,
   GPagecontrol, GCheckbox, GPanel, gcombobox, glabel, gspinedit, gdateedit;
@@ -91,7 +91,10 @@ begin
   if FormBalanceExport = nil then
     Application.CreateForm(TFormBalanceExport, FormBalanceExport);
   FormBalanceExport.Init;
-  FormBalanceExport.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormBalanceExport)
+  else
+    FormBalanceExport.ShowModal;
 end;
 
 

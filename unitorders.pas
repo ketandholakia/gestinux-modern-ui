@@ -15,7 +15,7 @@ unit UnitOrders;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -858,7 +858,10 @@ begin
   FormOrders.SelectMode := False;
   FormOrders.DefineQuery( aFilter);
   FormOrders.Grid.OpenQuery;
-  FormOrders.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormOrders)
+  else
+    FormOrders.ShowModal;
 end;
 
 {==============================================================

@@ -15,7 +15,7 @@ unit UnitDeliveryBills;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -83,7 +83,10 @@ begin
   FormDeliveryBills.SelectMode := False;
   FormDeliveryBills.DefineQuery( aFilter);
   FormDeliveryBills.Grid.OpenQuery;
-  FormDeliveryBills.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormDeliveryBills)
+  else
+    FormDeliveryBills.ShowModal;
 end;
 
 {==============================================================

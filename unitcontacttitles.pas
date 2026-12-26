@@ -16,7 +16,7 @@ unit UnitContactTitles;
 
 interface
 
-uses
+uses UnitMenu,
   Classes, SysUtils, DB, FileUtil, LResources, Forms, Controls, Graphics,
   Dialogs, ExtCtrls, Buttons, DBCtrls, GCommon, GNavbuttons, gdbgrid,
   gdbconnection, gedit, GEditButton, GForm, GPanel, UnitImportCommon;
@@ -137,7 +137,10 @@ begin
   FormContactTitles.SelectMode := False;
   FormContactTitles.Grid.OpenQuery;
   FormContactTitles.ModalResult := mrCancel;
-  FormContactTitles.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormContactTitles)
+  else
+    FormContactTitles.ShowModal;
 end;
 
 //-------------------------------------------------------------------------------------------

@@ -16,7 +16,7 @@ unit UnitBankStatements;
 
 interface
 
-uses
+uses UnitMenu,
   UnitImport,
   UnitDatamodule,
   gedit,
@@ -204,7 +204,10 @@ begin
     Application.CreateForm(TFormBankStatements, FormBankStatements);
 
   FormBankStatements.InitForm;
-  FormBankStatements.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormBankStatements)
+  else
+    FormBankStatements.ShowModal;
   // should not be useful...
   // but there is a bug at the second time the procedure is called after adding a bank statement line
   FormBankStatements.Free;

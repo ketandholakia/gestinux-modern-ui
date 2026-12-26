@@ -15,7 +15,7 @@ unit UnitImports;
 
 interface
 
-uses
+uses UnitMenu,
   Classes, SysUtils, DB, Fileutil, Lresources, Forms, Controls, Graphics,
   Dialogs, ExtCtrls, Buttons, Menus, CheckLst, ComCtrls, ZSqlProcessor,
   ZScriptParser, ZTokenizer,
@@ -222,7 +222,10 @@ begin
   if FormImports = nil then
     Application.CreateForm(TFormImports, FormImports);
   FormImports.Init;
-  FormImports.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormImports)
+  else
+    FormImports.ShowModal;
 end;
 
 procedure TFormImports.Translate;

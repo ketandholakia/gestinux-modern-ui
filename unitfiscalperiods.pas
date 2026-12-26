@@ -16,7 +16,7 @@ unit UnitFiscalPeriods;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -352,7 +352,10 @@ begin
   FormFiscalPeriods.NavButtons.BtnSelect := False;
   FormFiscalPeriods.Grid.OpenQuery;
   FormFiscalPeriods.ModalResult := mrCancel;
-  FormFiscalPeriods.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormFiscalPeriods)
+  else
+    FormFiscalPeriods.ShowModal;
 end;
 
 //-------------------------------------------------------------------------------------------

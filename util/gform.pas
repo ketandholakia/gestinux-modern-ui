@@ -31,6 +31,7 @@ type
     procedure DisplayFormInformation;
     procedure LaunchTranslator;
     procedure ResizeControls(aControl: TWinControl);
+    procedure DetachEmbedded(Data: PtrInt);
   protected
     IsUtilForm: boolean;
     // set True to run GTranslator with util language file instead of app language file
@@ -88,6 +89,8 @@ uses
   GTranslator,
   LCLType,
   LCLIntf,
+  ComCtrls,
+  UnitTabManager,
   gtheme;
 
 var
@@ -324,12 +327,24 @@ end;
 procedure TGForm.DoClose(var CloseAction: TCloseAction);
 
 begin
+  if Parent is TTabSheet then
+  begin
+    inherited DoClose(CloseAction);
+    Application.QueueAsyncCall(@DetachEmbedded, 0);
+    exit;
+  end;
   ForceDirectories(ExtractFileDir(ExpandFileName(IniFileParam.FileName)));
   IniFileParam.WriteInteger(Name, 'FormWidth', Width);
   IniFileParam.WriteInteger(Name, 'FormHeight', Height);
   IniFileParam.WriteInteger(Name, 'FormTop', Top);
   IniFileParam.WriteInteger(Name, 'FormLeft', Left);
   inherited DoClose(CloseAction);
+end;
+
+procedure TGForm.DetachEmbedded(Data: PtrInt);
+
+begin
+  DetachForm(Self);
 end;
 
 procedure TGForm.ErrorMessage(const aMessageId: string;

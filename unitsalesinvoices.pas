@@ -81,7 +81,7 @@ begin
 
   // Try to open in tab if FormMenu is available, otherwise use modal
   if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
-    FormMenu.Navigation.TabManager.OpenForm(TFormSalesInvoices, 'Sales Invoices')
+    FormMenu.Navigation.TabManager.OpenForm(FormSalesInvoices)
   else
     FormSalesInvoices.ShowModal;
 end;

@@ -13,7 +13,7 @@ uses
   GPageControl, GColorEdit, GFrame, GGrid, gdbgrid, GPanel, GTranslator, 
   GFileEdit, GEditButton, GForm, GLanguages, GDbidentification, GImage, GName, 
   GFolderEdit, gmessage, GDatabase, GCommonGUI, GDbConnection, gtheme, 
-  LazarusPackageIntf;
+  UnitTabManager, LazarusPackageIntf;
 
 implementation
 

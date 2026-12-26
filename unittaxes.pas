@@ -16,7 +16,7 @@ unit UnitTaxes;
 
 interface
 
-uses
+uses UnitMenu,
   Classes,
   SysUtils,
   DB,
@@ -219,7 +219,10 @@ begin
   ReplaceWhereClause(FormTaxes.Query, '');
   FormTaxes.Grid.OpenQuery;
   FormTaxes.ModalResult := mrCancel;
-  FormTaxes.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormTaxes)
+  else
+    FormTaxes.ShowModal;
 end;
 
 //-------------------------------------------------------------------------------------------

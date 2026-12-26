@@ -3366,7 +3366,7 @@ begin
   FormAccountingEntries.Init;
   // show form in tab if available, otherwise use modal
   if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
-    FormMenu.Navigation.TabManager.OpenForm(TFormAccountingEntries, 'Accounting Entries')
+    FormMenu.Navigation.TabManager.OpenForm(FormAccountingEntries)
   else
     FormAccountingEntries.ShowModal;
 end;
