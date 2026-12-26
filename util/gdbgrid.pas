@@ -828,6 +828,8 @@ end;
 procedure TCustomGDbGrid.SelectRow(const Shift: TShiftState);
 
 begin
+  if not DataSource.DataSet.Active or DataSource.DataSet.IsEmpty then
+    exit;
   if MultiSelect and (ssCtrl in Shift) then
   begin
     // Add current row to selected rows
@@ -849,6 +851,8 @@ procedure TCustomGDbGrid.MouseDown(Button: TMouseButton; Shift: TShiftState;
 
 begin
   inherited MouseDown(Button, Shift, X, Y);
+  if not DataSource.DataSet.Active or DataSource.DataSet.IsEmpty then
+    exit;
   if not MultiSelect or not (ssCtrl in Shift) then
   begin
     // select only the current row
