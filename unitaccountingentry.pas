@@ -317,7 +317,8 @@ uses
   UnitFiscalPeriods,
   UnitAccountingTemplate,
   UnitAccountingEntryQueries,
-  UnitAccountingEntriesBase;
+  UnitAccountingEntriesBase,
+  UnitMenu;
 
 const
   NEWRECORD_ID = '*';
@@ -3363,8 +3364,11 @@ begin
   if FormAccountingEntries = nil then
     Application.CreateForm(TFormAccountingEntries, FormAccountingEntries);
   FormAccountingEntries.Init;
-  // show form
-  FormAccountingEntries.ShowModal;
+  // show form in tab if available, otherwise use modal
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(TFormAccountingEntries, 'Accounting Entries')
+  else
+    FormAccountingEntries.ShowModal;
 end;
 
 //------------------------------------------------------------------------

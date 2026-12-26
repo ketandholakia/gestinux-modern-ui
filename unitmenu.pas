@@ -120,8 +120,9 @@ type
     procedure MenuItemWarehousesClick(Sender: TObject);
     procedure Translate; override;
   private
-    Navigation: TNavigation;
     procedure DisplayCaption;
+  public
+    Navigation: TNavigation;
   end;
 
 var

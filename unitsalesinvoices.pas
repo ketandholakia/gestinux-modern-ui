@@ -32,6 +32,7 @@ uses
   UnitSalesDocs,
   UnitSalesDocCopy,
   UnitSalesDocsBase,
+  UnitMenu,
   DBGrids,
   Grids;
 
@@ -71,14 +72,18 @@ uses UnitDataModule, UnitSalesInvoice;
 //   Create the form and show
 //----------------------------------------------------------------------------
 class procedure TFormSalesInvoices.Launch(const aFilter: string);
-
 begin
   if FormSalesInvoices = nil then
     Application.CreateForm(TFormSalesInvoices, FormSalesInvoices);
   FormSalesInvoices.SelectMode := False;
-  FormSalesInvoices.DefineQuery( aFilter);
+  FormSalesInvoices.DefineQuery(aFilter);
   FormSalesInvoices.Grid.OpenQuery;
-  FormSalesInvoices.ShowModal;
+
+  // Try to open in tab if FormMenu is available, otherwise use modal
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(TFormSalesInvoices, 'Sales Invoices')
+  else
+    FormSalesInvoices.ShowModal;
 end;
 
 procedure TFormSalesInvoices.BtnCopyClick(Sender: TObject);
