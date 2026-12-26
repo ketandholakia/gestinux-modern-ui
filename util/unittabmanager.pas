@@ -33,7 +33,15 @@ type
 // Removes a form from its tab page, hides it and removes the tab
 procedure DetachForm(aForm: TForm);
 
+// True when the form is shown in a tab page instead of its own window
+function IsEmbeddedForm(aForm: TCustomForm): boolean;
+
 implementation
+
+function IsEmbeddedForm(aForm: TCustomForm): boolean;
+begin
+  Result := (aForm <> nil) and (aForm.Parent is TTabSheet);
+end;
 
 { TTabManager }
 

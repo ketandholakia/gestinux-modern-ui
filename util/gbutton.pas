@@ -27,6 +27,7 @@ type
   public
     { Public declarations }
     constructor Create(TheOwner: TComponent); override;
+    procedure Click; override;
     procedure Loaded; override;
     procedure Translate ;
   published
@@ -93,7 +94,40 @@ procedure Register;
 
 implementation
 
-uses gtranslations, GTranslationsBase ;
+uses gtranslations, GTranslationsBase, UnitTabManager ;
+
+//---------------------------------------------------------------------------
+// A button with a ModalResult only closes a modal form. In a tab page, a
+// result set by the button (Save: mrOk, Cancel: mrCancel) closes the form
+// instead, through Close so that CloseQuery still runs.
+//---------------------------------------------------------------------------
+procedure TCustomGButton.Click;
+
+var
+  Near, MainForm: TCustomForm;
+  SavedResult: TModalResult;
+
+begin
+  Near := GetParentForm(Self, False);  // the form that holds the button
+  if IsEmbeddedForm(Near) and (ModalResult <> mrNone) then
+  begin
+    MainForm := GetParentForm(Self);        // the main window, which LCL would set
+    SavedResult := MainForm.ModalResult;
+    Near.ModalResult := ModalResult;
+    try
+      inherited Click;                 // LCL sets Top.ModalResult, then fires OnClick
+    finally
+      MainForm.ModalResult := SavedResult;
+    end;
+    if Near.ModalResult <> mrNone then
+    begin
+      Near.ModalResult := mrNone;
+      Near.Close;
+    end;
+  end
+  else
+    inherited Click;
+end;
 
 procedure Register;
 begin
