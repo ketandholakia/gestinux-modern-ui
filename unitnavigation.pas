@@ -330,7 +330,7 @@ end;
 
 procedure TNavigation.LayoutActions;
 var
-  i, Columns, W, Available: integer;
+  i, Columns, Rows, W, Available: integer;
 begin
   Available := FActionsPanel.ClientWidth - Px(2 * Margin);
   Columns := (Available + Px(Gap)) div Px(CardMinWidth + Gap);
@@ -342,6 +342,11 @@ begin
       Px(Margin) + (i mod Columns) * (W + Px(Gap)),
       Px(48) + (i div Columns) * Px(CardHeight + Gap),
       W, Px(CardHeight));
+  // grow the panel so every row of cards is visible
+  Rows := (FActions.Count + Columns - 1) div Columns;
+  if Rows < 1 then
+    Rows := 1;
+  FActionsPanel.Height := Px(48) + Rows * Px(CardHeight + Gap) + Px(Margin);
 end;
 
 procedure TNavigation.ContentResize(Sender: TObject);
