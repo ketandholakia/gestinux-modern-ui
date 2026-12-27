@@ -37,7 +37,8 @@ uses
   GCheckBox,
   GButton,
   GRadioGroup,
-  GEditButton;
+  GEditButton,
+  UnitMenu;
 
 type
 
@@ -88,7 +89,11 @@ begin
   if not Assigned(FormInventory) then
     Application.CreateForm(TFormInventory, FormInventory);
   FormInventory.ActiveControl := FormInventory.EditWarehouse;
-  Result := FormInventory.ShowModal;
+  if Assigned(FormMenu) and Assigned(FormMenu.Navigation) then
+    FormMenu.Navigation.TabManager.OpenForm(FormInventory)
+  else
+    FormInventory.ShowModal;
+  Result := mrOk;
 end;
 
 procedure TFormInventory.Check(out aProductId, aProductStockId: TId;
